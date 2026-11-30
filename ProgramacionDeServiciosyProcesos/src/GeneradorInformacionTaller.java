@@ -4,6 +4,7 @@ import java.io.InputStreamReader;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 
+// Hijo 3: recibe por stdin el resumen del Analizador y escribe por stdout la ficha de taller de cada pedido
 public class GeneradorInformacionTaller {
 
     static final int SALIDA_OK = 0;
@@ -19,6 +20,7 @@ public class GeneradorInformacionTaller {
         System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
         System.setErr(new PrintStream(System.err, true, StandardCharsets.UTF_8));
 
+        // Lee de stdin el resumen que le pasa el Coordinador
         BufferedReader entrada = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
 
         int fichas = 0;
@@ -37,6 +39,7 @@ public class GeneradorInformacionTaller {
 
                 String[] partes = linea.split(";");
 
+                // Cada línea PEDIDO empieza una ficha nueva
                 if (partes[0].equals("PEDIDO") && partes.length == 4) {
                     if (fichaAbierta) {
                         System.out.println(SEPARADOR);
@@ -59,6 +62,7 @@ public class GeneradorInformacionTaller {
                     System.out.println("Variante: " + partes[2]);
                     System.out.println("Pares de esta variante: " + partes[3]);
 
+                // Si llega una línea que no se entiende se para con error
                 } else {
                     System.err.println("ERROR línea " + numeroLinea + ": formato no reconocido: " + linea);
                     System.exit(ERROR_FORMATO);
@@ -78,4 +82,4 @@ public class GeneradorInformacionTaller {
         System.out.println(SEPARADOR);
         System.exit(SALIDA_OK);
     }
-}
+}
