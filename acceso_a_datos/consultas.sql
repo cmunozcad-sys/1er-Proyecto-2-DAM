@@ -61,6 +61,8 @@ ORDER BY p.ref_odoo, l.talla;
 -- PARTE 3. Agrupaciones
 -- En todas quito los cancelados, que no cuentan
 -- Consulta 7. Pares pedidos de cada talla
+-- Sirve para saber qué tallas salen más y repartir mejor la fabricación y el stock,
+-- así no nos quedamos sin las que más se piden ni llenamos el almacén de las que no
 SELECT l.talla, SUM(l.cantidad) AS pares
 FROM linea_pedido l
 JOIN pedido p ON p.id_pedido = l.id_pedido
@@ -69,6 +71,8 @@ GROUP BY l.talla
 ORDER BY l.talla;
 
 -- Consulta 8. Pares y ventas de cada modelo, de más vendido a menos
+-- Con esto se ve qué modelos tiran del negocio y cuáles apenas se venden,
+-- para decidir cuáles reponer o promocionar y cuáles replantearse
 SELECT m.nombre AS modelo, SUM(l.cantidad) AS pares, SUM(l.cantidad * l.precio_unitario) AS ventas
 FROM linea_pedido l
 JOIN pedido p ON p.id_pedido = l.id_pedido
@@ -88,6 +92,8 @@ ORDER BY importe_total DESC;
 
 -- PARTE 4. HAVING y subconsultas
 -- Consulta 10. Clientes que repiten (más de un pedido)
+-- El HAVING filtra después de agrupar, porque hasta no contar los pedidos no sé quién repite.
+-- Son los clientes fieles: a los que conviene cuidar con descuentos o un trato preferente
 SELECT c.nombre AS cliente, COUNT(p.id_pedido) AS num_pedidos
 FROM cliente c
 JOIN pedido p ON p.id_cliente = c.id_cliente
@@ -128,7 +134,8 @@ FROM pedido
 GROUP BY estado
 ORDER BY estado;
 
--- Consulta 15. Tallas con menos de X pares (aquí pongo 10, en la API lo elige el usuario)
+-- Consulta 15. Tallas con menos de 10 pares
+-- El 10 lo he puesto yo a mano; si se quiere otro límite hay que cambiarlo aquí
 SELECT m.nombre AS modelo, s.talla, s.cantidad
 FROM stock s
 JOIN variante v ON v.id_variante = s.id_variante

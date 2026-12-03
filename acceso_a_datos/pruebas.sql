@@ -168,3 +168,12 @@ WHERE id_pedido = (SELECT id_pedido FROM pedido WHERE ref_odoo = 'CUS-0004');
 
 -- Pasar a borrador un pedido cancelado, no tiene sentido (error)
 UPDATE pedido SET estado = 'BORRADOR' WHERE ref_odoo = 'CUS-0005';
+
+-- 9. Gestión de usuarios: el admin crea un usuario y luego lo desactiva
+INSERT INTO usuario (username, password_hash, nombre_completo, id_rol)
+VALUES ('prueba', crypt('prueba1234', gen_salt('bf')), 'Usuario de prueba', 3);
+
+UPDATE usuario SET activo = false WHERE username = 'prueba';
+
+-- Tiene que salir con activo = false y la contraseña cifrada, no en texto plano
+SELECT id_usuario, username, activo, password_hash FROM usuario WHERE username = 'prueba';
