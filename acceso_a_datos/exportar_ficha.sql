@@ -1,3 +1,6 @@
+-- Exporta la ficha de fabricación de los pedidos Custom confirmados.
+-- Es la misma consulta que la 6 de consultas.sql, pero sacada a CSV.
+-- También va con psql por el \copy
 \cd ProgramacionDeServiciosyProcesos/datos
 
 BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;

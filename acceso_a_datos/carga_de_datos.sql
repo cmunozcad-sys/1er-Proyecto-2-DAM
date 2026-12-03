@@ -1,8 +1,12 @@
+-- Datos iniciales para poder probar la aplicación
+-- Se lanza después de creacion_tablas_daca.sql
+-- Los tres roles que vamos a usar
 INSERT INTO rol (nombre, descripcion) VALUES
 ('Administrador', 'Acceso completo, incluida la gestión de usuarios, roles y permisos'),
 ('Comercial', 'Gestiona clientes y pedidos: los crea, modifica, confirma y cancela'),
 ('Almacen', 'Consulta pedidos y existencias para preparar la producción y los envíos');
 
+-- Permisos. Ojo con el orden, que en rol_permiso tiro directamente de los ids (del 1 al 12)
 INSERT INTO permiso (codigo, descripcion) VALUES
 ('PEDIDO_VER', 'Consultar pedidos y sus líneas'),
 ('PEDIDO_CREAR', 'Crear pedidos y añadir líneas'),
@@ -17,21 +21,26 @@ INSERT INTO permiso (codigo, descripcion) VALUES
 ('USUARIOS_EXPORTAR', 'Exportar los usuarios a JSON'),
 ('STOCK_REPONER', 'Añadir pares a las existencias');
 
+-- El administrador tiene todos
 INSERT INTO rol_permiso (id_rol, id_permiso) VALUES
 (1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6),
 (1, 7), (1, 8), (1, 9), (1, 10), (1, 11), (1, 12);
 
+-- El comercial todo menos la auditoría, lo de usuarios y reponer stock
 INSERT INTO rol_permiso (id_rol, id_permiso) VALUES
 (2, 1), (2, 2), (2, 3), (2, 4), (2, 5), (2, 6), (2, 7), (2, 8);
 
+-- Almacén solo ve pedidos y stock, y puede exportar a CSV
 INSERT INTO rol_permiso (id_rol, id_permiso) VALUES
 (3, 1), (3, 6), (3, 8);
 
+-- Un usuario de prueba por cada rol. Las contraseñas se guardan cifradas con bcrypt
 INSERT INTO usuario (username, password_hash, nombre_completo, id_rol) VALUES
 ('admin', crypt('admin1234', gen_salt('bf')), 'Administrador del sistema', 1),
 ('comercial', crypt('comercial1234', gen_salt('bf')), 'Usuario comercial de prueba', 2),
 ('almacen', crypt('almacen1234', gen_salt('bf')), 'Usuario de almacén de prueba', 3);
 
+-- El catálogo: 40 modelos, 10 de cada categoría (correr, botas, fútbol y baloncesto)
 INSERT INTO modelo (ref_odoo, nombre, categoria, descripcion, precio_base, imagen, destacado) VALUES
 ('SF-001', 'Cometa', 'correr', 'Ligera y con amortiguación equilibrada para entrenar a diario. El modelo base más pedido para clubes de atletismo.', 69.99, 'img/cometa.png', true),
 ('SF-002', 'Relámpago', 'correr', 'Placa de rigidez y espuma reactiva para competir en asfalto, de 10 km a maratón.', 119.99, 'img/relampago.png', true),
@@ -74,6 +83,7 @@ INSERT INTO modelo (ref_odoo, nombre, categoria, descripcion, precio_base, image
 ('SF-039', 'Amazona W', 'baloncesto', 'Horma diseñada para el pie femenino, ligera y estable.', 89.99, 'img/amazona-w.png', false),
 ('SF-040', 'Canguro Jr', 'baloncesto', 'Zapatilla infantil de baloncesto, ligera y con cierre de velcro.', 44.99, 'img/canguro-jr.png', false);
 
+-- De momento una sola variante (color) por modelo, así el id de la variante coincide con el del modelo
 INSERT INTO variante (sku, color, id_modelo) VALUES
 ('SF-001-01', 'negro y blanco', 1),
 ('SF-002-01', 'negro y naranja', 2),
@@ -116,6 +126,8 @@ INSERT INTO variante (sku, color, id_modelo) VALUES
 ('SF-039-01', 'negro y rosa', 39),
 ('SF-040-01', 'negro, azul y amarillo', 40);
 
+-- Stock por talla. Los infantiles van de la 30 a la 37 y en baloncesto se llega a la 47.
+-- Las variantes 19, 25 y 33 las dejo con muy poco para poder probar lo del stock bajo
 INSERT INTO stock (id_variante, talla, cantidad) VALUES
 (1, 38, 30), (1, 39, 30), (1, 40, 30), (1, 41, 30), (1, 42, 30), (1, 43, 30), (1, 44, 30), (1, 45, 30), (1, 46, 30),
 (2, 38, 20), (2, 39, 20), (2, 40, 20), (2, 41, 20), (2, 42, 20), (2, 43, 20), (2, 44, 20), (2, 45, 20), (2, 46, 20),
@@ -158,6 +170,7 @@ INSERT INTO stock (id_variante, talla, cantidad) VALUES
 (39, 37, 20), (39, 38, 20), (39, 39, 20), (39, 40, 20), (39, 41, 20), (39, 42, 20), (39, 43, 20), (39, 44, 20), (39, 45, 20),
 (40, 30, 20), (40, 31, 20), (40, 32, 20), (40, 33, 20), (40, 34, 20), (40, 35, 20), (40, 36, 20), (40, 37, 20);
 
+-- Clientes de ejemplo: cuatro clubes, una tienda y un particular (los datos son inventados)
 INSERT INTO cliente (ref_odoo, nombre, tipo, cif, email, telefono, ciudad) VALUES
 ('CLI-001', 'Club Atletismo Halcones', 'CLUB', 'G00000001', 'halcones@ejemplo.com', '600000001', 'Madrid'),
 ('CLI-002', 'Escuela de Fútbol Villaverde', 'CLUB', 'G00000002', 'efvillaverde@ejemplo.com', '600000002', 'Madrid'),
@@ -166,6 +179,8 @@ INSERT INTO cliente (ref_odoo, nombre, tipo, cif, email, telefono, ciudad) VALUE
 ('CLI-005', 'Deportes Meta S.L.', 'EMPRESA', 'B00000005', 'compras@deportesmeta.ejemplo.com', '600000005', 'Toledo'),
 ('CLI-006', 'Laura Gómez Ruiz', 'PARTICULAR', NULL, 'laura.gomez@ejemplo.com', '600000006', 'Madrid');
 
+-- Pedidos Custom y estándar, con los tres estados para tener de todo.
+-- Todos los ha metido el usuario comercial (id 2)
 INSERT INTO pedido (ref_odoo, tipo, estado, fecha_pedido, fecha_entrega_prevista, fecha_confirmacion, fecha_cancelacion, id_cliente, id_usuario, observaciones) VALUES
 ('CUS-0001', 'CUSTOM', 'CONFIRMADO', '2026-10-01 10:00', '2026-10-29', '2026-10-02 09:30', NULL, 1, 2, 'Pedido Custom del caso de prueba: 40 pares para el club'),
 ('CUS-0002', 'CUSTOM', 'BORRADOR', '2026-10-15 12:00', '2026-11-20', NULL, NULL, 2, 2, 'Equipación de la escuela, pendiente de aprobar el boceto'),
@@ -178,6 +193,7 @@ INSERT INTO pedido (ref_odoo, tipo, estado, fecha_pedido, fecha_entrega_prevista
 ('PED-0005', 'ESTANDAR', 'CONFIRMADO', '2026-10-08 10:30', '2026-10-20', '2026-10-08 11:00', NULL, 2, 2, NULL),
 ('PED-0006', 'ESTANDAR', 'BORRADOR', '2026-10-22 13:00', '2026-11-10', NULL, NULL, 5, 2, 'Pendiente de confirmar cantidades');
 
+-- Líneas de cada pedido. Las del pedido 1 (CUS-0001) suman los 40 pares del club
 INSERT INTO linea_pedido (id_pedido, id_variante, talla, cantidad, precio_unitario, personalizacion, texto_bordado, logo_club) VALUES
 (1, 1, 38, 2, 69.99, 'Colores del club: rojo y blanco', 'HALCONES', true),
 (1, 1, 39, 4, 69.99, 'Colores del club: rojo y blanco', 'HALCONES', true),
@@ -212,7 +228,8 @@ INSERT INTO linea_pedido (id_pedido, id_variante, talla, cantidad, precio_unitar
 (10, 18, 42, 5, 84.99, NULL, NULL, false),
 (10, 18, 43, 5, 84.99, NULL, NULL, false);
 
+-- Y por último calculo el total de cada pedido sumando sus líneas
 UPDATE pedido
 SET total = (SELECT SUM(l.cantidad * l.precio_unitario)
-             FROM linea_pedido l
-             WHERE l.id_pedido = pedido.id_pedido);
+            FROM linea_pedido l
+            WHERE l.id_pedido = pedido.id_pedido);

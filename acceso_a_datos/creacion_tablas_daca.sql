@@ -13,6 +13,8 @@
 
 DROP TABLE IF EXISTS log_eventos, linea_pedido, pedido, stock, variante, modelo, cliente, usuario, rol_permiso, permiso, rol CASCADE;
 
+-- pgcrypto aporta crypt() y gen_salt(), usadas para guardar las contraseñas de usuario
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 -- object: public.permiso | type: TABLE --
 -- DROP TABLE IF EXISTS public.permiso CASCADE;

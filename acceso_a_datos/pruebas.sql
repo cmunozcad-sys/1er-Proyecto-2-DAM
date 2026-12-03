@@ -2,7 +2,6 @@
 -- Lo voy ejecutando por bloques en el pgAdmin, no todo de golpe,
 -- porque hay cosas que tienen que fallar a propósito.
 
-
 -- 1. Lo básico: insertar, modificar y borrar
 
 -- Meto un cliente de prueba
@@ -17,7 +16,6 @@ DELETE FROM cliente WHERE ref_odoo = 'CLI-007';
 
 -- Tiene que salir vacío
 SELECT * FROM cliente WHERE ref_odoo = 'CLI-007';
-
 
 -- 2. Cosas que NO deberían dejarme hacer
 -- Todos estos INSERT/DELETE tienen que dar error. Si alguno entra,
@@ -49,7 +47,6 @@ VALUES ('admin', crypt('otra', gen_salt('bf')), 'Admin duplicado', 1);
 -- Compruebo que no se ha colado nada (tienen que salir los mismos que antes)
 SELECT COUNT(*) AS pedidos FROM pedido;
 SELECT COUNT(*) AS usuarios FROM usuario;
-
 
 -- 3. Prueba A: un pedido Custom de principio a fin
 -- 40 pares de la Cometa para un club, con bordado y logo
@@ -89,7 +86,6 @@ SELECT id_log, fecha, tabla, operacion, registro_id, accion, id_usuario
 FROM log_eventos
 ORDER BY id_log;
 
-
 -- 4. Prueba B: confirmar un pedido cuando no hay stock
 
 -- Pedido normal en borrador, 5 pares de la variante 19 en la 42
@@ -111,7 +107,6 @@ ROLLBACK;
 SELECT ref_odoo, estado, fecha_confirmacion FROM pedido WHERE ref_odoo = 'PED-0007';
 SELECT talla, cantidad FROM stock WHERE id_variante = 19 AND talla = 42;
 
-
 -- 5. Prueba C: cancelar el pedido que confirmé en la prueba A
 
 BEGIN;
@@ -131,7 +126,6 @@ FROM log_eventos
 WHERE accion LIKE 'CAMBIO ESTADO%'
 ORDER BY id_log;
 
-
 -- 6. Prueba D: hacer un cambio y deshacerlo con ROLLBACK
 
 -- Cuántas filas hay en el log ahora mismo
@@ -149,7 +143,6 @@ ROLLBACK;
 SELECT COUNT(*) AS entradas_log FROM log_eventos;
 SELECT ref_odoo, observaciones FROM pedido WHERE ref_odoo = 'PED-0006';
 
-
 -- 7. Lo que no se ha confirmado no lo ven las demás conexiones
 -- Para esta hacen falta dos pestañas de consulta abiertas a la vez.
 
@@ -166,7 +159,6 @@ COMMIT;
 
 -- En la pestaña 2 lo vuelvo a lanzar y ahora sí tiene que aparecer:
 --   SELECT id_log, accion, registro_id FROM log_eventos ORDER BY id_log DESC LIMIT 1;
-
 
 -- 8. Un par de cosas más que tienen que bloquear los triggers
 
