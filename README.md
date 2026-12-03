@@ -70,8 +70,6 @@ Los triggers automatizan tres cosas:
 | `integracion_odoo.sql` | Columnas de `pedido` para la integración con Odoo. |
 | `consultas.sql` | Consultas de ejemplo: búsquedas, agregados y transacciones. La consulta 6 genera la ficha de fabricación que procesa el programa Java. |
 | `pruebas.sql` | Pruebas de inserción, modificación, borrado y de los triggers. |
-| `exportar_csv.sql` | Exporta las tablas a `Python/entrada/` para el análisis en Python. |
-| `exportar_ficha.sql` | Exporta la ficha de fabricación (la consulta 6) a `ProgramacionDeServiciosyProcesos/datos/ficha_fabricacion.csv` para el programa Java. |
 | `daca_model_er.dbm` | Modelo entidad-relación, hecho con pgModeler. |
 
 ### Aplicaciones y versiones
@@ -105,8 +103,7 @@ Los triggers automatizan tres cosas:
 ### Cómo ejecutarlo
 
 - **Consultas y pruebas:** abre `consultas.sql` o `pruebas.sql` en el Query Tool de pgAdmin y ejecútalos. Algunas pruebas de transacciones están pensadas para fallar a propósito, para comprobar los triggers.
-- **Exportar a CSV para Python:** se explica en [Python · Análisis de datos](#exportar-los-csv-de-la-base-de-datos).
-- **Exportar la ficha de fabricación para Java:** se explica en [Programación de Servicios y Procesos](#de-dónde-sale-la-ficha-de-fabricación).
+- **CSV para Python y ficha para Java:** ya vienen exportados en el repositorio. Se explica en [Python · Análisis de datos](#de-dónde-salen-los-csv) y en [Programación de Servicios y Procesos](#de-dónde-sale-la-ficha-de-fabricación).
 
 ### Usuarios de prueba y permisos
 
@@ -322,7 +319,7 @@ Si un proceso falla o tarda más de 10 segundos, el `Coordinador` lo detiene y t
 |---|---|
 | `src/Coordinador.java` | Lanza y controla los procesos hijos. |
 | `src/Validador.java`, `src/Analizador.java`, `src/GeneradorInformacionTaller.java` | Los tres pasos del procesamiento. |
-| `datos/ficha_fabricacion.csv` | Ficha de fabricación de los pedidos Custom confirmados (`CUS-0001` y `CUS-0004`). Se regenera con `acceso_a_datos/exportar_ficha.sql`. |
+| `datos/ficha_fabricacion.csv` | Ficha de fabricación de los pedidos Custom confirmados (`CUS-0001` y `CUS-0004`). Es la salida de la consulta 6 y ya viene en el repositorio. |
 | `datos/pedido_erroneo.csv` | Ficha con errores, para probar la validación. |
 | `salida/resumen_pedido.txt` | Resumen del pedido. Se genera al ejecutar. |
 | `salida/fichas_taller.txt` | Fichas para el taller. Se genera al ejecutar. |
@@ -352,25 +349,7 @@ Si un proceso falla o tarda más de 10 segundos, el `Coordinador` lo detiene y t
 referencia, cliente, modelo, color, personalizacion, texto_bordado, logo_club, talla, cantidad
 ```
 
-Se exporta con **`acceso_a_datos/exportar_ficha.sql`**. El script ejecuta esa misma consulta con un `\copy` y escribe `ficha_fabricacion.csv` con cabecera y en UTF-8, dentro de una transacción de solo lectura. Funciona igual que `exportar_csv.sql`.
-
-Desde la terminal, en la raíz del proyecto:
-
-```bash
-psql -U postgres -d sneaker_factory -f acceso_a_datos/exportar_ficha.sql
-```
-
-Desde la **PSQL Tool de pgAdmin**:
-1. Cambia la primera línea del script, `\cd ProgramacionDeServiciosyProcesos/datos`, por la ruta completa de esa carpeta en tu ordenador.
-2. Ejecútalo con `\i` y su ruta completa. Es lo mismo que en [Exportar los CSV de la base de datos](#exportar-los-csv-de-la-base-de-datos).
-
-El fichero que genera `\copy` no es idéntico al que hay ahora en el repositorio, pero el programa Java lo acepta igual:
-
-| Diferencia | Por qué no afecta |
-|---|---|
-| `logo_club` sale como `t`/`f` en vez de `True`/`False`. | Ni el `Validador` ni el `Analizador` leen esa columna; solo comprueban que haya 9. |
-| Las comillas solo aparecen cuando hacen falta, por ejemplo si un texto tiene una coma. | Los dos programas quitan las comillas y respetan las comas que van dentro de un campo entre comillas. |
-| Un campo vacío (`NULL`) sale como nada entre dos comas. | Solo son obligatorios la referencia, el cliente y el modelo, y nunca son nulos. |
+El fichero ya viene en el repositorio, sacado de la base de datos con los pedidos de `carga_de_datos.sql`. No hay ningún script que lo vuelva a generar, así que si se crean pedidos Custom nuevos no aparecen en la ficha. Para que aparezcan hay que volver a exportar a mano el resultado de la consulta 6 a `datos/ficha_fabricacion.csv`, con cabecera y las mismas columnas.
 
 Si un texto lleva comillas dobles dentro, por ejemplo un bordado `"VAMOS"`, las comillas se pierden en las fichas del taller y queda `VAMOS`.
 
@@ -504,30 +483,16 @@ Desde la carpeta `Python/`:
    pip install -r requirements.txt
    ```
 
-### Exportar los CSV de la base de datos
+### De dónde salen los CSV
 
-Los CSV de `entrada/` ya vienen en el repositorio. Solo hace falta volver a exportarlos si cambian los datos de la base de datos.
+Los CSV de `entrada/` ya vienen en el repositorio. Se sacaron de la base de datos `sneaker_factory` con los datos de `carga_de_datos.sql`:
 
-`acceso_a_datos/exportar_csv.sql` exporta los clientes, modelos, pedidos, líneas y stock a `Python/entrada/`, junto con `referencia_sql.csv`, que contiene los indicadores calculados en SQL. Todo se exporta dentro de una misma transacción de solo lectura, así que los archivos salen del mismo estado de la base de datos.
+| Fichero | Contenido |
+|---|---|
+| `clientes.csv`, `modelos.csv`, `pedidos.csv`, `lineas_pedido.csv`, `stock.csv` | Las tablas de la base de datos tal cual. |
+| `referencia_sql.csv` | Los indicadores calculados en SQL, para comprobar que Python saca las mismas cifras. |
 
-Desde la **PSQL Tool de pgAdmin**, conectado a `sneaker_factory`:
-
-1. Abre `acceso_a_datos/exportar_csv.sql` y cambia la primera línea, `\cd Python/entrada`, por la ruta completa de tu carpeta `Python/entrada`. pgAdmin no se ejecuta desde la carpeta del proyecto, así que la ruta relativa no le sirve. Cada persona pone la suya, por ejemplo:
-   ```
-   \cd C:/Users/TU_USUARIO/Desktop/Proyecto/1er-Proyecto-2-DAM/Python/entrada
-   ```
-2. Ejecuta el script con `\i` y su ruta completa:
-   ```
-   \i C:/Users/TU_USUARIO/Desktop/Proyecto/1er-Proyecto-2-DAM/acceso_a_datos/exportar_csv.sql
-   ```
-
-Usa barras `/` en las rutas, también en Windows.
-
-Desde la terminal no hace falta cambiar nada: ejecútalo con `psql` desde la raíz del proyecto:
-
-```bash
-psql -U postgres -d sneaker_factory -f acceso_a_datos/exportar_csv.sql
-```
+Todos se sacaron a la vez, así que reflejan el mismo momento de la base de datos. No hay ningún script que los vuelva a generar: si cambian los datos de PostgreSQL, estos CSV se quedan como están. Para que reflejen los datos nuevos hay que volver a exportarlos a mano, con las mismas columnas y los mismos nombres de fichero.
 
 ### Cómo ejecutarlo
 
@@ -662,17 +627,7 @@ La barra de estado de arriba muestra el estado del último ciclo y estos datos:
 | `datos inválidos` | Falta una columna, hay una clave huérfana u otra incidencia bloqueante. No se publica. |
 | `error de carga` | Falta un CSV o no se ha podido leer. No se publica. |
 
-**Insertar datos en PostgreSQL no cambia el dashboard por sí solo.** El dashboard lee los CSV, no la base de datos. Hay que volver a exportarlos con `acceso_a_datos/exportar_csv.sql` (ver [Exportar los CSV de la base de datos](#exportar-los-csv-de-la-base-de-datos)).
-
-#### Probar con datos nuevos
-
-Con el dashboard abierto en "Datos reales":
-
-1. Apunta los indicadores de la vista **Dirección**, por ejemplo los ingresos válidos y los pares vendidos.
-2. Crea un pedido en la web y apruébalo en el panel de administración, o aprueba uno que esté en `BORRADOR`. Solo los pedidos `CONFIRMADO` cuentan como venta.
-3. Vuelve a exportar los CSV con `exportar_csv.sql`.
-4. Espera al siguiente ciclo, como mucho 60 segundos, o pulsa **Actualizar ahora**.
-5. La barra de estado pasa a `correcto`, con una nueva "Última actualización válida", y los indicadores incluyen el pedido nuevo. En **Calidad y auditoría**, la conciliación con PostgreSQL debe seguir cuadrando.
+**Insertar datos en PostgreSQL no cambia el dashboard.** El dashboard lee los CSV de `entrada/`, no la base de datos, y esos CSV no se regeneran solos: hay que volver a exportarlos a mano (ver [De dónde salen los CSV](#de-dónde-salen-los-csv)). Lo que sí detecta es cualquier cambio en los propios CSV.
 
 #### Si un CSV llega mal
 
@@ -681,7 +636,7 @@ Si en un ciclo falta un CSV o le falta una columna obligatoria, el dashboard **n
 - aparece el aviso **No se publican resultados de este ciclo**, con el motivo (por ejemplo, `Error de carga: No existe stock.csv` o `Datos inválidos: pedidos: Faltan columnas: id_cliente`) y la tabla de incidencias;
 - si antes hubo datos válidos, se sigue mostrando ese último resultado, marcado como **`DESACTUALIZADO · datos de <fecha y hora>`**. Si nunca los hubo, solo se muestra el error.
 
-Para recuperarlo, vuelve a exportar los CSV correctamente, o corrige el que falla. En el siguiente ciclo, o al pulsar **Actualizar ahora**, el estado vuelve a `correcto` y desaparece el aviso, sin reiniciar la aplicación.
+Para recuperarlo, corrige el CSV que falla o vuelve a ponerlo como estaba. En el siguiente ciclo, o al pulsar **Actualizar ahora**, el estado vuelve a `correcto` y desaparece el aviso, sin reiniciar la aplicación.
 
 #### Logs
 
@@ -750,10 +705,8 @@ Guion para repetir el caso completo con un pedido nuevo. Necesita montadas todas
    ```sql
    SELECT ref_odoo, estado, estado_odoo, odoo_id, error_odoo FROM pedido ORDER BY id_pedido DESC;
    ```
-4. **Ficha para PSP.** Ejecuta `acceso_a_datos/exportar_ficha.sql`, que regenera `ProgramacionDeServiciosyProcesos/datos/ficha_fabricacion.csv` (ver [De dónde sale la ficha de fabricación](#de-dónde-sale-la-ficha-de-fabricación)). El pedido nuevo aparece junto a `CUS-0001` y `CUS-0004`.
-5. **Coordinador.** Desde `ProgramacionDeServiciosyProcesos/`, ejecuta `java -cp out Coordinador`. Termina con código `0` y genera `salida/resumen_pedido.txt` y `salida/fichas_taller.txt` con el pedido nuevo.
-6. **CSV para Python.** Ejecuta `acceso_a_datos/exportar_csv.sql` para actualizar `Python/entrada/`.
-7. **Dashboard.** En el siguiente ciclo, o con **Actualizar ahora**, la barra pasa a `correcto` y los indicadores de ventas incluyen el pedido nuevo. En **Calidad y auditoría**, la conciliación con PostgreSQL sigue cuadrando.
+4. **Coordinador.** Desde `ProgramacionDeServiciosyProcesos/`, ejecuta `java -cp out Coordinador`. Termina con código `0` y genera `salida/resumen_pedido.txt` y `salida/fichas_taller.txt` con la ficha del repositorio (`CUS-0001` y `CUS-0004`). El pedido nuevo no aparece salvo que antes se vuelva a exportar la ficha a mano (ver [De dónde sale la ficha de fabricación](#de-dónde-sale-la-ficha-de-fabricación)).
+5. **Dashboard.** Muestra los CSV de `Python/entrada/`, que tampoco incluyen el pedido nuevo salvo que se vuelvan a exportar a mano (ver [De dónde salen los CSV](#de-dónde-salen-los-csv)). En **Calidad y auditoría**, la conciliación con PostgreSQL cuadra con esos CSV.
 
 ---
 
