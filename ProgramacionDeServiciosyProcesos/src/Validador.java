@@ -6,6 +6,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
+// Hijo 1: lee el CSV por stdin y comprueba cabecera, columnas, talla y cantidad.
+// Sale con 0 si está bien, 1 si el fichero no sirve y 2 si hay errores en las líneas
 public class Validador {
 
     static final String CABECERA =
@@ -16,10 +18,12 @@ public class Validador {
 
         PrintStream salida = new PrintStream(System.out, true, StandardCharsets.UTF_8);
 
+        // Para la prueba del timeout: se duerme 60 s y el Coordinador lo mata a los 10
         if (args.length > 0 && args[0].equals("--bloquear")) {
             Thread.sleep(60_000);
         }
 
+        // Lee de stdin lo que le manda el Coordinador
         BufferedReader lector = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
         List<String> lineas = new ArrayList<>();
         String linea;
@@ -35,6 +39,7 @@ public class Validador {
             System.exit(1);
         }
 
+        // La primera línea tiene que ser la cabecera esperada
         String cabecera = lineas.get(0).replace("\"", "");
         if (!cabecera.equals(CABECERA)) {
             salida.println("ERROR: la cabecera no es la esperada");
@@ -48,6 +53,7 @@ public class Validador {
 
         int errores = 0;
 
+        // Revisa cada línea de pedido y cuenta los errores
         for (int i = 1; i < lineas.size(); i++) {
             int numeroLinea = i + 1;
             String[] columnas = partir(lineas.get(i));
@@ -89,6 +95,7 @@ public class Validador {
             }
         }
 
+        // Con algún error el pedido se rechaza
         if (errores > 0) {
             salida.println("Validación fallida: " + errores + " error(es)");
             System.exit(2);
@@ -98,6 +105,7 @@ public class Validador {
         System.exit(0);
     }
 
+    // Separa por comas, pero no las que van dentro de comillas
     static String[] partir(String linea) {
         List<String> columnas = new ArrayList<>();
         StringBuilder actual = new StringBuilder();
@@ -117,4 +125,4 @@ public class Validador {
 
         return columnas.toArray(new String[0]);
     }
-}
+}

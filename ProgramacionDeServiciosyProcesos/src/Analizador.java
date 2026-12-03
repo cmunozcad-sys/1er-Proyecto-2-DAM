@@ -9,10 +9,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
+// Hijo 2: recibe el pedido ya validado por stdin y saca por stdout el resumen:
+// pares por pedido (PEDIDO), por talla (TALLA) y por variante (VARIANTE)
 public class Analizador {
 
     static final int COLUMNAS = 9;
 
+    // Códigos de salida
     static final int SALIDA_OK = 0;
     static final int ERROR_SIN_ENTRADA = 1;
     static final int ERROR_NO_VALIDADO = 2;
@@ -24,6 +27,7 @@ public class Analizador {
         System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
         System.setErr(new PrintStream(System.err, true, StandardCharsets.UTF_8));
 
+        // Lee de stdin lo que le manda el Coordinador
         BufferedReader entrada = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
 
         Map<String, String> clientes = new LinkedHashMap<>();
@@ -39,6 +43,7 @@ public class Analizador {
                 System.exit(ERROR_SIN_ENTRADA);
             }
 
+            // Si no viene validado no se procesa
             if (!primera.replace("\uFEFF", "").trim().equals("pedido válido")) {
                 System.err.println("ERROR: el pedido no viene validado");
                 System.exit(ERROR_NO_VALIDADO);
@@ -87,6 +92,7 @@ public class Analizador {
 
                 String variante = modelo + " | " + color + " | " + personalizacion + " | " + textoBordado;
 
+                // Va sumando los pares de cada pedido, de cada talla y de cada variante
                 clientes.putIfAbsent(referencia, cliente);
                 totales.merge(referencia, cantidad, Integer::sum);
                 tallas.computeIfAbsent(referencia, r -> new TreeMap<>()).merge(talla, cantidad, Integer::sum);
@@ -103,6 +109,7 @@ public class Analizador {
             System.exit(ERROR_FORMATO);
         }
 
+        // Escribe el resumen por stdout para que lo lea el Coordinador
         for (String referencia : totales.keySet()) {
             System.out.println("PEDIDO;" + referencia + ";" + clientes.get(referencia) + ";" + totales.get(referencia));
 
@@ -144,4 +151,4 @@ public class Analizador {
 
         return columnas.toArray(new String[0]);
     }
-}
+}
