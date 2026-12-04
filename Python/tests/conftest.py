@@ -29,8 +29,8 @@ DATOS = {
 }
 
 
-def escribir(carpeta, tabla, df):
-    df.to_csv(carpeta / config.FICHEROS[tabla], index=False, encoding="utf-8")
+def escribir(carpeta, tabla, tabla_datos):
+    tabla_datos.to_csv(carpeta / config.FICHEROS[tabla], index=False, encoding="utf-8")
 
 
 def leer(carpeta, tabla):

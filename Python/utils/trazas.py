@@ -30,14 +30,14 @@ def crear_logger(nombre, ruta_fichero):
 
 
 # Datos de un CSV leído para el manifiesto: filas, columnas, tamaño y fecha
-def fila_manifiesto(tabla, ruta, df):
+def fila_manifiesto(tabla, ruta, datos):
     ruta = Path(ruta)
     return {
         "tabla": tabla,
         "fichero": ruta.name,
         "fecha_analisis": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-        "filas": len(df),
-        "columnas": len(df.columns),
+        "filas": len(datos),
+        "columnas": len(datos.columns),
         "tamano_bytes": ruta.stat().st_size,
     }
 
@@ -62,7 +62,10 @@ class RegistroIncidencias:
 
     # True si alguna incidencia es bloqueante
     def hay_bloqueantes(self):
-        return any(i["gravedad"] == BLOQUEANTE for i in self.incidencias)
+        for incidencia in self.incidencias:
+            if incidencia["gravedad"] == BLOQUEANTE:
+                return True
+        return False
 
     # Pasa las incidencias a un DataFrame para guardarlas o enseñarlas
     def a_dataframe(self):
@@ -70,26 +73,40 @@ class RegistroIncidencias:
         return pd.DataFrame(self.incidencias, columns=columnas)
 
 
-# Añade al final las columnas de linaje: origen, fecha de corte, ejecución, filtros (texto del tipo 'modelos=1,2; tallas=41'), filas y función
-def con_linaje(df):
-    meta = df.attrs
+# Añade al final las columnas de linaje: origen, fecha de corte, ejecución, filtros, filas y función.
+# Los filtros se escriben como texto, por ejemplo 'modelos=1,2; tallas=41'
+def con_linaje(tabla):
+    informacion = tabla.attrs
+    filtros = informacion.get("filtros")
+    if not filtros:
+        filtros = {}
+
     partes = []
-    for nombre, valor in (meta.get("filtros") or {}).items():
+    for nombre, valor in filtros.items():
         if isinstance(valor, (list, tuple)):
-            valor = ",".join(str(v) for v in valor)
+            textos = []
+            for elemento in valor:
+                textos.append(str(elemento))
+            valor = ",".join(textos)
         partes.append(f"{nombre}={valor}")
-    return df.assign(
-        linaje_origen=meta.get("origen", "-"),
-        linaje_fecha_corte=meta.get("fecha_corte", "-"),
-        linaje_ejecucion=meta.get("ejecucion", "-"),
-        linaje_filtros="; ".join(partes) if partes else "sin filtros",
-        linaje_filas_origen=meta.get("filas_origen", "-"),
-        linaje_funcion=meta.get("funcion", "-"),
+
+    if partes:
+        texto_filtros = "; ".join(partes)
+    else:
+        texto_filtros = "sin filtros"
+
+    return tabla.assign(
+        linaje_origen=informacion.get("origen", "-"),
+        linaje_fecha_corte=informacion.get("fecha_corte", "-"),
+        linaje_ejecucion=informacion.get("ejecucion", "-"),
+        linaje_filtros=texto_filtros,
+        linaje_filas_origen=informacion.get("filas_origen", "-"),
+        linaje_funcion=informacion.get("funcion", "-"),
     )
 
 
 # Guarda un DataFrame en CSV y crea la carpeta si no existe
-def guardar_csv(df, ruta):
+def guardar_csv(tabla, ruta):
     ruta = Path(ruta)
     ruta.parent.mkdir(parents=True, exist_ok=True)
-    df.to_csv(ruta, index=False, encoding="utf-8")
+    tabla.to_csv(ruta, index=False, encoding="utf-8")

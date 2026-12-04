@@ -5,7 +5,7 @@ import main
 from tests.conftest import escribir, leer
 
 
-CSV_CALIDAD = ["manifiesto", "resumen_calidad", "incidencias", "09_calidad_datos", "09_incidencias_por_regla"]
+CSV_CALIDAD = ["manifiesto", "resumen_calidad", "incidencias", "09_calidad_datos", "09_incidencias_por_regla", "09_nulos_por_columna"]
 
 
 def kpis(salida):
@@ -14,8 +14,7 @@ def kpis(salida):
 
 def ejecutar_desde_consola(carpeta, salida, argumentos):
     opciones = main.leer_argumentos(argumentos)
-    return main.ejecutar(carpeta, "PRUEBA", salida, figuras=not opciones.sin_figuras,
-                         filtros=main.filtros_de(opciones), fase=opciones.fase)
+    return main.ejecutar(carpeta, "PRUEBA", salida, figuras=not opciones.sin_figuras, filtros=main.filtros_de(opciones), fase=opciones.fase)
 
 
 def generados(salida):
@@ -101,5 +100,4 @@ def test_sin_fase_se_genera_todo(carpeta, tmp_path):
 
     assert main.leer_argumentos([]).fase == "completo"
     assert ejecutar_desde_consola(carpeta, salida, ["--sin-figuras"])
-    assert set(CSV_CALIDAD) | {"kpis", "07_cohortes", "06_clientes_rfm", "clusters_estado", "prediccion_estado",
-                               "indice_resultados"} <= generados(salida)
+    assert set(CSV_CALIDAD) | {"kpis", "07_cohortes", "06_clientes_rfm", "clusters_estado", "prediccion_estado", "indice_resultados"} <= generados(salida)

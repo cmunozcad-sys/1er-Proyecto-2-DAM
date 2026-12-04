@@ -23,113 +23,162 @@ PREDICTOR_MODELO = ["id_modelo"]
 OBJETIVO = "unidades_modelo_mes"
 
 
+# Pares vendidos antes de cada mes (sin contar el propio mes)
+def vendido_antes(unidades):
+    return unidades.shift(1).cumsum()
+
+
 # Dataset de meses completos con la demanda anterior y el mes codificado con seno y coseno
 def construir_dataset(datos):
-    df = analiticas.demanda_modelo_mes(datos)
-    periodo = pd.PeriodIndex(df["mes"], freq="M")
-    df = df[periodo.end_time < datos["fecha_corte"]].copy()
+    demanda = analiticas.demanda_modelo_mes(datos)
 
-    ventas_previas = df.groupby("id_modelo")[OBJETIVO].transform(lambda s: s.shift(1).cumsum())
-    df = df[ventas_previas > 0].dropna(subset=["demanda_mes_anterior", "media_3_meses_previos"])
+    # Solo meses completos
+    fin_de_mes = pd.PeriodIndex(demanda["mes"], freq="M").end_time
+    demanda = demanda[fin_de_mes < datos["fecha_corte"]].copy()
 
-    df["mes_seno"] = np.sin(2 * np.pi * df["mes_del_anio"] / 12)
-    df["mes_coseno"] = np.cos(2 * np.pi * df["mes_del_anio"] / 12)
+    # Solo desde que el modelo empezó a vender y con datos de meses anteriores
+    ventas_previas = demanda.groupby("id_modelo")[OBJETIVO].transform(vendido_antes)
+    demanda = demanda[ventas_previas > 0]
+    demanda = demanda.dropna(subset=["demanda_mes_anterior", "media_3_meses_previos"])
+
+    # El mes como seno y coseno para que diciembre quede al lado de enero
+    demanda["mes_seno"] = np.sin(2 * np.pi * demanda["mes_del_anio"] / 12)
+    demanda["mes_coseno"] = np.cos(2 * np.pi * demanda["mes_del_anio"] / 12)
+
     nombres = datos["modelos"].set_index("id_modelo")["nombre"]
-    df["modelo"] = df["id_modelo"].map(nombres)
-    return df.sort_values(["mes", "id_modelo"]).reset_index(drop=True)
+    demanda["modelo"] = demanda["id_modelo"].map(nombres)
+    return demanda.sort_values(["mes", "id_modelo"]).reset_index(drop=True)
 
 
 # Los últimos 3 meses son la prueba y el resto el entrenamiento, sin mezclar el orden temporal
-def separar_por_fecha(df):
-    meses = sorted(df["mes"].unique())
-    prueba = meses[-config.MESES_PRUEBA:]
-    return df[~df["mes"].isin(prueba)], df[df["mes"].isin(prueba)]
+def separar_por_fecha(dataset):
+    meses = sorted(dataset["mes"].unique())
+    meses_prueba = meses[-config.MESES_PRUEBA:]
+    es_prueba = dataset["mes"].isin(meses_prueba)
+    entrenamiento = dataset[~es_prueba]
+    prueba = dataset[es_prueba]
+    return entrenamiento, prueba
 
 
 # MAE y RMSE
 def errores(real, estimado):
-    return mean_absolute_error(real, estimado), float(np.sqrt(mean_squared_error(real, estimado)))
+    mae = mean_absolute_error(real, estimado)
+    rmse = float(np.sqrt(mean_squared_error(real, estimado)))
+    return mae, rmse
 
 
 # Añade los metadatos a cada tabla de la predicción
 def con_metadatos(resultado, datos, filas_origen):
     for nombre in ("metricas", "por_modelo", "serie", "detalle"):
-        analiticas.con_metadatos(resultado[nombre], f"prediccion_{nombre}", datos, datos.get("filtros", {}),
-                                 filas_origen, "evaluar_prediccion")
+        analiticas.con_metadatos(resultado[nombre], "prediccion_" + nombre, datos, datos.get("filtros", {}),
+                                filas_origen, "evaluar_prediccion")
     return resultado
 
 
 # Entrena, predice los meses de prueba y compara con el baseline. Sin 12 meses no se calcula
 def evaluar_prediccion(datos):
-    df = construir_dataset(datos)
-    meses = df["mes"].nunique()
-    vacio = {"metricas": pd.DataFrame(), "por_modelo": pd.DataFrame(), "serie": pd.DataFrame(),
-             "detalle": pd.DataFrame()}
+    dataset = construir_dataset(datos)
+    meses = dataset["mes"].nunique()
 
     if meses < config.MESES_MINIMOS_PREDICCION:
-        estado = (f"NO CALCULABLE: hay {meses} meses completos con demanda previa y hacen falta al menos "
-                  f"{config.MESES_MINIMOS_PREDICCION}. Usar el histórico sintético para demostrar el método.")
-        return con_metadatos({**vacio, "estado": estado}, datos, len(df))
+        vacio = {
+            "metricas": pd.DataFrame(),
+            "por_modelo": pd.DataFrame(),
+            "serie": pd.DataFrame(),
+            "detalle": pd.DataFrame(),
+            "estado": (f"NO CALCULABLE: hay {meses} meses completos con demanda previa y hacen falta al menos "
+                        f"{config.MESES_MINIMOS_PREDICCION}. Usar el histórico sintético para demostrar el método."),
+        }
+        return con_metadatos(vacio, datos, len(dataset))
 
-    # Entrenar y predecir: numéricas tal cual, modelo en one-hot y RandomForest
-    entrenamiento, prueba = separar_por_fecha(df)
+    # Entrenar y predecir: las numéricas tal cual, el modelo en one-hot y RandomForest
+    entrenamiento, prueba = separar_por_fecha(dataset)
     preparacion = ColumnTransformer([
         ("numericas", "passthrough", PREDICTORES_NUMERICOS),
         ("modelo", OneHotEncoder(handle_unknown="ignore"), PREDICTOR_MODELO),
     ])
     bosque = RandomForestRegressor(n_estimators=300, max_depth=6, min_samples_leaf=3, random_state=config.SEMILLA)
     regresor = Pipeline([("preparacion", preparacion), ("bosque", bosque)])
-    regresor.fit(entrenamiento[PREDICTORES_NUMERICOS + PREDICTOR_MODELO], entrenamiento[OBJETIVO])
+    columnas_entrada = PREDICTORES_NUMERICOS + PREDICTOR_MODELO
+    regresor.fit(entrenamiento[columnas_entrada], entrenamiento[OBJETIVO])
 
     prueba = prueba.copy()
     prueba["baseline"] = prueba["demanda_mes_anterior"]
-    prueba["prediccion"] = regresor.predict(prueba[PREDICTORES_NUMERICOS + PREDICTOR_MODELO]).round(1)
+    prueba["prediccion"] = regresor.predict(prueba[columnas_entrada]).round(1)
 
     # Métricas generales
     mae_base, rmse_base = errores(prueba[OBJETIVO], prueba["baseline"])
     mae_modelo, rmse_modelo = errores(prueba[OBJETIVO], prueba["prediccion"])
     metricas = pd.DataFrame([
         {"modelo": "baseline", "descripcion": "repite las unidades del mes anterior", "mae": mae_base,
-         "rmse": rmse_base},
+        "rmse": rmse_base},
         {"modelo": "RandomForestRegressor", "descripcion": "300 árboles, profundidad máxima 6", "mae": mae_modelo,
-         "rmse": rmse_modelo},
+        "rmse": rmse_modelo},
     ])
-    metricas["mejora_mae_pct"] = (mae_base - metricas["mae"]) / mae_base * 100 if mae_base else np.nan
+    if mae_base:
+        metricas["mejora_mae_pct"] = (mae_base - metricas["mae"]) / mae_base * 100
+    else:
+        metricas["mejora_mae_pct"] = np.nan
     metricas = metricas.round(2)
 
     # Error de cada modelo de zapatilla
-    por_modelo = prueba.groupby(["id_modelo", "modelo"]).apply(
-        lambda g: pd.Series({
-            "unidades_reales": int(g[OBJETIVO].sum()),
-            "mae_baseline": mean_absolute_error(g[OBJETIVO], g["baseline"]),
-            "mae_modelo": mean_absolute_error(g[OBJETIVO], g["prediccion"]),
-        }), include_groups=False).reset_index().round(2)
-    por_modelo["mejor"] = np.where(por_modelo["mae_modelo"] < por_modelo["mae_baseline"], "modelo", "baseline")
+    filas = []
+    for (id_modelo, nombre_modelo), meses_del_modelo in prueba.groupby(["id_modelo", "modelo"]):
+        real = meses_del_modelo[OBJETIVO]
+        filas.append({
+            "id_modelo": id_modelo,
+            "modelo": nombre_modelo,
+            "unidades_reales": int(real.sum()),
+            "mae_baseline": mean_absolute_error(real, meses_del_modelo["baseline"]),
+            "mae_modelo": mean_absolute_error(real, meses_del_modelo["prediccion"]),
+        })
+    por_modelo = pd.DataFrame(filas).round(2)
+
+    mejor = []
+    for _, fila in por_modelo.iterrows():
+        if fila["mae_modelo"] < fila["mae_baseline"]:
+            mejor.append("modelo")
+        else:
+            mejor.append("baseline")
+    por_modelo["mejor"] = mejor
     por_modelo = por_modelo.sort_values("mae_modelo", ascending=False).reset_index(drop=True)
 
     # Serie mensual real y prevista para el gráfico
-    historico = df.groupby("mes")[OBJETIVO].sum().rename("real")
+    historico = dataset.groupby("mes")[OBJETIVO].sum().rename("real")
     previsto = prueba.groupby("mes")[["baseline", "prediccion"]].sum()
     serie = historico.to_frame().join(previsto).reset_index()
-    serie["conjunto"] = np.where(serie["mes"].isin(prueba["mes"]), "prueba", "entrenamiento")
+    meses_prueba = list(prueba["mes"].unique())
+    conjunto = []
+    for mes in serie["mes"]:
+        if mes in meses_prueba:
+            conjunto.append("prueba")
+        else:
+            conjunto.append("entrenamiento")
+    serie["conjunto"] = conjunto
 
     # Texto de estado con el resultado
     peor = por_modelo.iloc[0]
     if mae_modelo < mae_base:
         resumen = (f"El modelo mejora al baseline: MAE {mae_modelo:.1f} frente a {mae_base:.1f} pares por modelo y "
-                   "mes.")
+                    "mes.")
     else:
         resumen = (f"El modelo NO mejora al baseline (MAE {mae_modelo:.1f} frente a {mae_base:.1f}): con este "
-                   "histórico, repetir el mes anterior es igual de útil y más sencillo.")
+                    "histórico, repetir el mes anterior es igual de útil y más sencillo.")
     estado = (f"CALCULADO con datos {datos['origen']}: entrenamiento {entrenamiento['mes'].min()} a "
-              f"{entrenamiento['mes'].max()} ({len(entrenamiento)} filas), prueba {prueba['mes'].min()} a "
-              f"{prueba['mes'].max()} ({len(prueba)} filas). {resumen} Mayor error: {peor['modelo']} "
-              f"(MAE {peor['mae_modelo']:.1f}).")
+                f"{entrenamiento['mes'].max()} ({len(entrenamiento)} filas), prueba {prueba['mes'].min()} a "
+                f"{prueba['mes'].max()} ({len(prueba)} filas). {resumen} Mayor error: {peor['modelo']} "
+                f"(MAE {peor['mae_modelo']:.1f}).")
 
-    detalle = prueba[["mes", "id_modelo", "modelo", OBJETIVO, "baseline", "prediccion"]].rename(
-        columns={OBJETIVO: "real"})
-    return con_metadatos({"estado": estado, "metricas": metricas, "por_modelo": por_modelo, "serie": serie,
-                          "detalle": detalle}, datos, len(df))
+    detalle = prueba[["mes", "id_modelo", "modelo", OBJETIVO, "baseline", "prediccion"]]
+    detalle = detalle.rename(columns={OBJETIVO: "real"})
+    resultado = {
+        "estado": estado,
+        "metricas": metricas,
+        "por_modelo": por_modelo,
+        "serie": serie,
+        "detalle": detalle,
+    }
+    return con_metadatos(resultado, datos, len(dataset))
 
 
 # Pares reales frente a baseline y predicción, con los meses de prueba sombreados
@@ -137,12 +186,17 @@ def figura_real_vs_prediccion(resultado, datos):
     serie = resultado["serie"]
     figura, eje = plt.subplots(figsize=(11, 6))
     eje.set_title("Pares vendidos: real frente a predicción", loc="left", fontweight="bold", pad=28)
-    eje.text(0, 1.02, f"Datos {datos['origen']} · suma de todos los modelos · últimos {config.MESES_PRUEBA} meses "
-             "reservados para prueba", transform=eje.transAxes, fontsize=10, color="0.4")
+    subtitulo = (f"Datos {datos['origen']} · suma de todos los modelos · últimos {config.MESES_PRUEBA} meses "
+                "reservados para prueba")
+    eje.text(0, 1.02, subtitulo, transform=eje.transAxes, fontsize=10, color="0.4")
+    ejecucion = datos.get("ejecucion")
+    if ejecucion is None:
+        ejecucion = pd.Timestamp.now()
+    figura.text(0.01, 0.005, f"Ejecución {ejecucion:%Y-%m-%d %H:%M:%S}", fontsize=8, color="0.45")
 
     eje.plot(serie["mes"], serie["real"], marker="o", color=(0.15, 0.17, 0.25), label="Real")
     eje.plot(serie["mes"], serie["baseline"], marker="s", linestyle="--", color=(0.98, 0.65, 0.20),
-             label="Baseline (mes anterior)")
+            label="Baseline (mes anterior)")
     eje.plot(serie["mes"], serie["prediccion"], marker="D", color=(0.93, 0.27, 0.45), label="RandomForest")
     inicio_prueba = serie.index[serie["conjunto"] == "prueba"].min()
     eje.axvspan(inicio_prueba - 0.5, len(serie) - 0.5, color="0.9", zorder=0, label="Meses de prueba")

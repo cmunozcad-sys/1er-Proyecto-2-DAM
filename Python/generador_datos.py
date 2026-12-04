@@ -1,15 +1,17 @@
-"""Genera un histórico SINTÉTICO de Sneaker Factory para pruebas de ciencia de datos.
+# Genera un histórico SINTÉTICO de Sneaker Factory para probar los análisis.
+# Lo que simula (no es la demanda real):
+# - 24 meses seguidos con un crecimiento suave y temporadas por categoría: fútbol y botas suben en
+#   septiembre-octubre y enero, correr en primavera y baloncesto en otoño.
+# - Black Friday: más pedidos la última semana de noviembre y descuento en los estándar. Rebajas la primera
+#   quincena de enero. Cada enero los precios suben un 3 %.
+# - Algunos modelos salen a mitad del periodo y otro se deja de vender.
+# - Parte de los clientes están desde el principio y el resto se van dando de alta; algunos dejan de comprar.
+# - Unos pocos modelos y unos pocos clientes se llevan gran parte de las ventas.
+# - Clubes y equipos piden sobre todo Custom con muchos pares en varias tallas y recargo por personalizar;
+#   los particulares, pedidos estándar de uno o dos pares. A veces hay pedidos de club muy grandes (atípicos).
+# - Las tallas giran alrededor de la 41 y los modelos de correr tienen medias tallas.
+# - En las últimas semanas hay más borradores pendientes.
 
-Hipótesis de simulación (no representan la demanda real):
-- 24 meses consecutivos con crecimiento suave y estacionalidad por categoría: fútbol y botas suben en septiembre-octubre y enero, correr en primavera y baloncesto en otoño.
-- Campañas: Black Friday concentra pedidos en la última semana de noviembre con descuento en pedidos estándar, y las rebajas de enero bajan el precio la primera quincena. En enero de cada año los precios suben un 3 %.
-- Ciclo de vida: algunos modelos se lanzan a mitad del periodo y otro se retira del catálogo.
-- Clientes: parte de la cartera existe desde el inicio y el resto se da de alta de forma escalonada; algunos clientes dejan de comprar (abandono).
-- La popularidad de los modelos y el volumen de compra de los clientes no es uniforme: unos pocos concentran gran parte de las ventas.
-- Los clubes y equipos hacen sobre todo pedidos Custom de muchos pares en varias tallas, con recargo por personalización; los particulares, pedidos estándar de uno o dos pares. De forma ocasional hay pedidos de club muy grandes, legítimos, que sirven para estudiar atípicos.
-- Las tallas siguen una distribución centrada en la 41; los modelos de correr tienen también medias tallas.
-- Los pedidos de las últimas semanas tienen más borradores pendientes.
-"""
 import argparse
 
 import numpy as np
@@ -64,8 +66,7 @@ TIPOS_CLIENTE = {"CLUB": 0.30, "EQUIPO": 0.20, "EMPRESA": 0.15, "PARTICULAR": 0.
 PROB_CUSTOM = {"CLUB": 0.70, "EQUIPO": 0.60, "EMPRESA": 0.40, "PARTICULAR": 0.05}
 PROB_CANCELACION = {"CUSTOM": 0.12, "ESTANDAR": 0.08}
 # Ciudades de los clientes
-CIUDADES = ["Madrid", "Getafe", "Alcalá de Henares", "Toledo", "Segovia", "Guadalajara", "Leganés", "Móstoles",
-            "Fuenlabrada", "Ávila"]
+CIUDADES = ["Madrid", "Getafe", "Alcalá de Henares", "Toledo", "Segovia", "Guadalajara", "Leganés", "Móstoles", "Fuenlabrada", "Ávila"]
 
 
 # Número de mes desde el inicio del histórico
@@ -83,18 +84,34 @@ def tallas_de(categoria):
     return np.arange(35, 47, 1.0)
 
 
-# Tabla de modelos con una popularidad aleatoria
-def generar_modelos(rng):
+# Tabla de modelos con una popularidad al azar
+def generar_modelos(azar):
     filas = []
-    for i, (nombre, categoria, precio, lanzamiento, retirada) in enumerate(MODELOS, start=1):
+    id_modelo = 1
+    for nombre, categoria, precio, lanzamiento, retirada in MODELOS:
+        # Si no tiene fecha de lanzamiento está desde el mes 0, y si no se retira llega hasta el final
+        mes_alta = 0
+        if lanzamiento:
+            mes_alta = indice_mes(lanzamiento)
+        mes_baja = MESES
+        if retirada:
+            mes_baja = indice_mes(retirada)
+
         filas.append({
-            "id_modelo": i, "ref_odoo": f"SF-{i:03d}", "nombre": nombre, "categoria": categoria,
-            "precio_base": precio, "personalizable": categoria != "correr", "activo": retirada is None,
-            "mes_alta": indice_mes(lanzamiento) or 0,
-            "mes_baja": indice_mes(retirada) if retirada else MESES,
+            "id_modelo": id_modelo,
+            "ref_odoo": f"SF-{id_modelo:03d}",
+            "nombre": nombre,
+            "categoria": categoria,
+            "precio_base": precio,
+            "personalizable": categoria != "correr",
+            "activo": retirada is None,
+            "mes_alta": mes_alta,
+            "mes_baja": mes_baja,
         })
+        id_modelo += 1
     modelos = pd.DataFrame(filas)
-    modelos["popularidad"] = rng.dirichlet(np.full(len(modelos), 1.5))
+    # Reparte la popularidad entre los modelos (todas suman 1)
+    modelos["popularidad"] = azar.dirichlet(np.full(len(modelos), 1.5))
     return modelos
 
 
@@ -103,35 +120,51 @@ def generar_variantes(modelos):
     filas = []
     for _, modelo in modelos.iterrows():
         for color in COLORES:
-            filas.append({"id_variante": len(filas) + 1, "id_modelo": modelo["id_modelo"], "color": color, "categoria": modelo["categoria"]})
+            filas.append({
+                "id_variante": len(filas) + 1,
+                "id_modelo": modelo["id_modelo"],
+                "color": color,
+                "categoria": modelo["categoria"],
+            })
     return pd.DataFrame(filas)
 
 
 # Clientes con alta escalonada, abandono y un peso de compra desigual
-def generar_clientes(rng):
-    tipos = rng.choice(list(TIPOS_CLIENTE), size=NUM_CLIENTES, p=list(TIPOS_CLIENTE.values()))
-    mes_alta = np.zeros(NUM_CLIENTES, dtype=int)
-    mes_alta[CLIENTES_INICIALES:] = np.sort(rng.integers(1, MESES - 2, NUM_CLIENTES - CLIENTES_INICIALES))
+def generar_clientes(azar):
+    tipos = azar.choice(list(TIPOS_CLIENTE), size=NUM_CLIENTES, p=list(TIPOS_CLIENTE.values()))
 
-    abandona = rng.random(NUM_CLIENTES) < 0.20
-    mes_baja = np.where(abandona, np.minimum(mes_alta + rng.integers(6, 15, NUM_CLIENTES), MESES), MESES)
+    # Los primeros clientes están desde el mes 0 y el resto se dan de alta más tarde
+    mes_alta = np.zeros(NUM_CLIENTES, dtype=int)
+    clientes_nuevos = NUM_CLIENTES - CLIENTES_INICIALES
+    mes_alta[CLIENTES_INICIALES:] = np.sort(azar.integers(1, MESES - 2, clientes_nuevos))
+
+    # Un 20 % deja de comprar entre 6 y 14 meses después de darse de alta
+    abandona = azar.random(NUM_CLIENTES) < 0.20
+    meses_que_dura = azar.integers(6, 15, NUM_CLIENTES)
+    mes_baja = np.where(abandona, np.minimum(mes_alta + meses_que_dura, MESES), MESES)
+
+    referencias = []
+    for numero in range(1, NUM_CLIENTES + 1):
+        referencias.append(f"CLI-{numero:03d}")
 
     clientes = pd.DataFrame({
         "id_cliente": np.arange(1, NUM_CLIENTES + 1),
-        "ref_odoo": [f"CLI-{i:03d}" for i in range(1, NUM_CLIENTES + 1)],
+        "ref_odoo": referencias,
         "tipo": tipos,
-        "ciudad": rng.choice(CIUDADES, size=NUM_CLIENTES),
+        "ciudad": azar.choice(CIUDADES, size=NUM_CLIENTES),
         "activo": mes_baja == MESES,
         "mes_alta": mes_alta,
         "mes_baja": mes_baja,
     })
-    clientes["peso"] = rng.pareto(2.5, NUM_CLIENTES) + 0.3
+    # Cuánto compra cada cliente: unos pocos compran mucho más que el resto
+    clientes["peso"] = azar.pareto(2.5, NUM_CLIENTES) + 0.3
     return clientes
 
 
 # Genera los pedidos y sus líneas mes a mes
-def generar_pedidos(rng, clientes, modelos, variantes):
-    pedidos, lineas = [], []
+def generar_pedidos(azar, clientes, modelos, variantes):
+    pedidos = []
+    lineas = []
     fin = FECHA_INICIO + pd.DateOffset(months=MESES)
 
     for mes in range(MESES):
@@ -140,131 +173,197 @@ def generar_pedidos(rng, clientes, modelos, variantes):
         activos = clientes[(clientes["mes_alta"] <= mes) & (clientes["mes_baja"] > mes)]
 
         # Número de pedidos del mes según estacionalidad, campaña, tendencia y clientes activos
-        factor_mes = np.mean([ESTACIONALIDAD[c][inicio.month - 1] for c in disponibles["categoria"]])
-        factor_mes *= FACTOR_CAMPANA.get(inicio.month, 1.0)
+        pesos_del_mes = []
+        for categoria in disponibles["categoria"]:
+            pesos_del_mes.append(ESTACIONALIDAD[categoria][inicio.month - 1])
+        factor_mes = np.mean(pesos_del_mes)
+        factor_mes = factor_mes * FACTOR_CAMPANA.get(inicio.month, 1.0)
         tendencia = 1 + 0.015 * mes
-        num_pedidos = rng.poisson(PEDIDOS_POR_MES * factor_mes * tendencia * len(activos) / CLIENTES_INICIALES)
+        pedidos_esperados = PEDIDOS_POR_MES * factor_mes * tendencia * len(activos) / CLIENTES_INICIALES
+        num_pedidos = azar.poisson(pedidos_esperados)
 
-        estacion = disponibles["categoria"].map(lambda c: ESTACIONALIDAD[c][inicio.month - 1])
-        peso_modelos = (disponibles["popularidad"] * estacion).to_numpy()
+        # Probabilidad de cada modelo y de cada cliente este mes
+        peso_modelos = (disponibles["popularidad"] * pesos_del_mes).to_numpy()
         peso_modelos = peso_modelos / peso_modelos.sum()
         peso_clientes = (activos["peso"] / activos["peso"].sum()).to_numpy()
 
         # Momento de cada pedido dentro del mes, con más pedidos en la semana de Black Friday
         dias = inicio.days_in_month
-        minutos = rng.integers(0, dias * 24 * 60, num_pedidos)
+        minutos_del_mes = dias * 24 * 60
+        minutos = azar.integers(0, minutos_del_mes, num_pedidos)
         if inicio.month == 11:
-            black_friday = rng.random(num_pedidos) < 0.35
-            minutos[black_friday] = rng.integers(23 * 24 * 60, dias * 24 * 60, black_friday.sum())
+            black_friday = azar.random(num_pedidos) < 0.35
+            minutos[black_friday] = azar.integers(23 * 24 * 60, minutos_del_mes, black_friday.sum())
 
         # Cada pedido: cliente, tipo, modelos, tallas y cantidades
         for minuto in np.sort(minutos):
             id_pedido = len(pedidos) + 1
-            cliente = activos.iloc[rng.choice(len(activos), p=peso_clientes)]
-            custom = rng.random() < PROB_CUSTOM[cliente["tipo"]]
+            posicion_cliente = azar.choice(len(activos), p=peso_clientes)
+            cliente = activos.iloc[posicion_cliente]
+            custom = azar.random() < PROB_CUSTOM[cliente["tipo"]]
             fecha = inicio + pd.Timedelta(minutes=int(minuto))
-            grande = custom and cliente["tipo"] == "CLUB" and rng.random() < PROB_PEDIDO_GRANDE
+            grande = custom and cliente["tipo"] == "CLUB" and azar.random() < PROB_PEDIDO_GRANDE
 
+            # Un Custom es de un solo modelo en varias tallas; un estándar, de 1 a 3 modelos en una talla
             if custom:
-                elegidos = rng.choice(disponibles.index, size=1, p=peso_modelos)
-                num_tallas = int(rng.integers(8, 11)) if grande else int(rng.integers(3, 9))
+                elegidos = azar.choice(disponibles.index, size=1, p=peso_modelos)
+                if grande:
+                    num_tallas = int(azar.integers(8, 11))
+                else:
+                    num_tallas = int(azar.integers(3, 9))
             else:
-                elegidos = rng.choice(disponibles.index, size=int(rng.integers(1, 4)), p=peso_modelos)
+                cuantos_modelos = int(azar.integers(1, 4))
+                elegidos = azar.choice(disponibles.index, size=cuantos_modelos, p=peso_modelos)
                 num_tallas = 1
 
             usadas = set()
             for indice in elegidos:
                 modelo = disponibles.loc[indice]
-                opciones = variantes[variantes["id_modelo"] == modelo["id_modelo"]]["id_variante"].to_numpy()
-                id_variante = int(rng.choice(opciones))
+                variantes_del_modelo = variantes[variantes["id_modelo"] == modelo["id_modelo"]]
+                id_variante = int(azar.choice(variantes_del_modelo["id_variante"].to_numpy()))
 
-                precio = modelo["precio_base"] / (1 + SUBIDA_ANUAL) ** (2026 - fecha.year)
+                # Precio: más barato en años anteriores, descuentos en campañas y recargo si es Custom
+                anios_antes = 2026 - fecha.year
+                precio = modelo["precio_base"] / (1 + SUBIDA_ANUAL) ** anios_antes
                 if not custom and fecha.month == 11 and fecha.day >= 24:
-                    precio *= 0.75
+                    precio = precio * 0.75
                 elif not custom and fecha.month == 1 and fecha.day <= 15:
-                    precio *= 0.80
+                    precio = precio * 0.80
                 if custom:
-                    precio += RECARGO_CUSTOM
+                    precio = precio + RECARGO_CUSTOM
                 precio = round(precio, 2)
 
+                # Las tallas cercanas a la 41 tienen más probabilidad (forma de campana)
                 tallas = tallas_de(modelo["categoria"])
                 probabilidades = np.exp(-0.5 * ((tallas - 41) / 2.2) ** 2)
-                probabilidades /= probabilidades.sum()
-                elegidas = rng.choice(tallas, size=min(num_tallas, len(tallas)), replace=not custom, p=probabilidades)
+                probabilidades = probabilidades / probabilidades.sum()
+                cuantas_tallas = min(num_tallas, len(tallas))
+                elegidas = azar.choice(tallas, size=cuantas_tallas, replace=not custom, p=probabilidades)
+
                 for talla in elegidas:
+                    # No se repite la misma variante y talla en un pedido
                     if (id_variante, talla) in usadas:
                         continue
                     usadas.add((id_variante, talla))
                     if grande:
-                        cantidad = int(rng.integers(10, 21))
+                        cantidad = int(azar.integers(10, 21))
                     elif custom:
-                        cantidad = int(rng.integers(2, 11))
+                        cantidad = int(azar.integers(2, 11))
                     else:
-                        cantidad = int(rng.choice([1, 1, 1, 2]))
+                        cantidad = int(azar.choice([1, 1, 1, 2]))
                     lineas.append({
-                        "id_linea": len(lineas) + 1, "id_pedido": id_pedido, "id_variante": id_variante,
-                        "id_modelo": int(modelo["id_modelo"]), "color": COLORES[(id_variante - 1) % len(COLORES)],
-                        "talla": float(talla), "cantidad": cantidad, "precio_unitario": precio,
-                        "logo_club": custom and cliente["tipo"] in ("CLUB", "EQUIPO"), "personalizada": custom,
+                        "id_linea": len(lineas) + 1,
+                        "id_pedido": id_pedido,
+                        "id_variante": id_variante,
+                        "id_modelo": int(modelo["id_modelo"]),
+                        "color": COLORES[(id_variante - 1) % len(COLORES)],
+                        "talla": float(talla),
+                        "cantidad": cantidad,
+                        "precio_unitario": precio,
+                        "logo_club": custom and cliente["tipo"] in ("CLUB", "EQUIPO"),
+                        "personalizada": custom,
                     })
 
             # Estado y fechas del pedido
-            tipo = "CUSTOM" if custom else "ESTANDAR"
-            reciente = (fin - fecha).days <= 21
-            prob_borrador = 0.35 if reciente else 0.06
-            prob_cancelado = PROB_CANCELACION[tipo]
-            estado = rng.choice(["CONFIRMADO", "CANCELADO", "BORRADOR"],
-                                p=[1 - prob_borrador - prob_cancelado, prob_cancelado, prob_borrador])
+            if custom:
+                tipo = "CUSTOM"
+                prefijo = "CUS"
+            else:
+                tipo = "ESTANDAR"
+                prefijo = "PED"
 
-            confirmacion = fecha + pd.Timedelta(hours=int(rng.integers(1, 48)))
-            dias_entrega = int(rng.integers(20, 36) if custom else rng.integers(3, 13))
+            # Los pedidos de las últimas 3 semanas tienen más probabilidad de seguir en borrador
+            reciente = (fin - fecha).days <= 21
+            if reciente:
+                prob_borrador = 0.35
+            else:
+                prob_borrador = 0.06
+            prob_cancelado = PROB_CANCELACION[tipo]
+            prob_confirmado = 1 - prob_borrador - prob_cancelado
+            estado = azar.choice(["CONFIRMADO", "CANCELADO", "BORRADOR"], p=[prob_confirmado, prob_cancelado, prob_borrador])
+
+            confirmacion = fecha + pd.Timedelta(hours=int(azar.integers(1, 48)))
+            if custom:
+                dias_entrega = int(azar.integers(20, 36))
+            else:
+                dias_entrega = int(azar.integers(3, 13))
+
+            # Un borrador todavía no tiene fechas de entrega ni de confirmación
+            fecha_entrega = None
+            fecha_confirmacion = None
+            if estado != "BORRADOR":
+                fecha_entrega = (fecha + pd.Timedelta(days=dias_entrega)).normalize()
+                fecha_confirmacion = confirmacion
+            fecha_cancelacion = None
+            if estado == "CANCELADO":
+                fecha_cancelacion = confirmacion + pd.Timedelta(days=int(azar.integers(1, 10)))
+
             pedidos.append({
                 "id_pedido": id_pedido,
-                "ref_odoo": f"{'CUS' if custom else 'PED'}-{id_pedido:04d}",
+                "ref_odoo": f"{prefijo}-{id_pedido:04d}",
                 "tipo": tipo,
                 "estado": estado,
                 "fecha_pedido": fecha,
-                "fecha_entrega_prevista": None if estado == "BORRADOR" else
-                (fecha + pd.Timedelta(days=dias_entrega)).normalize(),
-                "fecha_confirmacion": None if estado == "BORRADOR" else confirmacion,
-                "fecha_cancelacion": confirmacion + pd.Timedelta(days=int(rng.integers(1, 10)))
-                if estado == "CANCELADO" else None,
+                "fecha_entrega_prevista": fecha_entrega,
+                "fecha_confirmacion": fecha_confirmacion,
+                "fecha_cancelacion": fecha_cancelacion,
                 "id_cliente": int(cliente["id_cliente"]),
             })
 
     # El total de cada pedido es la suma de sus líneas
     pedidos = pd.DataFrame(pedidos)
     lineas = pd.DataFrame(lineas)
-    importes = (lineas["cantidad"] * lineas["precio_unitario"]).groupby(lineas["id_pedido"]).sum().round(2)
-    pedidos["total"] = pedidos["id_pedido"].map(importes)
+    importe_lineas = lineas["cantidad"] * lineas["precio_unitario"]
+    total_por_pedido = importe_lineas.groupby(lineas["id_pedido"]).sum().round(2)
+    pedidos["total"] = pedidos["id_pedido"].map(total_por_pedido)
     return pedidos, lineas
 
 
 # Stock por variante y talla; los modelos retirados se quedan a 0
-def generar_stock(rng, modelos, variantes):
+def generar_stock(azar, modelos, variantes):
     filas = []
     modelos = modelos.set_index("id_modelo")
     for _, variante in variantes.iterrows():
         modelo = modelos.loc[variante["id_modelo"]]
-        media = 0 if not modelo["activo"] else 10 + 120 * modelo["popularidad"]
+        # Los modelos más populares tienen más stock
+        if modelo["activo"]:
+            media = 10 + 120 * modelo["popularidad"]
+        else:
+            media = 0
         for talla in tallas_de(variante["categoria"]):
-            filas.append({"id_variante": variante["id_variante"], "id_modelo": variante["id_modelo"], "color": variante["color"], "talla": float(talla), "cantidad": int(rng.poisson(media)), "stock_minimo": 5, "ultima_actualizacion": FECHA_STOCK})
+            filas.append({
+                "id_variante": variante["id_variante"],
+                "id_modelo": variante["id_modelo"],
+                "color": variante["color"],
+                "talla": float(talla),
+                "cantidad": int(azar.poisson(media)),
+                "stock_minimo": 5,
+                "ultima_actualizacion": FECHA_STOCK,
+            })
     return pd.DataFrame(filas)
+
+
+# Fecha del primer día de un mes contado desde el inicio del histórico
+def fecha_del_mes(numero_mes):
+    return FECHA_INICIO + pd.DateOffset(months=int(numero_mes))
 
 
 # Genera todas las tablas con una semilla. La fecha de alta queda antes de la primera compra
 def generar(semilla=config.SEMILLA):
-    rng = np.random.default_rng(semilla)
-    modelos = generar_modelos(rng)
+    azar = np.random.default_rng(semilla)
+    modelos = generar_modelos(azar)
     variantes = generar_variantes(modelos)
-    clientes = generar_clientes(rng)
-    pedidos, lineas = generar_pedidos(rng, clientes, modelos, variantes)
-    stock = generar_stock(rng, modelos, variantes)
+    clientes = generar_clientes(azar)
+    pedidos, lineas = generar_pedidos(azar, clientes, modelos, variantes)
+    stock = generar_stock(azar, modelos, variantes)
 
-    alta_teorica = clientes["mes_alta"].map(lambda m: FECHA_INICIO + pd.DateOffset(months=int(m)))
-    primera_compra = clientes["id_cliente"].map(pedidos.groupby("id_cliente")["fecha_pedido"].min())
+    # La fecha de alta es la más temprana entre la teórica y la primera compra, menos unos días
+    alta_teorica = clientes["mes_alta"].map(fecha_del_mes)
+    primera_compra_por_cliente = pedidos.groupby("id_cliente")["fecha_pedido"].min()
+    primera_compra = clientes["id_cliente"].map(primera_compra_por_cliente)
     alta = primera_compra.fillna(alta_teorica).combine(alta_teorica, min)
-    clientes["fecha_alta"] = (alta - pd.to_timedelta(rng.integers(1, 30, NUM_CLIENTES), unit="D")).dt.normalize()
+    dias_antes = pd.to_timedelta(azar.integers(1, 30, NUM_CLIENTES), unit="D")
+    clientes["fecha_alta"] = (alta - dias_antes).dt.normalize()
 
     return {
         "clientes": clientes[config.COLUMNAS_OBLIGATORIAS["clientes"]],
@@ -277,8 +376,13 @@ def generar(semilla=config.SEMILLA):
 
 # Copia del histórico con un error de cada regla, apuntado en errores_introducidos.csv
 def introducir_errores(tablas):
-    tablas = {nombre: df.copy().astype(object) for nombre, df in tablas.items()}
-    pedidos, lineas, stock = tablas["pedidos"], tablas["lineas"], tablas["stock"]
+    copias = {}
+    for nombre, tabla in tablas.items():
+        copias[nombre] = tabla.copy().astype(object)
+    tablas = copias
+    pedidos = tablas["pedidos"]
+    lineas = tablas["lineas"]
+    stock = tablas["stock"]
     errores = []
 
     # Apunta qué error se ha metido y dónde
@@ -318,21 +422,30 @@ def introducir_errores(tablas):
     repetida = lineas.loc[[1100]].assign(id_linea=nuevo_id)
     tablas["lineas"] = pd.concat([lineas, duplicada, repetida], ignore_index=True)
 
-    anotar("stock", f"{stock.at[0, 'id_variante']}-{stock.at[0, 'talla']}", "11", "stock negativo (-4)")
+    clave_0 = f"{stock.at[0, 'id_variante']}-{stock.at[0, 'talla']}"
+    anotar("stock", clave_0, "11", "stock negativo (-4)")
     stock.at[0, "cantidad"] = -4
-    anotar("stock", f"{stock.at[1, 'id_variante']}-{stock.at[1, 'talla']}", "11", "variante y talla duplicadas con distinta cantidad")
-    tablas["stock"] = pd.concat([stock, stock.loc[[1]].assign(cantidad=1)], ignore_index=True)
+    clave_1 = f"{stock.at[1, 'id_variante']}-{stock.at[1, 'talla']}"
+    anotar("stock", clave_1, "11", "variante y talla duplicadas con distinta cantidad")
+    copia_distinta = stock.loc[[1]].assign(cantidad=1)
+    tablas["stock"] = pd.concat([stock, copia_distinta], ignore_index=True)
 
     return tablas, pd.DataFrame(errores)
 
 
 # Guarda las tablas en CSV con las fechas en texto y NULL en los vacíos
 def guardar(tablas, carpeta):
-    for nombre, df in tablas.items():
-        salida = df.copy()
+    for nombre, tabla in tablas.items():
+        salida = tabla.copy()
         for columna in config.COLUMNAS_FECHA[nombre]:
             fechas = pd.to_datetime(salida[columna], errors="coerce")
-            texto = fechas.dt.strftime("%Y-%m-%d" if columna in ("fecha_alta", "fecha_entrega_prevista") else "%Y-%m-%d %H:%M:%S")
+            # Estas dos columnas son solo día; el resto llevan también la hora
+            if columna in ("fecha_alta", "fecha_entrega_prevista"):
+                formato = "%Y-%m-%d"
+            else:
+                formato = "%Y-%m-%d %H:%M:%S"
+            texto = fechas.dt.strftime(formato)
+            # Si no era una fecha válida se deja lo que había
             salida[columna] = texto.where(fechas.notna(), salida[columna])
         salida = salida.astype(object).where(salida.notna(), "NULL")
         guardar_csv(salida, carpeta / config.FICHEROS[nombre])
@@ -340,7 +453,8 @@ def guardar(tablas, carpeta):
 
 # Resumen de lo que se ha generado
 def resumen(tablas, semilla):
-    pedidos, lineas = tablas["pedidos"], tablas["lineas"]
+    pedidos = tablas["pedidos"]
+    lineas = tablas["lineas"]
     meses = pedidos["fecha_pedido"].dt.to_period("M")
     filas = [
         ("origen", "SINTETICO"),

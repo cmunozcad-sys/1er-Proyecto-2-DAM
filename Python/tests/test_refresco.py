@@ -61,14 +61,14 @@ def test_pedido_nuevo_con_dos_lineas_suma_una_sola_vez(carpeta):
     antes = refresco.ejecutar_ciclo(carpeta, "PRUEBA")
 
     pedido = {"id_pedido": "3", "ref_odoo": "PED-0002", "tipo": "ESTANDAR", "estado": "CONFIRMADO",
-              "fecha_pedido": "2026-10-10 11:00:00", "fecha_entrega_prevista": "2026-10-25",
-              "fecha_confirmacion": "2026-10-10 12:00:00", "fecha_cancelacion": "NULL", "total": "230.00",
-              "id_cliente": "2"}
+                "fecha_pedido": "2026-10-10 11:00:00", "fecha_entrega_prevista": "2026-10-25",
+                "fecha_confirmacion": "2026-10-10 12:00:00", "fecha_cancelacion": "NULL", "total": "230.00",
+                "id_cliente": "2"}
     lineas = [
         {"id_linea": "4", "id_pedido": "3", "id_variante": "1", "id_modelo": "1", "color": "negro", "talla": "40.0",
-         "cantidad": "2", "precio_unitario": "70.00", "logo_club": "False", "personalizada": "False"},
+        "cantidad": "2", "precio_unitario": "70.00", "logo_club": "False", "personalizada": "False"},
         {"id_linea": "5", "id_pedido": "3", "id_variante": "2", "id_modelo": "2", "color": "blanco", "talla": "42.0",
-         "cantidad": "1", "precio_unitario": "90.00", "logo_club": "False", "personalizada": "False"},
+        "cantidad": "1", "precio_unitario": "90.00", "logo_club": "False", "personalizada": "False"},
     ]
     escribir(carpeta, "pedidos", pd.concat([leer(carpeta, "pedidos"), pd.DataFrame([pedido])]))
     escribir(carpeta, "lineas", pd.concat([leer(carpeta, "lineas"), pd.DataFrame(lineas)]))

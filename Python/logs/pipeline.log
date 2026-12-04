@@ -2470,3 +2470,184 @@
 2026-11-19 17:44:11 | INFO | lineas: 53 filas leídas
 2026-11-19 17:44:11 | INFO | stock: 358 filas leídas
 2026-11-19 17:44:11 | INFO | Fin de carga | incidencias=1
+2026-11-26 11:04:23 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\0602d\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-11-26 11:04:23 | INFO | clientes: 10 filas leídas
+2026-11-26 11:04:23 | INFO | modelos: 40 filas leídas
+2026-11-26 11:04:23 | INFO | pedidos: 19 filas leídas
+2026-11-26 11:04:23 | INFO | lineas: 53 filas leídas
+2026-11-26 11:04:23 | INFO | stock: 358 filas leídas
+2026-11-26 11:04:23 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-11-26 11:04:23 | WARNING | clientes: incidencia advertencia | registro=7 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-11-26 11:04:23 | WARNING | clientes: incidencia advertencia | registro=8 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-11-26 11:04:23 | WARNING | clientes: incidencia advertencia | registro=12 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-11-26 11:04:23 | WARNING | clientes: incidencia advertencia | registro=16 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-11-26 11:04:23 | WARNING | pedidos: incidencia advertencia | registro=11 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-11-26 11:04:23 | WARNING | pedidos: incidencia advertencia | registro=12 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-11-26 11:04:23 | WARNING | pedidos: incidencia advertencia | registro=16 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-11-26 11:04:23 | WARNING | pedidos: incidencia advertencia | registro=17 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-11-26 11:04:23 | WARNING | pedidos: incidencia advertencia | registro=19 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-11-26 11:04:23 | INFO | Incidencias | origen=REAL | total=9 | bloqueantes=0 | recuperables=0 | advertencias=9
+2026-11-26 11:05:24 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\0602d\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-11-26 11:05:24 | INFO | clientes: 10 filas leídas
+2026-11-26 11:05:24 | INFO | modelos: 40 filas leídas
+2026-11-26 11:05:24 | INFO | pedidos: 19 filas leídas
+2026-11-26 11:05:24 | INFO | lineas: 53 filas leídas
+2026-11-26 11:05:24 | INFO | stock: 358 filas leídas
+2026-11-26 11:05:24 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-11-26 11:06:25 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\0602d\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-11-26 11:06:25 | INFO | clientes: 10 filas leídas
+2026-11-26 11:06:25 | INFO | modelos: 40 filas leídas
+2026-11-26 11:06:25 | INFO | pedidos: 19 filas leídas
+2026-11-26 11:06:25 | INFO | lineas: 53 filas leídas
+2026-11-26 11:06:25 | INFO | stock: 358 filas leídas
+2026-11-26 11:06:25 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-11-26 11:07:26 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\0602d\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-11-26 11:07:26 | INFO | clientes: 10 filas leídas
+2026-11-26 11:07:26 | INFO | modelos: 40 filas leídas
+2026-11-26 11:07:26 | INFO | pedidos: 19 filas leídas
+2026-11-26 11:07:26 | INFO | lineas: 53 filas leídas
+2026-11-26 11:07:26 | INFO | stock: 358 filas leídas
+2026-11-26 11:07:26 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-11-26 11:08:27 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\0602d\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-11-26 11:08:27 | INFO | clientes: 10 filas leídas
+2026-11-26 11:08:27 | INFO | modelos: 40 filas leídas
+2026-11-26 11:08:27 | INFO | pedidos: 19 filas leídas
+2026-11-26 11:08:27 | INFO | lineas: 53 filas leídas
+2026-11-26 11:08:27 | INFO | stock: 358 filas leídas
+2026-11-26 11:08:27 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-11-26 11:09:28 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\0602d\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-11-26 11:09:28 | INFO | clientes: 10 filas leídas
+2026-11-26 11:09:28 | INFO | modelos: 40 filas leídas
+2026-11-26 11:09:28 | INFO | pedidos: 19 filas leídas
+2026-11-26 11:09:28 | INFO | lineas: 53 filas leídas
+2026-11-26 11:09:28 | INFO | stock: 358 filas leídas
+2026-11-26 11:09:28 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-11-26 11:10:29 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\0602d\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-11-26 11:10:29 | INFO | clientes: 10 filas leídas
+2026-11-26 11:10:29 | INFO | modelos: 40 filas leídas
+2026-11-26 11:10:29 | INFO | pedidos: 19 filas leídas
+2026-11-26 11:10:29 | INFO | lineas: 53 filas leídas
+2026-11-26 11:10:29 | INFO | stock: 358 filas leídas
+2026-11-26 11:10:29 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-11-26 11:11:30 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\0602d\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-11-26 11:11:30 | INFO | clientes: 10 filas leídas
+2026-11-26 11:11:30 | INFO | modelos: 40 filas leídas
+2026-11-26 11:11:30 | INFO | pedidos: 19 filas leídas
+2026-11-26 11:11:30 | INFO | lineas: 53 filas leídas
+2026-11-26 11:11:30 | INFO | stock: 358 filas leídas
+2026-11-26 11:11:30 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-11-26 11:12:31 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\0602d\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-11-26 11:12:31 | INFO | clientes: 10 filas leídas
+2026-11-26 11:12:31 | INFO | modelos: 40 filas leídas
+2026-11-26 11:12:31 | INFO | pedidos: 19 filas leídas
+2026-11-26 11:12:31 | INFO | lineas: 53 filas leídas
+2026-11-26 11:12:31 | INFO | stock: 358 filas leídas
+2026-11-26 11:12:31 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-11-26 11:48:46 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\0602d\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-11-26 11:48:46 | INFO | clientes: 10 filas leídas
+2026-11-26 11:48:46 | INFO | modelos: 40 filas leídas
+2026-11-26 11:48:46 | INFO | pedidos: 19 filas leídas
+2026-11-26 11:48:46 | INFO | lineas: 53 filas leídas
+2026-11-26 11:48:46 | INFO | stock: 358 filas leídas
+2026-11-26 11:48:46 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-11-26 11:48:47 | WARNING | clientes: incidencia advertencia | registro=7 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-11-26 11:48:47 | WARNING | clientes: incidencia advertencia | registro=8 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-11-26 11:48:47 | WARNING | clientes: incidencia advertencia | registro=12 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-11-26 11:48:47 | WARNING | clientes: incidencia advertencia | registro=16 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-11-26 11:48:47 | WARNING | pedidos: incidencia advertencia | registro=11 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-11-26 11:48:47 | WARNING | pedidos: incidencia advertencia | registro=12 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-11-26 11:48:47 | WARNING | pedidos: incidencia advertencia | registro=16 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-11-26 11:48:47 | WARNING | pedidos: incidencia advertencia | registro=17 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-11-26 11:48:47 | WARNING | pedidos: incidencia advertencia | registro=19 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-11-26 11:48:47 | INFO | Incidencias | origen=REAL | total=9 | bloqueantes=0 | recuperables=0 | advertencias=9
+2026-11-26 11:49:47 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\0602d\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-11-26 11:49:47 | INFO | clientes: 10 filas leídas
+2026-11-26 11:49:47 | INFO | modelos: 40 filas leídas
+2026-11-26 11:49:47 | INFO | pedidos: 19 filas leídas
+2026-11-26 11:49:47 | INFO | lineas: 53 filas leídas
+2026-11-26 11:49:47 | INFO | stock: 358 filas leídas
+2026-11-26 11:49:47 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-11-26 11:50:48 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\0602d\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-11-26 11:50:48 | INFO | clientes: 10 filas leídas
+2026-11-26 11:50:48 | INFO | modelos: 40 filas leídas
+2026-11-26 11:50:48 | INFO | pedidos: 19 filas leídas
+2026-11-26 11:50:48 | INFO | lineas: 53 filas leídas
+2026-11-26 11:50:48 | INFO | stock: 358 filas leídas
+2026-11-26 11:50:48 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-11-26 11:51:49 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\0602d\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-11-26 11:51:49 | INFO | clientes: 10 filas leídas
+2026-11-26 11:51:49 | INFO | modelos: 40 filas leídas
+2026-11-26 11:51:49 | INFO | pedidos: 19 filas leídas
+2026-11-26 11:51:49 | INFO | lineas: 53 filas leídas
+2026-11-26 11:51:49 | INFO | stock: 358 filas leídas
+2026-11-26 11:51:49 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-11-26 11:52:50 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\0602d\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-11-26 11:52:50 | INFO | clientes: 10 filas leídas
+2026-11-26 11:52:50 | INFO | modelos: 40 filas leídas
+2026-11-26 11:52:50 | INFO | pedidos: 19 filas leídas
+2026-11-26 11:52:50 | INFO | lineas: 53 filas leídas
+2026-11-26 11:52:50 | INFO | stock: 358 filas leídas
+2026-11-26 11:52:50 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-11-26 11:53:51 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\0602d\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-11-26 11:53:51 | INFO | clientes: 10 filas leídas
+2026-11-26 11:53:51 | INFO | modelos: 40 filas leídas
+2026-11-26 11:53:51 | INFO | pedidos: 19 filas leídas
+2026-11-26 11:53:51 | INFO | lineas: 53 filas leídas
+2026-11-26 11:53:51 | INFO | stock: 358 filas leídas
+2026-11-26 11:53:51 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-11-26 11:54:52 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\0602d\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-11-26 11:54:52 | INFO | clientes: 10 filas leídas
+2026-11-26 11:54:52 | INFO | modelos: 40 filas leídas
+2026-11-26 11:54:52 | INFO | pedidos: 19 filas leídas
+2026-11-26 11:54:52 | INFO | lineas: 53 filas leídas
+2026-11-26 11:54:52 | INFO | stock: 358 filas leídas
+2026-11-26 11:54:52 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-11-26 11:55:53 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\0602d\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-11-26 11:55:53 | INFO | clientes: 10 filas leídas
+2026-11-26 11:55:53 | INFO | modelos: 40 filas leídas
+2026-11-26 11:55:53 | INFO | pedidos: 19 filas leídas
+2026-11-26 11:55:53 | INFO | lineas: 53 filas leídas
+2026-11-26 11:55:53 | INFO | stock: 358 filas leídas
+2026-11-26 11:55:53 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-11-26 11:56:54 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\0602d\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-11-26 11:56:54 | INFO | clientes: 10 filas leídas
+2026-11-26 11:56:54 | INFO | modelos: 40 filas leídas
+2026-11-26 11:56:54 | INFO | pedidos: 19 filas leídas
+2026-11-26 11:56:54 | INFO | lineas: 53 filas leídas
+2026-11-26 11:56:54 | INFO | stock: 358 filas leídas
+2026-11-26 11:56:54 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-11-26 11:57:55 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\0602d\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-11-26 11:57:55 | INFO | clientes: 10 filas leídas
+2026-11-26 11:57:55 | INFO | modelos: 40 filas leídas
+2026-11-26 11:57:55 | INFO | pedidos: 19 filas leídas
+2026-11-26 11:57:55 | INFO | lineas: 53 filas leídas
+2026-11-26 11:57:55 | INFO | stock: 358 filas leídas
+2026-11-26 11:57:55 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-11-26 11:58:56 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\0602d\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-11-26 11:58:56 | INFO | clientes: 10 filas leídas
+2026-11-26 11:58:56 | INFO | modelos: 40 filas leídas
+2026-11-26 11:58:56 | INFO | pedidos: 19 filas leídas
+2026-11-26 11:58:56 | INFO | lineas: 53 filas leídas
+2026-11-26 11:58:56 | INFO | stock: 358 filas leídas
+2026-11-26 11:58:56 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-11-26 11:59:57 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\0602d\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-11-26 11:59:57 | INFO | clientes: 10 filas leídas
+2026-11-26 11:59:57 | INFO | modelos: 40 filas leídas
+2026-11-26 11:59:57 | INFO | pedidos: 19 filas leídas
+2026-11-26 11:59:57 | INFO | lineas: 53 filas leídas
+2026-11-26 11:59:57 | INFO | stock: 358 filas leídas
+2026-11-26 11:59:57 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-11-26 12:00:58 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\0602d\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-11-26 12:00:58 | INFO | clientes: 10 filas leídas
+2026-11-26 12:00:58 | INFO | modelos: 40 filas leídas
+2026-11-26 12:00:58 | INFO | pedidos: 19 filas leídas
+2026-11-26 12:00:58 | INFO | lineas: 53 filas leídas
+2026-11-26 12:00:58 | INFO | stock: 358 filas leídas
+2026-11-26 12:00:58 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-11-26 12:01:59 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\0602d\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-11-26 12:01:59 | INFO | clientes: 10 filas leídas
+2026-11-26 12:01:59 | INFO | modelos: 40 filas leídas
+2026-11-26 12:01:59 | INFO | pedidos: 19 filas leídas
+2026-11-26 12:01:59 | INFO | lineas: 53 filas leídas
+2026-11-26 12:01:59 | INFO | stock: 358 filas leídas
+2026-11-26 12:01:59 | INFO | Fin de carga | incidencias al leer los ficheros=0

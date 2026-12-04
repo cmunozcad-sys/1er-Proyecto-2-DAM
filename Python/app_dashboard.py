@@ -15,30 +15,20 @@ except ImportError:
     prediccion = None
 
 # Título, icono y ancho de la página
-st.set_page_config(page_title="Sneaker Factory · Panel de datos", page_icon=str(interfaz.RECURSOS / "logo.png"),
-                   layout="wide")
+st.set_page_config(page_title="Sneaker Factory · Panel de datos", page_icon=str(interfaz.RECURSOS / "logo.png"), layout="wide")
 
 # Orígenes de datos, vistas y filtros del panel
 ORIGENES = {
     "Datos reales": (config.ENTRADA_REAL, "REAL"),
     "Histórico sintético": (config.ENTRADA_SINTETICA, "SINTETICO"),
 }
-VISTAS = ["01 · Dirección", "02 · Producto y ventas", "03 · Clientes", "04 · Almacén", "05 · Calidad y auditoría",
-          "06 · Modelos predictivos"]
+VISTAS = ["01 · Dirección", "02 · Producto y ventas", "03 · Clientes", "04 · Almacén", "05 · Calidad y auditoría", "06 · Modelos predictivos"]
 FILTROS = ["periodo", "modelos", "tallas", "tipos", "estados", "clientes"]
 
 
-# Caché de la predicción con datos sintéticos para no reentrenar en cada ciclo si los CSV no cambian
-@st.cache_data(show_spinner="Entrenando el modelo de predicción…")
-def predecir_sintetico(origen, huella_ficheros, _datos):
-    return prediccion.evaluar_prediccion(_datos)
-
-
-# Con datos reales se calcula siempre; con sintéticos se usa la caché
+# La predicción se recalcula en cada ciclo con los datos de ese ciclo (sin caché), igual que el resto
 def predecir(ciclo):
-    if ciclo["origen"] == "REAL":
-        return prediccion.evaluar_prediccion(ciclo["datos"])
-    return predecir_sintetico(ciclo["origen"], ciclo["huella"], ciclo["datos"])
+    return prediccion.evaluar_prediccion(ciclo["datos"])
 
 
 # Clave del filtro en session_state, distinta para cada origen
@@ -64,31 +54,49 @@ def actualizar_ahora():
 
 # Lee los filtros elegidos en la barra lateral
 def filtros_guardados():
-    filtros = {filtro: st.session_state.get(clave(filtro), []) for filtro in FILTROS if filtro != "periodo"}
+    filtros = {}
+    for filtro in FILTROS:
+        if filtro != "periodo":
+            filtros[filtro] = st.session_state.get(clave(filtro), [])
+
+    # El periodo solo cuenta si el usuario lo ha cambiado y ha elegido las dos fechas
     periodo = st.session_state.get(clave("periodo"), ())
     if st.session_state.get(clave("periodo_elegido")) and len(periodo) == 2:
-        filtros["fecha_desde"], filtros["fecha_hasta"] = periodo
+        filtros["fecha_desde"] = periodo[0]
+        filtros["fecha_hasta"] = periodo[1]
     return filtros
 
 
 # Pinta los filtros de la barra lateral
 def filtros_laterales(datos):
-    pedidos, lineas = datos["pedidos"], datos["lineas"]
+    pedidos = datos["pedidos"]
+    lineas = datos["lineas"]
     nombres_modelo = datos["modelos"].set_index("id_modelo")["nombre"]
     nombres_cliente = datos["clientes"].set_index("id_cliente")["ref_odoo"]
-    primera, ultima = pedidos["fecha_pedido"].min().date(), pedidos["fecha_pedido"].max().date()
+    primera = pedidos["fecha_pedido"].min().date()
+    ultima = pedidos["fecha_pedido"].max().date()
 
-    interfaz.titulo_lateral("Filtros", "Se aplican a todas las vistas. Vacío = sin restricción.")
-    st.date_input("Periodo del pedido", value=(primera, ultima), min_value=primera, max_value=ultima,
-                  format="DD/MM/YYYY", key=clave("periodo"), on_change=marcar_periodo)
-    st.multiselect("Modelo", sorted(lineas["id_modelo"].unique(), key=lambda i: nombres_modelo[i]),
-                   format_func=lambda i: nombres_modelo[i], placeholder="Todos", key=clave("modelos"))
-    st.multiselect("Talla", sorted(lineas["talla"].unique()), format_func=lambda t: f"{t:g}", placeholder="Todas",
-                   key=clave("tallas"))
+    # Funciones para que en los desplegables salga el nombre en vez del id
+    def nombre_modelo(id_modelo):
+        return nombres_modelo[id_modelo]
+
+    def nombre_cliente(id_cliente):
+        return nombres_cliente[id_cliente]
+
+    def texto_talla(talla):
+        return f"{talla:g}"
+
+    modelos = sorted(lineas["id_modelo"].unique(), key=nombre_modelo)
+    tallas = sorted(lineas["talla"].unique())
+    clientes = sorted(pedidos["id_cliente"].unique(), key=nombre_cliente)
+
+    interfaz.titulo_lateral("Filtros", "Se aplican a todas las vistas. Vacío = sin restricción. Los KPIs se " "calculan solo con los pedidos que cumplen los filtros, así que el " "denominador (pedidos o pares) también baja. Con modelo o talla, cada " "pedido cuenta solo sus líneas de ese modelo o talla.")
+    st.date_input("Periodo del pedido", value=(primera, ultima), min_value=primera, max_value=ultima, format="DD/MM/YYYY", key=clave("periodo"), on_change=marcar_periodo)
+    st.multiselect("Modelo", modelos, format_func=nombre_modelo, placeholder="Todos", key=clave("modelos"))
+    st.multiselect("Talla", tallas, format_func=texto_talla, placeholder="Todas", key=clave("tallas"))
     st.multiselect("Tipo de pedido", config.TIPOS_PEDIDO, placeholder="Todos", key=clave("tipos"))
     st.multiselect("Estado", config.ESTADOS_PEDIDO, placeholder="Todos", key=clave("estados"))
-    st.multiselect("Cliente", sorted(pedidos["id_cliente"].unique(), key=lambda c: nombres_cliente[c]),
-                   format_func=lambda c: nombres_cliente[c], placeholder="Todos", key=clave("clientes"))
+    st.multiselect("Cliente", clientes, format_func=nombre_cliente, placeholder="Todos", key=clave("clientes"))
     st.button("Restablecer filtros", on_click=restablecer_filtros, width="stretch")
 
 
@@ -104,13 +112,14 @@ def descargas(filtrados, origen):
     }
     for nombre, tabla in tablas.items():
         fichero = f"{tabla.attrs.get('nombre', nombre)}_{origen.lower()}.csv"
-        st.download_button(nombre, con_linaje(tabla).to_csv(index=False).encode("utf-8"), file_name=fichero,
-                           mime="text/csv", width="stretch", key=f"descarga_{nombre}")
+        contenido = con_linaje(tabla).to_csv(index=False).encode("utf-8")
+        st.download_button(nombre, contenido, file_name=fichero, mime="text/csv", width="stretch", key="descarga_" + nombre)
 
 
 # Pinta la cabecera, la barra de estado y la vista elegida
 def pintar(estado, carpeta, origen):
-    ultimo, valido = estado["ultimo"], estado["valido"]
+    ultimo = estado["ultimo"]
+    valido = estado["valido"]
     if valido:
         interfaz.cabecera(origen, valido["datos"]["fecha_corte"], valido["comprobado"])
     vistas.barra_refresco(ultimo, valido)
@@ -123,9 +132,9 @@ def pintar(estado, carpeta, origen):
     vista = st.segmented_control("Vista", VISTAS, default=VISTAS[0], key="vista", label_visibility="collapsed")
     filtros = filtros_guardados()
     filtrados = analiticas.aplicar_filtros(datos, filtros)
+    interfaz.fijar_periodo(filtrados)
     if filtrados["pedidos"].empty:
-        interfaz.aviso("Sin resultados", "Ningún pedido cumple los filtros elegidos. Prueba a quitar alguno.",
-                       "atencion")
+        interfaz.aviso("Sin resultados", "Ningún pedido cumple los filtros elegidos. Prueba a quitar alguno.", "atencion")
         return
 
     if vista == VISTAS[1]:
@@ -137,23 +146,39 @@ def pintar(estado, carpeta, origen):
     elif vista == VISTAS[4]:
         vistas.calidad(valido, datos, carpeta)
     elif vista == VISTAS[5]:
-        vistas.prediccion(predecir(valido) if prediccion else None, origen)
+        resultado = None
+        if prediccion:
+            resultado = predecir(valido)
+        vistas.prediccion(resultado, origen)
     else:
         vistas.direccion(datos, filtrados, filtros)
 
 
-# Fragmento que Streamlit vuelve a ejecutar cada INTERVALO_REFRESCO. Si toca, ejecuta un ciclo y guarda el último ciclo y el último válido
+# Fragmento que Streamlit vuelve a ejecutar cada INTERVALO_REFRESCO.
+# Si toca, ejecuta un ciclo y guarda el último ciclo y el último válido
 @st.fragment(run_every=config.INTERVALO_REFRESCO)
 def panel(carpeta, origen):
     completa = st.session_state.pop("ejecucion_completa", False)
     pedido = st.session_state.pop("actualizar_ahora", False)
-    estado = st.session_state.get(f"refresco_{origen}")
-    if pedido or refresco.toca_ciclo(estado["ultimo"]["comprobado"] if estado else None):
-        anterior = estado or {}
-        ultimo = anterior.get("ultimo")
-        ciclo = refresco.ejecutar_ciclo(carpeta, origen, ultimo["huella"] if ultimo else None)
-        estado = {"ultimo": ciclo, "valido": refresco.publicar(ciclo, anterior.get("valido"))}
-        st.session_state[f"refresco_{origen}"] = estado
+    estado = st.session_state.get("refresco_" + origen)
+
+    ultima_comprobacion = None
+    if estado:
+        ultima_comprobacion = estado["ultimo"]["comprobado"]
+
+    if pedido or refresco.toca_ciclo(ultima_comprobacion):
+        ultimo = None
+        valido_anterior = None
+        if estado:
+            ultimo = estado.get("ultimo")
+            valido_anterior = estado.get("valido")
+        huella_anterior = None
+        if ultimo:
+            huella_anterior = ultimo["huella"]
+
+        ciclo = refresco.ejecutar_ciclo(carpeta, origen, huella_anterior)
+        estado = {"ultimo": ciclo, "valido": refresco.publicar(ciclo, valido_anterior)}
+        st.session_state["refresco_" + origen] = estado
         if not completa and estado["valido"] is estado["ultimo"]:
             st.rerun()
     pintar(estado, carpeta, origen)
@@ -172,7 +197,7 @@ def main():
     st.session_state["ejecucion_completa"] = True
     panel(carpeta, origen)
 
-    valido = st.session_state[f"refresco_{origen}"]["valido"]
+    valido = st.session_state["refresco_" + origen]["valido"]
     if not valido:
         return
     with st.sidebar:

@@ -75,12 +75,33 @@ COLUMNAS_NUMERICAS = {
     "stock": ["talla", "cantidad", "stock_minimo"],
 }
 
-# Valores permitidos. Solo los pedidos CONFIRMADO cuentan como venta
+# Valores permitidos. Solo los pedidos CONFIRMADO cuentan como venta.
+# En Acceso a Datos no existe el estado ENTREGADO, así que no se puede contar
 ESTADOS_PEDIDO = ["BORRADOR", "CONFIRMADO", "CANCELADO"]
 ESTADOS_VENTA = ["CONFIRMADO"]
+
+# Cuándo se reconoce el ingreso: en el mes de la fecha del pedido (no en el de la confirmación)
+FECHA_RECONOCIMIENTO_INGRESO = "fecha_pedido"
+
+# Importes: netos sin IVA, redondeados a 2 decimales. Dos importes se consideran iguales si se diferencian
+# menos de 1 céntimo (sirve para comparar el total del pedido con sus líneas y Python con SQL)
+DECIMALES_IMPORTE = 2
+TOLERANCIA_IMPORTE = 0.01
 TIPOS_PEDIDO = ["ESTANDAR", "CUSTOM"]
 TIPOS_CLIENTE = ["CLUB", "EQUIPO", "EMPRESA", "PARTICULAR"]
 CATEGORIAS_MODELO = ["correr", "botas", "futbol", "baloncesto"]
+
+# Columnas que pueden venir vacías sin rechazar la fila, pero de las que se avisa (advertencia "NULO")
+COLUMNAS_AVISO_SI_VACIO = {
+    "clientes": ["ref_odoo", "ciudad", "activo"],
+    "modelos": ["ref_odoo", "nombre", "personalizable", "activo"],
+    "pedidos": ["ref_odoo"],
+    "lineas": ["color", "logo_club", "personalizada"],
+    "stock": ["color", "stock_minimo", "ultima_actualizacion"],
+}
+
+# Stock mínimo que se usa si viene vacío
+STOCK_MINIMO_POR_DEFECTO = 5
 
 # Rango de tallas válido
 TALLA_MIN = 30

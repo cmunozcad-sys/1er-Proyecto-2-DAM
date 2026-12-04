@@ -23,16 +23,22 @@ PROCEDENCIA = {"REAL": "ACC · REAL", "SINTETICO": "SINTÉTICO · LABORATORIO"}
 
 # Huella de la carpeta: nombre, fecha de modificación y tamaño de cada CSV. Sirve para saber si han cambiado
 def huella(carpeta):
-    return tuple((f.name, f.stat().st_mtime_ns, f.stat().st_size) for f in sorted(Path(carpeta).glob("*.csv")))
+    datos_ficheros = []
+    for fichero in sorted(Path(carpeta).glob("*.csv")):
+        informacion = fichero.stat()
+        datos_ficheros.append((fichero.name, informacion.st_mtime_ns, informacion.st_size))
+    return tuple(datos_ficheros)
 
 
 # Dice si ya ha pasado el intervalo de refresco desde la última comprobación
 def toca_ciclo(ultima_comprobacion, ahora=None):
     if ultima_comprobacion is None:
         return True
-    ahora = ahora or datetime.now()
+    if ahora is None:
+        ahora = datetime.now()
     intervalo = pd.Timedelta(config.INTERVALO_REFRESCO).total_seconds()
-    return (ahora - ultima_comprobacion).total_seconds() >= intervalo - config.MARGEN_REFRESCO
+    segundos_pasados = (ahora - ultima_comprobacion).total_seconds()
+    return segundos_pasados >= intervalo - config.MARGEN_REFRESCO
 
 
 # Ejecuta un ciclo completo y devuelve un diccionario con el estado, los datos y las incidencias
@@ -40,6 +46,7 @@ def ejecutar_ciclo(carpeta, origen, huella_anterior=None):
     logger = crear_logger("refresco", config.LOG_REFRESCO)
     inicio = time.perf_counter()
     comprobado = datetime.now()
+    columnas_incidencias = ["tabla", "registro", "regla", "gravedad", "descripcion", "tratamiento"]
     ciclo = {
         "origen": origen,
         "procedencia": PROCEDENCIA.get(origen, origen),
@@ -47,8 +54,9 @@ def ejecutar_ciclo(carpeta, origen, huella_anterior=None):
         "huella": (),
         "datos": None,
         "resumen": pd.DataFrame(),
-        "incidencias": pd.DataFrame(columns=["tabla", "registro", "regla", "gravedad", "descripcion", "tratamiento"]),
+        "incidencias": pd.DataFrame(columns=columnas_incidencias),
         "manifiesto": pd.DataFrame(),
+        "nulos": pd.DataFrame(),
         "filas_validas": 0,
         "explicacion": "",
     }
@@ -59,31 +67,64 @@ def ejecutar_ciclo(carpeta, origen, huella_anterior=None):
         tablas, manifiesto, registro = pipeline.cargar_datos(carpeta, origen)
         validas, resumen = pipeline.validar_datos(tablas, registro)
         lineas, pedidos = pipeline.integrar_datos(validas, registro)
-        ciclo.update(resumen=resumen, incidencias=registro.a_dataframe(), manifiesto=manifiesto,
-                     filas_validas=int(resumen["filas_validas"].sum()))
+        resumen = pipeline.resumen_calidad(tablas, validas, registro)
+        # El detalle de las incidencias se escribe en pipeline.log solo cuando los CSV han cambiado,
+        # para no repetir lo mismo cada 60 segundos. El total se apunta siempre en refresco.log
+        if ciclo["huella"] != huella_anterior:
+            pipeline.escribir_incidencias_en_log(registro, origen)
+        ciclo["resumen"] = resumen
+        ciclo["incidencias"] = registro.a_dataframe()
+        ciclo["manifiesto"] = manifiesto
+        ciclo["nulos"] = pipeline.nulos_por_columna(tablas)
+        ciclo["filas_validas"] = int(resumen["filas_validas"].sum())
+
+        # Ficheros que no están en la carpeta
+        faltan = []
+        for fichero in config.FICHEROS.values():
+            if not (Path(carpeta) / fichero).exists():
+                faltan.append(fichero)
 
         # Decidir el estado: falta un fichero, datos inválidos, correcto o sin cambios
-        faltan = [f for f in config.FICHEROS.values() if not (Path(carpeta) / f).exists()]
         if faltan:
-            ciclo.update(estado=ERROR_CARGA, explicacion=f"No existe {', '.join(faltan)}")
+            ciclo["estado"] = ERROR_CARGA
+            ciclo["explicacion"] = "No existe " + ", ".join(faltan)
         elif registro.hay_bloqueantes() or pedidos is None:
             incidencias = ciclo["incidencias"]
             bloqueantes = incidencias[incidencias["gravedad"] == BLOQUEANTE]
             textos = (bloqueantes["tabla"] + ": " + bloqueantes["descripcion"]).drop_duplicates()
-            ciclo.update(estado=DATOS_INVALIDOS, explicacion="; ".join(textos.head(3)))
+            ciclo["estado"] = DATOS_INVALIDOS
+            ciclo["explicacion"] = "; ".join(textos.head(3))
         else:
             ciclo["datos"] = analiticas.preparar_datos(validas, lineas, pedidos, origen, comprobado)
-            ciclo["estado"] = SIN_CAMBIOS if ciclo["huella"] == huella_anterior else CORRECTO
+            if ciclo["huella"] == huella_anterior:
+                ciclo["estado"] = SIN_CAMBIOS
+            else:
+                ciclo["estado"] = CORRECTO
     # Cualquier fallo al leer se trata como error de carga
     except Exception as error:
-        ciclo.update(datos=None, estado=ERROR_CARGA, explicacion=f"{type(error).__name__} al leer los CSV")
+        ciclo["datos"] = None
+        ciclo["estado"] = ERROR_CARGA
+        ciclo["explicacion"] = type(error).__name__ + " al leer los CSV"
 
     # Escribir una línea en logs/refresco.log (WARNING si no hay datos válidos)
     ciclo["duracion"] = time.perf_counter() - inicio
     resumen = ciclo["resumen"]
-    filas = "-" if resumen.empty else " ".join(f"{f['tabla']}={f['filas_validas']}/{f['filas_entrada']}" for _, f in resumen.iterrows())
+    if resumen.empty:
+        filas = "-"
+    else:
+        partes = []
+        for _, fila in resumen.iterrows():
+            partes.append(f"{fila['tabla']}={fila['filas_validas']}/{fila['filas_entrada']}")
+        filas = " ".join(partes)
+
+    anomalia = ciclo["explicacion"]
+    if not anomalia:
+        anomalia = "-"
+    incidencias = ciclo["incidencias"]
+    bloqueantes = int((incidencias["gravedad"] == BLOQUEANTE).sum())
     linea = (f"origen={origen} | filas {filas} | duracion={ciclo['duracion']:.2f}s | "
-             f"estado={ciclo['estado']} | anomalia={ciclo['explicacion'] or '-'}")
+            f"estado={ciclo['estado']} | incidencias={len(incidencias)} | bloqueantes={bloqueantes} | "
+            f"anomalia={anomalia}")
     if ciclo["datos"] is None:
         logger.warning(linea)
     else:
@@ -91,6 +132,8 @@ def ejecutar_ciclo(carpeta, origen, huella_anterior=None):
     return ciclo
 
 
-# Si el ciclo es válido se publica; si no, se sigue mostrando el último válido
+# Si el ciclo es válido se publica; si no, se sigue enseñando el último válido
 def publicar(ciclo, valido_anterior):
-    return ciclo if ciclo["datos"] is not None else valido_anterior
+    if ciclo["datos"] is not None:
+        return ciclo
+    return valido_anterior

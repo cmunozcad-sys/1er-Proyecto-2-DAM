@@ -25,7 +25,8 @@ COLORES = {
     "azul": "rgb(90, 160, 255)",
 }
 # Colores de las series de los gráficos
-SERIE = [COLORES["naranja"], COLORES["plata"], COLORES["azul"], COLORES["exito"], "rgb(190, 120, 255)", COLORES["error"], "rgb(120, 120, 130)"]
+SERIE = [COLORES["naranja"], COLORES["plata"], COLORES["azul"], COLORES["exito"], "rgb(190, 120, 255)",
+        COLORES["error"], "rgb(120, 120, 130)"]
 
 # Plantilla de Plotly con el estilo oscuro del panel
 pio.templates["sneaker"] = go.layout.Template(layout=go.Layout(
@@ -44,37 +45,58 @@ pio.templates["sneaker"] = go.layout.Template(layout=go.Layout(
 ))
 
 
-# Importe en formato español (1.234 €); una raya si no hay dato
-def euros(valor, decimales=0):
-    if valor is None or valor != valor:
-        return "—"
-    return f"{valor:,.{decimales}f} €".replace(",", "X").replace(".", ",").replace("X", ".")
+# True si no hay dato. Un NaN es el único valor que no es igual a sí mismo
+def sin_dato(valor):
+    return valor is None or valor != valor
+
+
+# Pasa un número escrito en inglés (1,234.5) a español (1.234,5)
+def a_formato_espanol(texto):
+    texto = texto.replace(",", "X")
+    texto = texto.replace(".", ",")
+    texto = texto.replace("X", ".")
+    return texto
 
 
 # Número en formato español (1.234,5); una raya si no hay dato
 def numero(valor, decimales=0):
-    if valor is None or valor != valor:
+    if sin_dato(valor):
         return "—"
-    return f"{valor:,.{decimales}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    texto = f"{valor:,.{decimales}f}"
+    return a_formato_espanol(texto)
+
+
+# Importe en formato español (1.234 €); una raya si no hay dato
+def euros(valor, decimales=0):
+    if sin_dato(valor):
+        return "—"
+    return numero(valor, decimales) + " €"
 
 
 # Porcentaje en formato español; una raya si no hay dato
 def porcentaje(valor, decimales=1):
-    if valor is None or valor != valor:
+    if sin_dato(valor):
         return "—"
-    return f"{valor:,.{decimales}f} %".replace(",", "X").replace(".", ",").replace("X", ".")
+    return numero(valor, decimales) + " %"
 
 
 # Carga dashboard.css en la página
 def cargar_estilos():
-    st.html(f"<style>{(RECURSOS / 'dashboard.css').read_text(encoding='utf-8')}</style>")
+    estilos = (RECURSOS / "dashboard.css").read_text(encoding="utf-8")
+    st.html(f"<style>{estilos}</style>")
 
 
 # Cabecera con logo, insignia de datos reales o sintéticos, fecha de corte y última carga
 def cabecera(origen, fecha_corte, ultima_carga):
-    clase = "insignia--real" if origen == "REAL" else "insignia--sintetico"
-    texto = "Datos reales" if origen == "REAL" else "Datos sintéticos"
-    logo = base64.b64encode((RECURSOS / "logo.png").read_bytes()).decode()
+    if origen == "REAL":
+        clase = "insignia--real"
+        texto = "Datos reales"
+    else:
+        clase = "insignia--sintetico"
+        texto = "Datos sintéticos"
+    # El logo va dentro del HTML como texto en base64
+    imagen = (RECURSOS / "logo.png").read_bytes()
+    logo = base64.b64encode(imagen).decode()
     st.html(f"""
     <header class="cabecera">
         <img class="cabecera__logo" src="data:image/png;base64,{logo}" alt="Sneaker Factory">
@@ -92,7 +114,9 @@ def cabecera(origen, fecha_corte, ultima_carga):
 
 # Título y subtítulo de una sección
 def seccion(titulo, subtitulo=""):
-    detalle = f'<p class="seccion__subtitulo">{html.escape(subtitulo)}</p>' if subtitulo else ""
+    detalle = ""
+    if subtitulo:
+        detalle = f'<p class="seccion__subtitulo">{html.escape(subtitulo)}</p>'
     st.html(f'<div class="seccion"><h2 class="seccion__titulo">{html.escape(titulo)}</h2>{detalle}</div>')
 
 
@@ -100,9 +124,11 @@ def seccion(titulo, subtitulo=""):
 def tarjetas_kpi(tarjetas):
     bloques = []
     for tarjeta in tarjetas:
-        clase = "kpi kpi--destacado" if tarjeta.get("destacado") else "kpi"
+        clase = "kpi"
+        if tarjeta.get("destacado"):
+            clase = "kpi kpi--destacado"
         if tarjeta.get("estado"):
-            clase = f"kpi kpi--{tarjeta['estado']}"
+            clase = "kpi kpi--" + tarjeta["estado"]
         bloques.append(f"""
         <article class="{clase}">
             <p class="kpi__etiqueta">{html.escape(tarjeta['etiqueta'])}</p>
@@ -118,12 +144,20 @@ def comparativa(tabla, etiquetas, formatos):
     for _, fila in tabla.iterrows():
         formato = formatos.get(fila["kpi"], numero)
         cambio = fila["variacion_pct"]
-        if cambio is None or cambio != cambio:
+        if sin_dato(cambio):
             variacion = '<span class="variacion variacion--neutra">sin dato</span>'
         else:
-            clase = "variacion--sube" if cambio > 0 else "variacion--baja" if cambio < 0 else "variacion--neutra"
-            flecha = "▲" if cambio > 0 else "▼" if cambio < 0 else "="
-            texto = f"{abs(cambio):,.1f}".replace(",", "X").replace(".", ",").replace("X", ".")
+            # Verde y flecha arriba si sube, rojo y flecha abajo si baja
+            if cambio > 0:
+                clase = "variacion--sube"
+                flecha = "▲"
+            elif cambio < 0:
+                clase = "variacion--baja"
+                flecha = "▼"
+            else:
+                clase = "variacion--neutra"
+                flecha = "="
+            texto = numero(abs(cambio), 1)
             variacion = f'<span class="variacion {clase}">{flecha} {texto} %</span>'
         filas.append(f"""
         <div class="comparativa__fila">
@@ -160,15 +194,40 @@ def aviso(titulo, texto, tipo="info"):
 
 # Título de un bloque de la barra lateral
 def titulo_lateral(titulo, nota=""):
-    detalle = f'<p class="lateral__nota">{html.escape(nota)}</p>' if nota else ""
+    detalle = ""
+    if nota:
+        detalle = f'<p class="lateral__nota">{html.escape(nota)}</p>'
     st.html(f'<p class="lateral__titulo">{html.escape(titulo)}</p>{detalle}')
 
 
-# Aplica la plantilla y pinta un gráfico de Plotly
-def grafico(figura, titulo):
-    figura.update_layout(template="sneaker", title=titulo, separators=",.")
-    st.plotly_chart(figura, width="stretch", config={"displaylogo": False})
+# Periodo y origen de los datos que se están enseñando; sale debajo del título de cada gráfico
+periodo_actual = ""
 
+
+# Guarda el periodo de los pedidos filtrados, por ejemplo "Pedidos del 05/09/2026 al 18/11/2026 · REAL"
+def fijar_periodo(datos):
+    global periodo_actual
+    fechas = datos["pedidos"]["fecha_pedido"]
+    if fechas.empty:
+        periodo_actual = "Sin pedidos · " + datos["origen"]
+    else:
+        periodo_actual = (f"Pedidos del {fechas.min():%d/%m/%Y} al {fechas.max():%d/%m/%Y} · "
+                            f"datos {datos['origen']}")
+
+
+# Título con el periodo debajo, en pequeño
+def titulo_con_periodo(titulo, periodo=None):
+    if periodo is None:
+        periodo = periodo_actual
+    if not periodo:
+        return titulo
+    return f"{titulo}<br><sup>{html.escape(periodo)}</sup>"
+
+
+# Aplica la plantilla y pinta un gráfico de Plotly
+def grafico(figura, titulo, periodo=None):
+    figura.update_layout(template="sneaker", title=titulo_con_periodo(titulo, periodo), separators=",.")
+    st.plotly_chart(figura, width="stretch", config={"displaylogo": False})
 
 
 # Aviso de Laboratorio sintético
@@ -183,19 +242,29 @@ def laboratorio(texto):
 
 # Lista de limitaciones
 def lista_limitaciones(frases):
-    elementos = "".join(f'<li class="lista-limitaciones__elemento">{html.escape(f)}</li>' for f in frases)
+    elementos = ""
+    for frase in frases:
+        elementos += f'<li class="lista-limitaciones__elemento">{html.escape(frase)}</li>'
     st.html(f'<ul class="lista-limitaciones">{elementos}</ul>')
 
 
 # Mapa de calor con la escala naranja del panel
 def mapa_calor(tabla, titulo, etiqueta_x, etiqueta_color, formato="%{z:.1f} %"):
+    escala = [[0, COLORES["superficie"]], [0.5, "rgb(150, 95, 0)"], [1, COLORES["naranja"]]]
+    texto_al_pasar = "%{y} · %{x}<br>" + formato + "<extra></extra>"
     figura = go.Figure(go.Heatmap(
-        z=tabla.to_numpy(), x=list(tabla.columns), y=list(tabla.index),
-        colorscale=[[0, COLORES["superficie"]], [0.5, "rgb(150, 95, 0)"], [1, COLORES["naranja"]]],
-        colorbar={"title": etiqueta_color}, hovertemplate=f"%{{y}} · %{{x}}<br>{formato}<extra></extra>",
-        xgap=2, ygap=2,
+        z=tabla.to_numpy(),
+        x=list(tabla.columns),
+        y=list(tabla.index),
+        colorscale=escala,
+        colorbar={"title": etiqueta_color},
+        hovertemplate=texto_al_pasar,
+        xgap=2,
+        ygap=2,
     ))
     figura.update_xaxes(title=etiqueta_x, type="category", showgrid=False)
     figura.update_yaxes(type="category", showgrid=False, autorange="reversed")
-    figura.update_layout(template="sneaker", title=titulo, separators=",.", height=max(320, 32 * len(tabla) + 120))
+    # Cuantas más filas, más alto el gráfico
+    alto = max(320, 32 * len(tabla) + 120)
+    figura.update_layout(template="sneaker", title=titulo_con_periodo(titulo), separators=",.", height=alto)
     st.plotly_chart(figura, width="stretch", config={"displaylogo": False})

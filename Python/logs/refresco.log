@@ -45,3 +45,26 @@
 2026-11-19 17:42:49 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=52/53 stock=358/358 | duracion=0.36s | estado=correcto | anomalia=-
 2026-11-19 17:43:50 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=52/53 stock=358/358 | duracion=0.54s | estado=sin cambios | anomalia=-
 2026-11-19 17:44:11 | WARNING | origen=REAL | filas clientes=0/0 modelos=0/40 pedidos=0/19 lineas=0/53 stock=0/358 | duracion=0.09s | estado=error de carga | anomalia=No existe clientes.csv
+2026-11-26 11:04:23 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.32s | estado=correcto | incidencias=9 | bloqueantes=0 | anomalia=-
+2026-11-26 11:05:24 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.18s | estado=sin cambios | incidencias=9 | bloqueantes=0 | anomalia=-
+2026-11-26 11:06:25 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.18s | estado=sin cambios | incidencias=9 | bloqueantes=0 | anomalia=-
+2026-11-26 11:07:26 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.18s | estado=sin cambios | incidencias=9 | bloqueantes=0 | anomalia=-
+2026-11-26 11:08:27 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.19s | estado=sin cambios | incidencias=9 | bloqueantes=0 | anomalia=-
+2026-11-26 11:09:28 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.19s | estado=sin cambios | incidencias=9 | bloqueantes=0 | anomalia=-
+2026-11-26 11:10:29 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.18s | estado=sin cambios | incidencias=9 | bloqueantes=0 | anomalia=-
+2026-11-26 11:11:30 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.18s | estado=sin cambios | incidencias=9 | bloqueantes=0 | anomalia=-
+2026-11-26 11:12:31 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.18s | estado=sin cambios | incidencias=9 | bloqueantes=0 | anomalia=-
+2026-11-26 11:48:47 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.98s | estado=correcto | incidencias=9 | bloqueantes=0 | anomalia=-
+2026-11-26 11:49:47 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.19s | estado=sin cambios | incidencias=9 | bloqueantes=0 | anomalia=-
+2026-11-26 11:50:48 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.19s | estado=sin cambios | incidencias=9 | bloqueantes=0 | anomalia=-
+2026-11-26 11:51:49 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.18s | estado=sin cambios | incidencias=9 | bloqueantes=0 | anomalia=-
+2026-11-26 11:52:50 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.19s | estado=sin cambios | incidencias=9 | bloqueantes=0 | anomalia=-
+2026-11-26 11:53:51 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.19s | estado=sin cambios | incidencias=9 | bloqueantes=0 | anomalia=-
+2026-11-26 11:54:52 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.18s | estado=sin cambios | incidencias=9 | bloqueantes=0 | anomalia=-
+2026-11-26 11:55:53 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.18s | estado=sin cambios | incidencias=9 | bloqueantes=0 | anomalia=-
+2026-11-26 11:56:54 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.19s | estado=sin cambios | incidencias=9 | bloqueantes=0 | anomalia=-
+2026-11-26 11:57:55 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.18s | estado=sin cambios | incidencias=9 | bloqueantes=0 | anomalia=-
+2026-11-26 11:58:56 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.19s | estado=sin cambios | incidencias=9 | bloqueantes=0 | anomalia=-
+2026-11-26 11:59:57 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.17s | estado=sin cambios | incidencias=9 | bloqueantes=0 | anomalia=-
+2026-11-26 12:00:58 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.18s | estado=sin cambios | incidencias=9 | bloqueantes=0 | anomalia=-
+2026-11-26 12:01:59 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.17s | estado=sin cambios | incidencias=9 | bloqueantes=0 | anomalia=-

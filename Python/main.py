@@ -4,6 +4,7 @@ import argparse
 import sys
 import time
 from datetime import date
+from pathlib import Path
 
 import pandas as pd
 
@@ -13,7 +14,6 @@ import pipeline
 import prediccion
 import visualizaciones
 from utils.trazas import con_linaje, crear_logger, guardar_csv
-from pathlib import Path
 
 # Cada modo: carpeta de entrada, origen de los datos y subcarpeta de salida
 MODOS = {
@@ -27,7 +27,8 @@ FASES = ["calidad", "descriptivo", "segmentacion", "prediccion", "completo"]
 
 # Tabla de una fila con el estado de un análisis (calculado o no calculable)
 def tabla_estado(estado, nombre, datos, funcion):
-    return analiticas.con_metadatos(pd.DataFrame({"estado": [estado]}), nombre, datos, datos.get("filtros", {}), 1, funcion)
+    tabla = pd.DataFrame({"estado": [estado]})
+    return analiticas.con_metadatos(tabla, nombre, datos, datos.get("filtros", {}), 1, funcion)
 
 
 # Ejecución completa: devuelve True si se publican resultados y False si no
@@ -40,6 +41,9 @@ def ejecutar(carpeta_entrada, origen, carpeta_salida, figuras=True, filtros=None
     tablas, manifiesto, registro = pipeline.cargar_datos(carpeta_entrada, origen)
     validas, resumen = pipeline.validar_datos(tablas, registro)
     lineas, pedidos = pipeline.integrar_datos(validas, registro)
+    # El resumen se vuelve a calcular después de los cruces para que cuente también sus incidencias
+    resumen = pipeline.resumen_calidad(tablas, validas, registro)
+    pipeline.escribir_incidencias_en_log(registro, origen)
     incidencias = registro.a_dataframe()
 
     contexto = {"origen": origen, "fecha_corte": None, "ejecucion": pd.Timestamp.now()}
@@ -51,10 +55,11 @@ def ejecutar(carpeta_entrada, origen, carpeta_salida, figuras=True, filtros=None
         "incidencias": (incidencias, "validar_datos"),
         "09_calidad_datos": (analiticas.calidad_datos(resumen, incidencias), "calidad_datos"),
         "09_incidencias_por_regla": (analiticas.incidencias_por_regla(incidencias), "incidencias_por_regla"),
+        "09_nulos_por_columna": (pipeline.nulos_por_columna(tablas), "nulos_por_columna"),
     }
-    for nombre, (df, funcion) in calidad.items():
-        analiticas.con_metadatos(df, nombre, contexto, {}, filas_entrada, funcion)
-        guardar_csv(con_linaje(df), carpeta_csv / f"{nombre}.csv")
+    for nombre, (tabla, funcion) in calidad.items():
+        analiticas.con_metadatos(tabla, nombre, contexto, {}, filas_entrada, funcion)
+        guardar_csv(con_linaje(tabla), carpeta_csv / f"{nombre}.csv")
 
     print(resumen.to_string(index=False))
     print(f"\nIncidencias: {len(incidencias)}")
@@ -69,7 +74,8 @@ def ejecutar(carpeta_entrada, origen, carpeta_salida, figuras=True, filtros=None
     # La fase calidad termina aquí
     if fase == "calidad":
         duracion = time.perf_counter() - inicio
-        logger.info(f"Ejecución correcta | origen={origen} | fase=calidad | resultados={len(calidad)} | duracion={duracion:.2f}s")
+        logger.info(f"Ejecución correcta | origen={origen} | fase=calidad | resultados={len(calidad)} | "
+                    f"duracion={duracion:.2f}s")
         print(f"\nFase calidad: resultados guardados en {carpeta_csv} ({duracion:.1f} s)")
         return True
 
@@ -78,16 +84,20 @@ def ejecutar(carpeta_entrada, origen, carpeta_salida, figuras=True, filtros=None
     datos = analiticas.aplicar_filtros(completos, filtros)
     if datos["pedidos"].empty:
         logger.warning(f"Ejecución sin resultados | origen={origen} | ningún pedido cumple los filtros")
-        print("\nNingún pedido cumple los filtros elegidos: no se publican KPIs ni gráficos. Prueba a quitar alguno.")
+        print("\nNingún pedido cumple los filtros elegidos: no se publican KPIs ni gráficos. " "Prueba a quitar alguno.")
         return False
 
     # Fase descriptiva. La conciliación usa los datos sin filtrar
     resultados = {}
     if fase in ("descriptivo", "completo"):
+        catalogo = analiticas.catalogo_variables()
+        analiticas.con_metadatos(catalogo, "catalogo_variables", datos, {}, 0, "catalogo_variables")
         resultados.update({
             "01_pedidos_unicos": analiticas.pedidos_unicos(datos),
             "02_ventas_por_periodo": analiticas.ventas_por_periodo(datos),
             "03_modelos_abc": analiticas.modelos_abc(datos),
+            "16_ranking_tallas": analiticas.ranking_tallas(datos),
+            "17_ranking_clientes": analiticas.ranking_clientes(datos),
             "04_matriz_modelo_talla": analiticas.matriz_modelo_talla(datos),
             "04_matriz_modelo_talla_pct": analiticas.matriz_modelo_talla(datos, proporcion=True),
             "05_custom_vs_estandar": analiticas.custom_vs_estandar(datos),
@@ -106,11 +116,15 @@ def ejecutar(carpeta_entrada, origen, carpeta_salida, figuras=True, filtros=None
             "hipotesis": analiticas.hipotesis(datos),
             "limitaciones": analiticas.limitaciones(datos),
             "demanda_modelo_mes": analiticas.demanda_modelo_mes(datos),
-            "catalogo_variables": analiticas.con_metadatos(analiticas.catalogo_variables(), "catalogo_variables", datos, {}, 0, "catalogo_variables"),
+            "catalogo_variables": catalogo,
         })
-        resultados["cohortes_estado"] = tabla_estado(resultados["07_cohortes"].attrs["estado"], "cohortes_estado", datos, "cohortes")
-        resultados["estacionales_estado"] = tabla_estado(resultados["14_productos_estacionales"].attrs["estado"], "estacionales_estado", datos, "productos_estacionales")
-        resultados["mezcla_tallas_estado"] = tabla_estado(resultados["15_cambios_mezcla_tallas"].attrs["estado"], "mezcla_tallas_estado", datos, "cambios_mezcla_tallas")
+        # Algunos análisis pueden no calcularse; su estado se guarda aparte
+        estado_cohortes = resultados["07_cohortes"].attrs["estado"]
+        estado_estacionales = resultados["14_productos_estacionales"].attrs["estado"]
+        estado_tallas = resultados["15_cambios_mezcla_tallas"].attrs["estado"]
+        resultados["cohortes_estado"] = tabla_estado(estado_cohortes, "cohortes_estado", datos, "cohortes")
+        resultados["estacionales_estado"] = tabla_estado(estado_estacionales, "estacionales_estado", datos, "productos_estacionales")
+        resultados["mezcla_tallas_estado"] = tabla_estado(estado_tallas, "mezcla_tallas_estado", datos, "cambios_mezcla_tallas")
 
     # Fase de segmentación: RFM y clustering
     if fase in ("segmentacion", "completo"):
@@ -118,7 +132,7 @@ def ejecutar(carpeta_entrada, origen, carpeta_salida, figuras=True, filtros=None
             resultados["06_clientes_rfm"] = analiticas.clientes_rfm(datos)
         clusters = analiticas.clustering_clientes(datos)
         for nombre in ("evaluacion", "perfil", "asignacion", "comparacion_rfm"):
-            resultados[f"clusters_{nombre}"] = clusters[nombre]
+            resultados["clusters_" + nombre] = clusters[nombre]
         resultados["clusters_estado"] = tabla_estado(clusters["estado"], "clusters_estado", datos, "clustering_clientes")
 
     # Fase de predicción
@@ -128,34 +142,46 @@ def ejecutar(carpeta_entrada, origen, carpeta_salida, figuras=True, filtros=None
             resultados["demanda_modelo_mes"] = analiticas.demanda_modelo_mes(datos)
         predicho = prediccion.evaluar_prediccion(datos)
         for nombre in ("metricas", "por_modelo", "serie", "detalle"):
-            resultados[f"prediccion_{nombre}"] = predicho[nombre]
+            resultados["prediccion_" + nombre] = predicho[nombre]
         resultados["prediccion_estado"] = tabla_estado(predicho["estado"], "prediccion_estado", datos, "evaluar_prediccion")
 
     # Guardar cada resultado con su linaje y el índice de resultados
     indice = []
-    for nombre, df in resultados.items():
-        guardar_csv(con_linaje(df), carpeta_csv / f"{nombre}.csv")
-        indice.append({"fichero": f"{nombre}.csv", "filas": len(df), "origen": origen, "fecha_corte": str(datos["fecha_corte"].date()), "funcion": df.attrs.get("funcion", nombre)})
+    fecha_corte = str(datos["fecha_corte"].date())
+    for nombre, tabla in resultados.items():
+        guardar_csv(con_linaje(tabla), carpeta_csv / f"{nombre}.csv")
+        indice.append({
+            "fichero": nombre + ".csv",
+            "filas": len(tabla),
+            "origen": origen,
+            "fecha_corte": fecha_corte,
+            "funcion": tabla.attrs.get("funcion", nombre),
+        })
     guardar_csv(pd.DataFrame(indice), carpeta_csv / "indice_resultados.csv")
 
     # Gráficos PNG
     if figuras and fase in ("descriptivo", "completo"):
         visualizaciones.guardar_figuras(datos, carpeta_salida / "figuras")
     if figuras and predicho is not None and not predicho["serie"].empty:
-        (carpeta_salida / "figuras").mkdir(parents=True, exist_ok=True)
+        carpeta_figuras = carpeta_salida / "figuras"
+        carpeta_figuras.mkdir(parents=True, exist_ok=True)
         figura = prediccion.figura_real_vs_prediccion(predicho, datos)
-        figura.savefig(carpeta_salida / "figuras" / "09_real_frente_prediccion.png", bbox_inches="tight")
+        figura.savefig(carpeta_figuras / "09_real_frente_prediccion.png", bbox_inches="tight")
 
     # Log y resumen por pantalla
     duracion = time.perf_counter() - inicio
-    logger.info(f"Ejecución correcta | origen={origen} | fase={fase} | resultados={len(resultados)} | duracion={duracion:.2f}s")
+    logger.info(f"Ejecución correcta | origen={origen} | fase={fase} | resultados={len(resultados)} | "
+                f"duracion={duracion:.2f}s")
 
     if "kpis" in resultados:
         print("\n" + resultados["kpis"][["kpi", "valor", "unidad"]].to_string(index=False))
     for nombre in ("clusters_estado", "prediccion_estado"):
         if nombre in resultados and fase != "completo":
             print(f"\n{resultados[nombre]['estado'].iloc[0]}")
-    prefijo = "Resultados" if fase == "completo" else f"Fase {fase}: resultados"
+    if fase == "completo":
+        prefijo = "Resultados"
+    else:
+        prefijo = f"Fase {fase}: resultados"
     print(f"\n{prefijo} guardados en {carpeta_salida} ({duracion:.1f} s)")
     return True
 
@@ -172,8 +198,10 @@ def fecha(texto):
 # Opciones de la línea de comandos
 def leer_argumentos(argv=None):
     argumentos = argparse.ArgumentParser(description="Análisis de datos de Sneaker Factory")
-    argumentos.add_argument("--modo", choices=MODOS, default="real",  help="real: CSV de Acceso a Datos · sintetico: histórico simulado · " "errores: copia sintética con errores introducidos")
-    argumentos.add_argument("--fase", choices=FASES, default="completo", help="calidad: solo carga y validación · descriptivo: KPIs, análisis y gráficos · segmentacion: RFM y clustering · prediccion: predicción de demanda · completo: todo (por defecto)")
+    argumentos.add_argument("--modo", choices=MODOS, default="real",
+                            help="real: CSV de Acceso a Datos · sintetico: histórico simulado · " "errores: copia sintética con errores introducidos")
+    argumentos.add_argument("--fase", choices=FASES, default="completo",
+                            help="calidad: solo carga y validación · descriptivo: KPIs, análisis y gráficos · " "segmentacion: RFM y clustering · prediccion: predicción de demanda · " "completo: todo (por defecto)")
     argumentos.add_argument("--sin-figuras", action="store_true", help="no genera los PNG")
     argumentos.add_argument("--entrada", type=Path, help="carpeta con los CSV; por defecto la del modo")
     argumentos.add_argument("--salida", type=Path, help="carpeta de resultados; por defecto outputs/<modo>")
@@ -203,10 +231,20 @@ def filtros_de(opciones):
 if __name__ == "__main__":
     opciones = leer_argumentos()
     carpeta, origen, subcarpeta = MODOS[opciones.modo]
-    carpeta = opciones.entrada or carpeta
-    salida = opciones.salida or config.SALIDA / subcarpeta
+    if opciones.entrada:
+        carpeta = opciones.entrada
+    if opciones.salida:
+        salida = opciones.salida
+    else:
+        salida = config.SALIDA / subcarpeta
     filtros = filtros_de(opciones)
-    fase = "" if opciones.fase == "completo" else f" · fase {opciones.fase}"
-    print(f"Modo {opciones.modo.upper()}{fase} · datos {origen} · entrada {carpeta} · salida {salida}\n")
-    correcto = ejecutar(carpeta, origen, salida, figuras=not opciones.sin_figuras, filtros=filtros, fase=opciones.fase)
-    sys.exit(0 if correcto else 1)
+    if opciones.fase == "completo":
+        texto_fase = ""
+    else:
+        texto_fase = " · fase " + opciones.fase
+    print(f"Modo {opciones.modo.upper()}{texto_fase} · datos {origen} · entrada {carpeta} · salida {salida}\n")
+    correcto = ejecutar(carpeta, origen, salida, figuras=not opciones.sin_figuras, filtros=filtros,
+                        fase=opciones.fase)
+    if correcto:
+        sys.exit(0)
+    sys.exit(1)
