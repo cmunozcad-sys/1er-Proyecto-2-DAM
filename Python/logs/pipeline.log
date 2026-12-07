@@ -2651,3 +2651,1369 @@
 2026-11-26 12:01:59 | INFO | lineas: 53 filas leídas
 2026-11-26 12:01:59 | INFO | stock: 358 filas leídas
 2026-11-26 12:01:59 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 17:58:20 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\carlos\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-12-07 17:58:20 | INFO | clientes: 10 filas leídas
+2026-12-07 17:58:20 | INFO | modelos: 40 filas leídas
+2026-12-07 17:58:20 | INFO | pedidos: 19 filas leídas
+2026-12-07 17:58:20 | INFO | lineas: 53 filas leídas
+2026-12-07 17:58:20 | INFO | stock: 358 filas leídas
+2026-12-07 17:58:20 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 17:58:20 | WARNING | clientes: incidencia advertencia | registro=7 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 17:58:20 | WARNING | clientes: incidencia advertencia | registro=8 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 17:58:20 | WARNING | clientes: incidencia advertencia | registro=12 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 17:58:20 | WARNING | clientes: incidencia advertencia | registro=16 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 17:58:20 | WARNING | pedidos: incidencia advertencia | registro=11 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 17:58:20 | WARNING | pedidos: incidencia advertencia | registro=12 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 17:58:20 | WARNING | pedidos: incidencia advertencia | registro=16 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 17:58:20 | WARNING | pedidos: incidencia advertencia | registro=17 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 17:58:20 | WARNING | pedidos: incidencia advertencia | registro=19 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 17:58:20 | INFO | Incidencias | origen=REAL | total=9 | bloqueantes=0 | recuperables=0 | advertencias=9
+2026-12-07 17:58:25 | INFO | Ejecución correcta | origen=REAL | fase=completo | resultados=37 | duracion=4.83s
+2026-12-07 18:01:12 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\carlos\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-12-07 18:01:12 | INFO | clientes: 10 filas leídas
+2026-12-07 18:01:12 | INFO | modelos: 40 filas leídas
+2026-12-07 18:01:12 | INFO | pedidos: 19 filas leídas
+2026-12-07 18:01:12 | INFO | lineas: 53 filas leídas
+2026-12-07 18:01:12 | INFO | stock: 358 filas leídas
+2026-12-07 18:01:12 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:01:12 | WARNING | clientes: incidencia advertencia | registro=7 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:01:12 | WARNING | clientes: incidencia advertencia | registro=8 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:01:12 | WARNING | clientes: incidencia advertencia | registro=12 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:01:12 | WARNING | clientes: incidencia advertencia | registro=16 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:01:12 | WARNING | pedidos: incidencia advertencia | registro=11 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:01:12 | WARNING | pedidos: incidencia advertencia | registro=12 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:01:12 | WARNING | pedidos: incidencia advertencia | registro=16 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:01:12 | WARNING | pedidos: incidencia advertencia | registro=17 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:01:12 | WARNING | pedidos: incidencia advertencia | registro=19 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:01:12 | INFO | Incidencias | origen=REAL | total=9 | bloqueantes=0 | recuperables=0 | advertencias=9
+2026-12-07 18:02:02 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\carlos\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-12-07 18:02:02 | INFO | clientes: 10 filas leídas
+2026-12-07 18:02:02 | INFO | modelos: 40 filas leídas
+2026-12-07 18:02:02 | INFO | pedidos: 19 filas leídas
+2026-12-07 18:02:02 | INFO | lineas: 53 filas leídas
+2026-12-07 18:02:02 | INFO | stock: 358 filas leídas
+2026-12-07 18:02:02 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:02:02 | WARNING | clientes: incidencia advertencia | registro=7 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:02:02 | WARNING | clientes: incidencia advertencia | registro=8 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:02:02 | WARNING | clientes: incidencia advertencia | registro=12 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:02:02 | WARNING | clientes: incidencia advertencia | registro=16 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:02:02 | WARNING | modelos: incidencia recuperable | registro=1 | regla=06 | Precio base nulo, no numérico o no positivo | Registro rechazado
+2026-12-07 18:02:02 | WARNING | stock: incidencia recuperable | registro=1-38.0 | regla=03 | id_modelo fue rechazado en modelos.csv | Registro rechazado
+2026-12-07 18:02:02 | WARNING | stock: incidencia recuperable | registro=1-39.0 | regla=03 | id_modelo fue rechazado en modelos.csv | Registro rechazado
+2026-12-07 18:02:02 | WARNING | stock: incidencia recuperable | registro=1-40.0 | regla=03 | id_modelo fue rechazado en modelos.csv | Registro rechazado
+2026-12-07 18:02:02 | WARNING | stock: incidencia recuperable | registro=1-41.0 | regla=03 | id_modelo fue rechazado en modelos.csv | Registro rechazado
+2026-12-07 18:02:02 | WARNING | stock: incidencia recuperable | registro=1-42.0 | regla=03 | id_modelo fue rechazado en modelos.csv | Registro rechazado
+2026-12-07 18:02:02 | WARNING | stock: incidencia recuperable | registro=1-43.0 | regla=03 | id_modelo fue rechazado en modelos.csv | Registro rechazado
+2026-12-07 18:02:02 | WARNING | stock: incidencia recuperable | registro=1-44.0 | regla=03 | id_modelo fue rechazado en modelos.csv | Registro rechazado
+2026-12-07 18:02:02 | WARNING | stock: incidencia recuperable | registro=1-45.0 | regla=03 | id_modelo fue rechazado en modelos.csv | Registro rechazado
+2026-12-07 18:02:02 | WARNING | stock: incidencia recuperable | registro=1-46.0 | regla=03 | id_modelo fue rechazado en modelos.csv | Registro rechazado
+2026-12-07 18:02:02 | WARNING | pedidos: incidencia advertencia | registro=11 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:02:02 | WARNING | pedidos: incidencia advertencia | registro=12 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:02:02 | WARNING | pedidos: incidencia advertencia | registro=16 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:02:02 | WARNING | pedidos: incidencia advertencia | registro=17 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:02:02 | WARNING | pedidos: incidencia advertencia | registro=19 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:02:02 | WARNING | lineas: incidencia recuperable | registro=1 | regla=03 | id_modelo fue rechazado en modelos.csv | Registro rechazado
+2026-12-07 18:02:02 | WARNING | lineas: incidencia recuperable | registro=2 | regla=03 | id_modelo fue rechazado en modelos.csv | Registro rechazado
+2026-12-07 18:02:02 | WARNING | lineas: incidencia recuperable | registro=3 | regla=03 | id_modelo fue rechazado en modelos.csv | Registro rechazado
+2026-12-07 18:02:02 | WARNING | lineas: incidencia recuperable | registro=4 | regla=03 | id_modelo fue rechazado en modelos.csv | Registro rechazado
+2026-12-07 18:02:02 | WARNING | lineas: incidencia recuperable | registro=5 | regla=03 | id_modelo fue rechazado en modelos.csv | Registro rechazado
+2026-12-07 18:02:02 | WARNING | lineas: incidencia recuperable | registro=6 | regla=03 | id_modelo fue rechazado en modelos.csv | Registro rechazado
+2026-12-07 18:02:02 | WARNING | lineas: incidencia recuperable | registro=7 | regla=03 | id_modelo fue rechazado en modelos.csv | Registro rechazado
+2026-12-07 18:02:02 | WARNING | lineas: incidencia recuperable | registro=8 | regla=03 | id_modelo fue rechazado en modelos.csv | Registro rechazado
+2026-12-07 18:02:02 | WARNING | lineas: incidencia recuperable | registro=9 | regla=03 | id_modelo fue rechazado en modelos.csv | Registro rechazado
+2026-12-07 18:02:02 | WARNING | lineas: incidencia recuperable | registro=34 | regla=03 | id_modelo fue rechazado en modelos.csv | Registro rechazado
+2026-12-07 18:02:02 | WARNING | lineas: incidencia recuperable | registro=36 | regla=03 | id_modelo fue rechazado en modelos.csv | Registro rechazado
+2026-12-07 18:02:02 | WARNING | lineas: incidencia recuperable | registro=37 | regla=03 | id_modelo fue rechazado en modelos.csv | Registro rechazado
+2026-12-07 18:02:02 | WARNING | lineas: incidencia recuperable | registro=38 | regla=03 | id_modelo fue rechazado en modelos.csv | Registro rechazado
+2026-12-07 18:02:02 | WARNING | lineas: incidencia recuperable | registro=39 | regla=03 | id_modelo fue rechazado en modelos.csv | Registro rechazado
+2026-12-07 18:02:02 | WARNING | lineas: incidencia recuperable | registro=40 | regla=03 | id_modelo fue rechazado en modelos.csv | Registro rechazado
+2026-12-07 18:02:02 | WARNING | lineas: incidencia recuperable | registro=41 | regla=03 | id_modelo fue rechazado en modelos.csv | Registro rechazado
+2026-12-07 18:02:02 | WARNING | lineas: incidencia recuperable | registro=42 | regla=03 | id_modelo fue rechazado en modelos.csv | Registro rechazado
+2026-12-07 18:02:02 | WARNING | lineas: incidencia recuperable | registro=43 | regla=03 | id_modelo fue rechazado en modelos.csv | Registro rechazado
+2026-12-07 18:02:02 | WARNING | lineas: incidencia recuperable | registro=52 | regla=03 | id_modelo fue rechazado en modelos.csv | Registro rechazado
+2026-12-07 18:02:02 | WARNING | lineas: incidencia recuperable | registro=53 | regla=03 | id_modelo fue rechazado en modelos.csv | Registro rechazado
+2026-12-07 18:02:02 | WARNING | pedidos: incidencia advertencia | registro=11 | regla=12 | El total no coincide con la suma de sus líneas | Se usa la suma de las líneas
+2026-12-07 18:02:02 | WARNING | pedidos: incidencia advertencia | registro=1 | regla=12 | Pedido sin líneas válidas | Se conserva en actividad
+2026-12-07 18:02:02 | WARNING | pedidos: incidencia advertencia | registro=13 | regla=12 | Pedido sin líneas válidas | Se conserva en actividad
+2026-12-07 18:02:02 | WARNING | pedidos: incidencia advertencia | registro=19 | regla=12 | Pedido sin líneas válidas | Se conserva en actividad
+2026-12-07 18:02:02 | INFO | Incidencias | origen=REAL | total=43 | bloqueantes=0 | recuperables=30 | advertencias=13
+2026-12-07 18:03:02 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\carlos\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-12-07 18:03:02 | INFO | clientes: 10 filas leídas
+2026-12-07 18:03:02 | INFO | modelos: 40 filas leídas
+2026-12-07 18:03:02 | INFO | pedidos: 19 filas leídas
+2026-12-07 18:03:02 | INFO | lineas: 53 filas leídas
+2026-12-07 18:03:02 | INFO | stock: 358 filas leídas
+2026-12-07 18:03:02 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:04:03 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\carlos\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-12-07 18:04:03 | INFO | clientes: 10 filas leídas
+2026-12-07 18:04:03 | INFO | modelos: 40 filas leídas
+2026-12-07 18:04:03 | INFO | pedidos: 19 filas leídas
+2026-12-07 18:04:03 | INFO | lineas: 53 filas leídas
+2026-12-07 18:04:03 | INFO | stock: 358 filas leídas
+2026-12-07 18:04:03 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:04:15 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\carlos\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-12-07 18:04:15 | INFO | clientes: 10 filas leídas
+2026-12-07 18:04:15 | INFO | modelos: 40 filas leídas
+2026-12-07 18:04:15 | INFO | pedidos: 19 filas leídas
+2026-12-07 18:04:15 | INFO | lineas: 53 filas leídas
+2026-12-07 18:04:15 | INFO | stock: 358 filas leídas
+2026-12-07 18:04:15 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:04:15 | WARNING | clientes: incidencia advertencia | registro=7 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:04:15 | WARNING | clientes: incidencia advertencia | registro=8 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:04:15 | WARNING | clientes: incidencia advertencia | registro=12 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:04:15 | WARNING | clientes: incidencia advertencia | registro=16 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:04:15 | WARNING | pedidos: incidencia advertencia | registro=11 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:04:15 | WARNING | pedidos: incidencia advertencia | registro=12 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:04:15 | WARNING | pedidos: incidencia advertencia | registro=16 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:04:15 | WARNING | pedidos: incidencia advertencia | registro=17 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:04:15 | WARNING | pedidos: incidencia advertencia | registro=19 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:04:15 | INFO | Incidencias | origen=REAL | total=9 | bloqueantes=0 | recuperables=0 | advertencias=9
+2026-12-07 18:41:38 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_cancelados_fuera_de_venta0
+2026-12-07 18:41:38 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:38 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:38 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:38 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:38 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:38 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:38 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_ticket_divide_entre_pedid0
+2026-12-07 18:41:38 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:38 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:38 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:38 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:38 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:38 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:39 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_filtro_no_aplicado_no_res0
+2026-12-07 18:41:39 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:39 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:39 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:39 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:39 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:39 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:39 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_filtro_por_talla_recalcul0
+2026-12-07 18:41:39 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:39 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:39 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:39 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:39 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:39 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:39 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_kpis_y_ventas_mensuales_c0
+2026-12-07 18:41:39 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:39 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:39 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:39 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:39 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:39 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:39 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_clasificacion_abc0
+2026-12-07 18:41:39 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:39 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:39 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:39 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:39 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:39 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:40 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_rfm_una_fila_por_cliente_0
+2026-12-07 18:41:40 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:40 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:40 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:40 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:40 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:40 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:40 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_cobertura_sin_demanda_es_0
+2026-12-07 18:41:40 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:40 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:40 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:40 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:40 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:40 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:40 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_anomalias_no_eliminan_reg0
+2026-12-07 18:41:40 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:40 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:40 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:40 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:40 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:40 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:41 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_margen_no_calculable_sin_0
+2026-12-07 18:41:41 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:41 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:41 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:41 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:41 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:41 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:41 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_reconciliacion_detecta_di0
+2026-12-07 18:41:41 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:41 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:41 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:41 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:41 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:41 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:41 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_hipotesis_con_poca_muestr0
+2026-12-07 18:41:41 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:41 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:41 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:41 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:41 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:41 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:41 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_comparacion_periodo_anter0
+2026-12-07 18:41:41 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:41 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:41 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:41 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:41 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:41 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:42 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_periodo_anterior_de_igual0
+2026-12-07 18:41:42 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:42 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:42 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:42 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:42 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:42 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:42 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_datos_correctos_sin_incid0
+2026-12-07 18:41:42 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:42 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:42 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:42 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:42 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:42 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:43 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_ruta_inexistente0\no_existe
+2026-12-07 18:41:43 | ERROR | clientes: carga abortada
+2026-12-07 18:41:43 | ERROR | modelos: carga abortada
+2026-12-07 18:41:43 | ERROR | pedidos: carga abortada
+2026-12-07 18:41:43 | ERROR | lineas: carga abortada
+2026-12-07 18:41:43 | ERROR | stock: carga abortada
+2026-12-07 18:41:43 | INFO | Fin de carga | incidencias al leer los ficheros=5
+2026-12-07 18:41:43 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_csv_vacio0
+2026-12-07 18:41:43 | ERROR | clientes: carga abortada
+2026-12-07 18:41:43 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:43 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:43 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:43 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:43 | INFO | Fin de carga | incidencias al leer los ficheros=1
+2026-12-07 18:41:43 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_columna_ausente0
+2026-12-07 18:41:43 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:43 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:43 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:43 | ERROR | lineas: carga abortada
+2026-12-07 18:41:43 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:43 | INFO | Fin de carga | incidencias al leer los ficheros=1
+2026-12-07 18:41:43 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_fecha_corrupta0
+2026-12-07 18:41:43 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:43 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:43 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:43 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:43 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:43 | INFO | Fin de carga | incidencias al leer los ficheros=1
+2026-12-07 18:41:43 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_pocos_clientes_no_se_agru0
+2026-12-07 18:41:43 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:43 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:43 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:43 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:43 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:43 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:46 | INFO | Inicio de carga | origen=SINTETICO | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_clustering_con_historico_0
+2026-12-07 18:41:46 | INFO | clientes: 60 filas leídas
+2026-12-07 18:41:46 | INFO | modelos: 16 filas leídas
+2026-12-07 18:41:46 | INFO | pedidos: 1883 filas leídas
+2026-12-07 18:41:46 | INFO | lineas: 6260 filas leídas
+2026-12-07 18:41:46 | INFO | stock: 494 filas leídas
+2026-12-07 18:41:46 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:47 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_matriz_modelo_mes_cuenta_0
+2026-12-07 18:41:47 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:47 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:47 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:47 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:47 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:47 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:47 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_pocos_meses_no_se_calcula0
+2026-12-07 18:41:47 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:47 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:47 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:47 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:47 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:47 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:49 | INFO | Inicio de carga | origen=SINTETICO | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\sintetico0
+2026-12-07 18:41:49 | INFO | clientes: 60 filas leídas
+2026-12-07 18:41:49 | INFO | modelos: 16 filas leídas
+2026-12-07 18:41:49 | INFO | pedidos: 1883 filas leídas
+2026-12-07 18:41:49 | INFO | lineas: 6260 filas leídas
+2026-12-07 18:41:49 | INFO | stock: 494 filas leídas
+2026-12-07 18:41:49 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:50 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_incidencias_coinciden_en_0
+2026-12-07 18:41:50 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:50 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:50 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:50 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:50 | INFO | stock: 4 filas leídas
+2026-12-07 18:41:50 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:50 | WARNING | stock: incidencia recuperable | registro=1-40.0 | regla=11 | Fila repetida idéntica | Se conserva una sola copia
+2026-12-07 18:41:50 | WARNING | pedidos: incidencia advertencia | registro=1 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:41:50 | WARNING | lineas: incidencia recuperable | registro=2 | regla=05 | Cantidad nula, cero o negativa | Registro rechazado
+2026-12-07 18:41:50 | WARNING | pedidos: incidencia advertencia | registro=1 | regla=12 | El total no coincide con la suma de sus líneas | Se usa la suma de las líneas
+2026-12-07 18:41:50 | INFO | Incidencias | origen=PRUEBA | total=4 | bloqueantes=0 | recuperables=2 | advertencias=2
+2026-12-07 18:41:50 | INFO | Ejecución correcta | origen=PRUEBA | fase=completo | resultados=37 | duracion=0.54s
+2026-12-07 18:41:50 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_id_huerfano0
+2026-12-07 18:41:50 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:50 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:50 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:50 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:50 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:50 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:50 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_id_duplicado0
+2026-12-07 18:41:50 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:50 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:50 | INFO | pedidos: 3 filas leídas
+2026-12-07 18:41:50 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:50 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:50 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:50 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_cantidad_negativa0
+2026-12-07 18:41:50 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:50 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:50 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:51 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:51 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:51 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:51 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_cardinalidad_del_merge0
+2026-12-07 18:41:51 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:51 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:51 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:51 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:51 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:51 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:51 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_pedido_multilinea_cuenta_0
+2026-12-07 18:41:51 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:51 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:51 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:51 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:51 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:51 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:51 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_csv_original_no_se_modifi0
+2026-12-07 18:41:51 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:51 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:51 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:51 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:51 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:51 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:51 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_pedido_sin_lineas_se_cons0
+2026-12-07 18:41:51 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:51 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:51 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:51 | INFO | lineas: 2 filas leídas
+2026-12-07 18:41:51 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:51 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:51 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_ejecucion_completa_guarda0
+2026-12-07 18:41:51 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:51 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:51 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:51 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:51 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:51 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:52 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:41:56 | INFO | Ejecución correcta | origen=PRUEBA | fase=completo | resultados=37 | duracion=4.54s
+2026-12-07 18:41:56 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_bloqueante_no_publica_res0
+2026-12-07 18:41:56 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:56 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:56 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:56 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:56 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:56 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:56 | ERROR | pedidos: incidencia bloqueante | registro=1 | regla=03 | id_cliente no existe en clientes.csv | Registro rechazado
+2026-12-07 18:41:56 | WARNING | lineas: incidencia recuperable | registro=1 | regla=03 | id_pedido fue rechazado en pedidos.csv | Registro rechazado
+2026-12-07 18:41:56 | WARNING | lineas: incidencia recuperable | registro=2 | regla=03 | id_pedido fue rechazado en pedidos.csv | Registro rechazado
+2026-12-07 18:41:56 | INFO | Incidencias | origen=PRUEBA | total=3 | bloqueantes=1 | recuperables=2 | advertencias=0
+2026-12-07 18:41:56 | ERROR | Ejecución bloqueada | origen=PRUEBA | no se publican resultados
+2026-12-07 18:41:56 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_filtros_de_identificador_0
+2026-12-07 18:41:56 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:56 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:56 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:56 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:56 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:56 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:56 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:41:57 | INFO | Ejecución correcta | origen=PRUEBA | fase=completo | resultados=37 | duracion=0.62s
+2026-12-07 18:41:57 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_filtros_de_identificador_1
+2026-12-07 18:41:57 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:57 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:57 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:57 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:57 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:57 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:57 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:41:57 | INFO | Ejecución correcta | origen=PRUEBA | fase=completo | resultados=37 | duracion=0.62s
+2026-12-07 18:41:57 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_filtro_sin_pedidos_avisa_0
+2026-12-07 18:41:57 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:57 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:57 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:57 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:57 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:57 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:58 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:41:58 | WARNING | Ejecución sin resultados | origen=PRUEBA | ningún pedido cumple los filtros
+2026-12-07 18:41:58 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_fase_calidad_solo_genera_0
+2026-12-07 18:41:58 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:58 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:58 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:58 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:58 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:58 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:58 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:41:58 | INFO | Ejecución correcta | origen=PRUEBA | fase=calidad | resultados=6 | duracion=0.28s
+2026-12-07 18:41:58 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_fase_segmentacion_genera_0
+2026-12-07 18:41:58 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:58 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:58 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:58 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:58 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:58 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:58 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:41:58 | INFO | Ejecución correcta | origen=PRUEBA | fase=segmentacion | resultados=6 | duracion=0.32s
+2026-12-07 18:41:58 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_fase_prediccion_genera_pr0
+2026-12-07 18:41:58 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:58 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:58 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:58 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:58 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:58 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:58 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:41:59 | INFO | Ejecución correcta | origen=PRUEBA | fase=prediccion | resultados=6 | duracion=0.23s
+2026-12-07 18:41:59 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_sin_fase_se_genera_todo0
+2026-12-07 18:41:59 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:59 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:59 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:59 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:59 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:59 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:41:59 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:41:59 | INFO | Ejecución correcta | origen=PRUEBA | fase=completo | resultados=37 | duracion=0.61s
+2026-12-07 18:41:59 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_pocos_meses_no_se_predice0
+2026-12-07 18:41:59 | INFO | clientes: 2 filas leídas
+2026-12-07 18:41:59 | INFO | modelos: 2 filas leídas
+2026-12-07 18:41:59 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:41:59 | INFO | lineas: 3 filas leídas
+2026-12-07 18:41:59 | INFO | stock: 3 filas leídas
+2026-12-07 18:41:59 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:42:02 | INFO | Inicio de carga | origen=SINTETICO | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\sintetico1
+2026-12-07 18:42:02 | INFO | clientes: 60 filas leídas
+2026-12-07 18:42:02 | INFO | modelos: 16 filas leídas
+2026-12-07 18:42:02 | INFO | pedidos: 1883 filas leídas
+2026-12-07 18:42:02 | INFO | lineas: 6260 filas leídas
+2026-12-07 18:42:02 | INFO | stock: 494 filas leídas
+2026-12-07 18:42:02 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:42:03 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_sin_cambios_da_los_mismos0
+2026-12-07 18:42:03 | INFO | clientes: 2 filas leídas
+2026-12-07 18:42:03 | INFO | modelos: 2 filas leídas
+2026-12-07 18:42:03 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:42:04 | INFO | lineas: 3 filas leídas
+2026-12-07 18:42:04 | INFO | stock: 3 filas leídas
+2026-12-07 18:42:04 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:42:04 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:42:04 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_sin_cambios_da_los_mismos0
+2026-12-07 18:42:04 | INFO | clientes: 2 filas leídas
+2026-12-07 18:42:04 | INFO | modelos: 2 filas leídas
+2026-12-07 18:42:04 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:42:04 | INFO | lineas: 3 filas leídas
+2026-12-07 18:42:04 | INFO | stock: 3 filas leídas
+2026-12-07 18:42:04 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:42:04 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_columna_clave_ausente_no_0
+2026-12-07 18:42:04 | INFO | clientes: 2 filas leídas
+2026-12-07 18:42:04 | INFO | modelos: 2 filas leídas
+2026-12-07 18:42:04 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:42:04 | INFO | lineas: 3 filas leídas
+2026-12-07 18:42:04 | INFO | stock: 3 filas leídas
+2026-12-07 18:42:04 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:42:04 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:42:04 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_columna_clave_ausente_no_0
+2026-12-07 18:42:04 | INFO | clientes: 2 filas leídas
+2026-12-07 18:42:04 | INFO | modelos: 2 filas leídas
+2026-12-07 18:42:04 | ERROR | pedidos: carga abortada
+2026-12-07 18:42:04 | INFO | lineas: 3 filas leídas
+2026-12-07 18:42:04 | INFO | stock: 3 filas leídas
+2026-12-07 18:42:04 | INFO | Fin de carga | incidencias al leer los ficheros=1
+2026-12-07 18:42:04 | ERROR | pedidos: incidencia bloqueante | registro=- | regla=01 | Faltan columnas: id_cliente | Carga abortada
+2026-12-07 18:42:04 | INFO | Incidencias | origen=PRUEBA | total=1 | bloqueantes=1 | recuperables=0 | advertencias=0
+2026-12-07 18:42:04 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_se_recupera_solo_cuando_e0
+2026-12-07 18:42:04 | INFO | clientes: 2 filas leídas
+2026-12-07 18:42:04 | INFO | modelos: 2 filas leídas
+2026-12-07 18:42:04 | ERROR | pedidos: carga abortada
+2026-12-07 18:42:04 | INFO | lineas: 3 filas leídas
+2026-12-07 18:42:04 | INFO | stock: 3 filas leídas
+2026-12-07 18:42:04 | INFO | Fin de carga | incidencias al leer los ficheros=1
+2026-12-07 18:42:04 | ERROR | pedidos: incidencia bloqueante | registro=- | regla=01 | Faltan columnas: id_cliente | Carga abortada
+2026-12-07 18:42:04 | INFO | Incidencias | origen=PRUEBA | total=1 | bloqueantes=1 | recuperables=0 | advertencias=0
+2026-12-07 18:42:04 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_se_recupera_solo_cuando_e0
+2026-12-07 18:42:04 | INFO | clientes: 2 filas leídas
+2026-12-07 18:42:04 | INFO | modelos: 2 filas leídas
+2026-12-07 18:42:04 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:42:04 | INFO | lineas: 3 filas leídas
+2026-12-07 18:42:04 | INFO | stock: 3 filas leídas
+2026-12-07 18:42:04 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:42:04 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:42:04 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_fichero_ausente_es_error_0
+2026-12-07 18:42:04 | INFO | clientes: 2 filas leídas
+2026-12-07 18:42:04 | INFO | modelos: 2 filas leídas
+2026-12-07 18:42:04 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:42:04 | INFO | lineas: 3 filas leídas
+2026-12-07 18:42:04 | ERROR | stock: carga abortada
+2026-12-07 18:42:04 | INFO | Fin de carga | incidencias al leer los ficheros=1
+2026-12-07 18:42:04 | ERROR | stock: incidencia bloqueante | registro=- | regla=01 | No existe el fichero stock.csv | Carga abortada
+2026-12-07 18:42:04 | INFO | Incidencias | origen=PRUEBA | total=1 | bloqueantes=1 | recuperables=0 | advertencias=0
+2026-12-07 18:42:04 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_pedido_nuevo_con_dos_line0
+2026-12-07 18:42:05 | INFO | clientes: 2 filas leídas
+2026-12-07 18:42:05 | INFO | modelos: 2 filas leídas
+2026-12-07 18:42:05 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:42:05 | INFO | lineas: 3 filas leídas
+2026-12-07 18:42:05 | INFO | stock: 3 filas leídas
+2026-12-07 18:42:05 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:42:05 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:42:05 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_pedido_nuevo_con_dos_line0
+2026-12-07 18:42:05 | INFO | clientes: 2 filas leídas
+2026-12-07 18:42:05 | INFO | modelos: 2 filas leídas
+2026-12-07 18:42:05 | INFO | pedidos: 3 filas leídas
+2026-12-07 18:42:05 | INFO | lineas: 5 filas leídas
+2026-12-07 18:42:05 | INFO | stock: 3 filas leídas
+2026-12-07 18:42:05 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:42:05 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:42:05 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_cada_ciclo_deja_una_linea0
+2026-12-07 18:42:05 | INFO | clientes: 2 filas leídas
+2026-12-07 18:42:05 | INFO | modelos: 2 filas leídas
+2026-12-07 18:42:05 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:42:05 | INFO | lineas: 3 filas leídas
+2026-12-07 18:42:05 | INFO | stock: 3 filas leídas
+2026-12-07 18:42:05 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:42:05 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:42:05 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_resultados_llevan_linaje0
+2026-12-07 18:42:05 | INFO | clientes: 2 filas leídas
+2026-12-07 18:42:05 | INFO | modelos: 2 filas leídas
+2026-12-07 18:42:05 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:42:05 | INFO | lineas: 3 filas leídas
+2026-12-07 18:42:05 | INFO | stock: 3 filas leídas
+2026-12-07 18:42:05 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:42:05 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:42:05 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_cohortes_con_poca_muestra0
+2026-12-07 18:42:05 | INFO | clientes: 2 filas leídas
+2026-12-07 18:42:05 | INFO | modelos: 2 filas leídas
+2026-12-07 18:42:05 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:42:05 | INFO | lineas: 3 filas leídas
+2026-12-07 18:42:05 | INFO | stock: 3 filas leídas
+2026-12-07 18:42:05 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:42:05 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:42:18 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_ciudad_vacia_avisa_y_cons0
+2026-12-07 18:42:18 | INFO | clientes: 2 filas leídas
+2026-12-07 18:42:18 | INFO | modelos: 2 filas leídas
+2026-12-07 18:42:18 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:42:18 | INFO | lineas: 3 filas leídas
+2026-12-07 18:42:18 | INFO | stock: 3 filas leídas
+2026-12-07 18:42:18 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:42:19 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_stock_minimo_vacio_usa_el0
+2026-12-07 18:42:19 | INFO | clientes: 2 filas leídas
+2026-12-07 18:42:19 | INFO | modelos: 2 filas leídas
+2026-12-07 18:42:19 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:42:19 | INFO | lineas: 3 filas leídas
+2026-12-07 18:42:19 | INFO | stock: 3 filas leídas
+2026-12-07 18:42:19 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:42:19 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_linea_sin_variante_se_rec0
+2026-12-07 18:42:19 | INFO | clientes: 2 filas leídas
+2026-12-07 18:42:19 | INFO | modelos: 2 filas leídas
+2026-12-07 18:42:19 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:42:19 | INFO | lineas: 3 filas leídas
+2026-12-07 18:42:19 | INFO | stock: 3 filas leídas
+2026-12-07 18:42:19 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:42:19 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_pedido_sin_identificador_0
+2026-12-07 18:42:19 | INFO | clientes: 2 filas leídas
+2026-12-07 18:42:19 | INFO | modelos: 2 filas leídas
+2026-12-07 18:42:19 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:42:19 | INFO | lineas: 3 filas leídas
+2026-12-07 18:42:19 | INFO | stock: 3 filas leídas
+2026-12-07 18:42:19 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:42:19 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-0\test_se_generan_las_ocho_figur0
+2026-12-07 18:42:19 | INFO | clientes: 2 filas leídas
+2026-12-07 18:42:19 | INFO | modelos: 2 filas leídas
+2026-12-07 18:42:19 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:42:19 | INFO | lineas: 3 filas leídas
+2026-12-07 18:42:19 | INFO | stock: 3 filas leídas
+2026-12-07 18:42:19 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:45:21 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\carlos\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-12-07 18:45:21 | INFO | clientes: 10 filas leídas
+2026-12-07 18:45:21 | INFO | modelos: 40 filas leídas
+2026-12-07 18:45:21 | INFO | pedidos: 19 filas leídas
+2026-12-07 18:45:21 | INFO | lineas: 53 filas leídas
+2026-12-07 18:45:21 | INFO | stock: 358 filas leídas
+2026-12-07 18:45:21 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:45:21 | WARNING | clientes: incidencia advertencia | registro=7 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:45:21 | WARNING | clientes: incidencia advertencia | registro=8 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:45:21 | WARNING | clientes: incidencia advertencia | registro=12 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:45:21 | WARNING | clientes: incidencia advertencia | registro=16 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:45:21 | WARNING | pedidos: incidencia advertencia | registro=11 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:45:21 | WARNING | pedidos: incidencia advertencia | registro=12 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:45:21 | WARNING | pedidos: incidencia advertencia | registro=16 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:45:21 | WARNING | pedidos: incidencia advertencia | registro=17 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:45:21 | WARNING | pedidos: incidencia advertencia | registro=19 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:45:21 | INFO | Incidencias | origen=REAL | total=9 | bloqueantes=0 | recuperables=0 | advertencias=9
+2026-12-07 18:45:26 | INFO | Ejecución correcta | origen=REAL | fase=completo | resultados=37 | duracion=4.64s
+2026-12-07 18:45:34 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\carlos\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-12-07 18:45:34 | INFO | clientes: 10 filas leídas
+2026-12-07 18:45:34 | INFO | modelos: 40 filas leídas
+2026-12-07 18:45:34 | INFO | pedidos: 19 filas leídas
+2026-12-07 18:45:34 | INFO | lineas: 53 filas leídas
+2026-12-07 18:45:34 | INFO | stock: 358 filas leídas
+2026-12-07 18:45:34 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:45:34 | WARNING | clientes: incidencia advertencia | registro=7 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:45:34 | WARNING | clientes: incidencia advertencia | registro=8 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:45:34 | WARNING | clientes: incidencia advertencia | registro=12 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:45:34 | WARNING | clientes: incidencia advertencia | registro=16 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:45:34 | WARNING | pedidos: incidencia advertencia | registro=11 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:45:34 | WARNING | pedidos: incidencia advertencia | registro=12 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:45:34 | WARNING | pedidos: incidencia advertencia | registro=16 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:45:34 | WARNING | pedidos: incidencia advertencia | registro=17 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:45:34 | WARNING | pedidos: incidencia advertencia | registro=19 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:45:34 | INFO | Incidencias | origen=REAL | total=9 | bloqueantes=0 | recuperables=0 | advertencias=9
+2026-12-07 18:45:54 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\carlos\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-12-07 18:45:54 | INFO | clientes: 10 filas leídas
+2026-12-07 18:45:54 | INFO | modelos: 40 filas leídas
+2026-12-07 18:45:54 | INFO | pedidos: 19 filas leídas
+2026-12-07 18:45:54 | INFO | lineas: 53 filas leídas
+2026-12-07 18:45:54 | INFO | stock: 358 filas leídas
+2026-12-07 18:45:54 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:45:54 | WARNING | clientes: incidencia advertencia | registro=7 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:45:54 | WARNING | clientes: incidencia advertencia | registro=8 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:45:54 | WARNING | clientes: incidencia advertencia | registro=12 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:45:54 | WARNING | clientes: incidencia advertencia | registro=16 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:45:54 | WARNING | pedidos: incidencia advertencia | registro=11 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:45:54 | WARNING | pedidos: incidencia advertencia | registro=12 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:45:54 | WARNING | pedidos: incidencia advertencia | registro=16 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:45:54 | WARNING | pedidos: incidencia advertencia | registro=17 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:45:54 | WARNING | pedidos: incidencia advertencia | registro=19 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:45:54 | INFO | Incidencias | origen=REAL | total=9 | bloqueantes=0 | recuperables=0 | advertencias=9
+2026-12-07 18:46:54 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\carlos\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-12-07 18:46:54 | INFO | clientes: 10 filas leídas
+2026-12-07 18:46:54 | INFO | modelos: 40 filas leídas
+2026-12-07 18:46:54 | INFO | pedidos: 19 filas leídas
+2026-12-07 18:46:54 | INFO | lineas: 53 filas leídas
+2026-12-07 18:46:54 | INFO | stock: 358 filas leídas
+2026-12-07 18:46:54 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:47:55 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\carlos\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-12-07 18:47:55 | INFO | clientes: 10 filas leídas
+2026-12-07 18:47:55 | INFO | modelos: 40 filas leídas
+2026-12-07 18:47:55 | INFO | pedidos: 19 filas leídas
+2026-12-07 18:47:55 | INFO | lineas: 53 filas leídas
+2026-12-07 18:47:55 | INFO | stock: 358 filas leídas
+2026-12-07 18:47:55 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:48:56 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\carlos\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-12-07 18:48:56 | INFO | clientes: 17 filas leídas
+2026-12-07 18:48:56 | INFO | modelos: 40 filas leídas
+2026-12-07 18:48:56 | INFO | pedidos: 19 filas leídas
+2026-12-07 18:48:56 | INFO | lineas: 53 filas leídas
+2026-12-07 18:48:56 | INFO | stock: 358 filas leídas
+2026-12-07 18:48:56 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:48:56 | WARNING | clientes: incidencia advertencia | registro=7 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:48:56 | WARNING | clientes: incidencia advertencia | registro=8 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:48:56 | WARNING | clientes: incidencia advertencia | registro=12 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:48:56 | WARNING | clientes: incidencia advertencia | registro=16 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:48:56 | WARNING | clientes: incidencia advertencia | registro=20 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:48:56 | WARNING | clientes: incidencia advertencia | registro=22 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:48:56 | WARNING | clientes: incidencia advertencia | registro=23 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:48:56 | WARNING | clientes: incidencia advertencia | registro=24 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:48:56 | WARNING | clientes: incidencia advertencia | registro=25 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:48:56 | WARNING | clientes: incidencia advertencia | registro=26 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:48:56 | WARNING | clientes: incidencia advertencia | registro=27 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:48:56 | WARNING | pedidos: incidencia advertencia | registro=11 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:48:56 | WARNING | pedidos: incidencia advertencia | registro=12 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:48:56 | WARNING | pedidos: incidencia advertencia | registro=16 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:48:56 | WARNING | pedidos: incidencia advertencia | registro=17 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:48:56 | WARNING | pedidos: incidencia advertencia | registro=19 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:48:56 | INFO | Incidencias | origen=REAL | total=16 | bloqueantes=0 | recuperables=0 | advertencias=16
+2026-12-07 18:49:57 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\carlos\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-12-07 18:49:57 | INFO | clientes: 17 filas leídas
+2026-12-07 18:49:57 | INFO | modelos: 40 filas leídas
+2026-12-07 18:49:57 | INFO | pedidos: 19 filas leídas
+2026-12-07 18:49:57 | INFO | lineas: 53 filas leídas
+2026-12-07 18:49:57 | INFO | stock: 358 filas leídas
+2026-12-07 18:49:57 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:50:58 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\carlos\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-12-07 18:50:58 | INFO | clientes: 17 filas leídas
+2026-12-07 18:50:58 | INFO | modelos: 40 filas leídas
+2026-12-07 18:50:58 | INFO | pedidos: 30 filas leídas
+2026-12-07 18:50:58 | INFO | lineas: 53 filas leídas
+2026-12-07 18:50:58 | INFO | stock: 358 filas leídas
+2026-12-07 18:50:58 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:50:58 | WARNING | clientes: incidencia advertencia | registro=7 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:50:58 | WARNING | clientes: incidencia advertencia | registro=8 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:50:58 | WARNING | clientes: incidencia advertencia | registro=12 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:50:58 | WARNING | clientes: incidencia advertencia | registro=16 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:50:58 | WARNING | clientes: incidencia advertencia | registro=20 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:50:58 | WARNING | clientes: incidencia advertencia | registro=22 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:50:58 | WARNING | clientes: incidencia advertencia | registro=23 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:50:58 | WARNING | clientes: incidencia advertencia | registro=24 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:50:58 | WARNING | clientes: incidencia advertencia | registro=25 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:50:58 | WARNING | clientes: incidencia advertencia | registro=26 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:50:58 | WARNING | clientes: incidencia advertencia | registro=27 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:50:58 | WARNING | pedidos: incidencia advertencia | registro=11 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:50:58 | WARNING | pedidos: incidencia advertencia | registro=12 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:50:58 | WARNING | pedidos: incidencia advertencia | registro=16 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:50:58 | WARNING | pedidos: incidencia advertencia | registro=17 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:50:58 | WARNING | pedidos: incidencia advertencia | registro=19 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:50:58 | WARNING | pedidos: incidencia advertencia | registro=20 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:50:58 | WARNING | pedidos: incidencia advertencia | registro=21 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:50:58 | WARNING | pedidos: incidencia advertencia | registro=23 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:50:58 | WARNING | pedidos: incidencia advertencia | registro=24 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:50:58 | WARNING | pedidos: incidencia advertencia | registro=25 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:50:58 | WARNING | pedidos: incidencia advertencia | registro=26 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:50:58 | WARNING | pedidos: incidencia advertencia | registro=27 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:50:58 | WARNING | pedidos: incidencia advertencia | registro=29 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:50:58 | WARNING | pedidos: incidencia advertencia | registro=30 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:50:58 | WARNING | pedidos: incidencia advertencia | registro=20 | regla=12 | Pedido sin líneas válidas | Se conserva en actividad
+2026-12-07 18:50:58 | WARNING | pedidos: incidencia advertencia | registro=21 | regla=12 | Pedido sin líneas válidas | Se conserva en actividad
+2026-12-07 18:50:58 | WARNING | pedidos: incidencia advertencia | registro=22 | regla=12 | Pedido sin líneas válidas | Se conserva en actividad
+2026-12-07 18:50:58 | WARNING | pedidos: incidencia advertencia | registro=23 | regla=12 | Pedido sin líneas válidas | Se conserva en actividad
+2026-12-07 18:50:58 | WARNING | pedidos: incidencia advertencia | registro=24 | regla=12 | Pedido sin líneas válidas | Se conserva en actividad
+2026-12-07 18:50:58 | WARNING | pedidos: incidencia advertencia | registro=25 | regla=12 | Pedido sin líneas válidas | Se conserva en actividad
+2026-12-07 18:50:58 | WARNING | pedidos: incidencia advertencia | registro=26 | regla=12 | Pedido sin líneas válidas | Se conserva en actividad
+2026-12-07 18:50:58 | WARNING | pedidos: incidencia advertencia | registro=27 | regla=12 | Pedido sin líneas válidas | Se conserva en actividad
+2026-12-07 18:50:58 | WARNING | pedidos: incidencia advertencia | registro=28 | regla=12 | Pedido sin líneas válidas | Se conserva en actividad
+2026-12-07 18:50:58 | WARNING | pedidos: incidencia advertencia | registro=29 | regla=12 | Pedido sin líneas válidas | Se conserva en actividad
+2026-12-07 18:50:58 | WARNING | pedidos: incidencia advertencia | registro=30 | regla=12 | Pedido sin líneas válidas | Se conserva en actividad
+2026-12-07 18:50:58 | INFO | Incidencias | origen=REAL | total=36 | bloqueantes=0 | recuperables=0 | advertencias=36
+2026-12-07 18:51:59 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\carlos\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-12-07 18:51:59 | INFO | clientes: 17 filas leídas
+2026-12-07 18:51:59 | INFO | modelos: 40 filas leídas
+2026-12-07 18:51:59 | INFO | pedidos: 30 filas leídas
+2026-12-07 18:51:59 | INFO | lineas: 79 filas leídas
+2026-12-07 18:51:59 | INFO | stock: 358 filas leídas
+2026-12-07 18:51:59 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:51:59 | WARNING | clientes: incidencia advertencia | registro=7 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:51:59 | WARNING | clientes: incidencia advertencia | registro=8 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:51:59 | WARNING | clientes: incidencia advertencia | registro=12 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:51:59 | WARNING | clientes: incidencia advertencia | registro=16 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:51:59 | WARNING | clientes: incidencia advertencia | registro=20 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:51:59 | WARNING | clientes: incidencia advertencia | registro=22 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:51:59 | WARNING | clientes: incidencia advertencia | registro=23 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:51:59 | WARNING | clientes: incidencia advertencia | registro=24 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:51:59 | WARNING | clientes: incidencia advertencia | registro=25 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:51:59 | WARNING | clientes: incidencia advertencia | registro=26 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:51:59 | WARNING | clientes: incidencia advertencia | registro=27 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:51:59 | WARNING | pedidos: incidencia advertencia | registro=11 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:51:59 | WARNING | pedidos: incidencia advertencia | registro=12 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:51:59 | WARNING | pedidos: incidencia advertencia | registro=16 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:51:59 | WARNING | pedidos: incidencia advertencia | registro=17 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:51:59 | WARNING | pedidos: incidencia advertencia | registro=19 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:51:59 | WARNING | pedidos: incidencia advertencia | registro=20 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:51:59 | WARNING | pedidos: incidencia advertencia | registro=21 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:51:59 | WARNING | pedidos: incidencia advertencia | registro=23 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:51:59 | WARNING | pedidos: incidencia advertencia | registro=24 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:51:59 | WARNING | pedidos: incidencia advertencia | registro=25 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:51:59 | WARNING | pedidos: incidencia advertencia | registro=26 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:51:59 | WARNING | pedidos: incidencia advertencia | registro=27 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:51:59 | WARNING | pedidos: incidencia advertencia | registro=29 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:51:59 | WARNING | pedidos: incidencia advertencia | registro=30 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:51:59 | INFO | Incidencias | origen=REAL | total=25 | bloqueantes=0 | recuperables=0 | advertencias=25
+2026-12-07 18:53:17 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\carlos\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-12-07 18:53:17 | INFO | clientes: 17 filas leídas
+2026-12-07 18:53:17 | INFO | modelos: 40 filas leídas
+2026-12-07 18:53:17 | INFO | pedidos: 30 filas leídas
+2026-12-07 18:53:17 | INFO | lineas: 79 filas leídas
+2026-12-07 18:53:17 | INFO | stock: 358 filas leídas
+2026-12-07 18:53:17 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:53:17 | WARNING | clientes: incidencia advertencia | registro=7 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:53:17 | WARNING | clientes: incidencia advertencia | registro=8 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:53:17 | WARNING | clientes: incidencia advertencia | registro=12 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:53:17 | WARNING | clientes: incidencia advertencia | registro=16 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:53:17 | WARNING | clientes: incidencia advertencia | registro=20 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:53:17 | WARNING | clientes: incidencia advertencia | registro=22 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:53:17 | WARNING | clientes: incidencia advertencia | registro=23 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:53:17 | WARNING | clientes: incidencia advertencia | registro=24 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:53:17 | WARNING | clientes: incidencia advertencia | registro=25 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:53:17 | WARNING | clientes: incidencia advertencia | registro=26 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:53:17 | WARNING | clientes: incidencia advertencia | registro=27 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 18:53:17 | WARNING | pedidos: incidencia advertencia | registro=11 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:53:17 | WARNING | pedidos: incidencia advertencia | registro=12 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:53:17 | WARNING | pedidos: incidencia advertencia | registro=16 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:53:17 | WARNING | pedidos: incidencia advertencia | registro=17 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:53:17 | WARNING | pedidos: incidencia advertencia | registro=19 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:53:17 | WARNING | pedidos: incidencia advertencia | registro=20 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:53:17 | WARNING | pedidos: incidencia advertencia | registro=21 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:53:17 | WARNING | pedidos: incidencia advertencia | registro=23 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:53:17 | WARNING | pedidos: incidencia advertencia | registro=24 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:53:17 | WARNING | pedidos: incidencia advertencia | registro=25 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:53:17 | WARNING | pedidos: incidencia advertencia | registro=26 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:53:17 | WARNING | pedidos: incidencia advertencia | registro=27 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:53:17 | WARNING | pedidos: incidencia advertencia | registro=29 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:53:17 | WARNING | pedidos: incidencia advertencia | registro=30 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:53:17 | INFO | Incidencias | origen=REAL | total=25 | bloqueantes=0 | recuperables=0 | advertencias=25
+2026-12-07 18:53:20 | INFO | Ejecución correcta | origen=REAL | fase=completo | resultados=37 | duracion=3.78s
+2026-12-07 18:56:02 | INFO | Inicio de carga | origen=SINTETICO | carpeta=C:\Users\carlos\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\datos_sinteticos\normal
+2026-12-07 18:56:02 | INFO | clientes: 60 filas leídas
+2026-12-07 18:56:02 | INFO | modelos: 16 filas leídas
+2026-12-07 18:56:02 | INFO | pedidos: 1883 filas leídas
+2026-12-07 18:56:02 | INFO | lineas: 6260 filas leídas
+2026-12-07 18:56:02 | INFO | stock: 494 filas leídas
+2026-12-07 18:56:02 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:56:02 | INFO | Incidencias | origen=SINTETICO | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:56:09 | INFO | Ejecución correcta | origen=SINTETICO | fase=completo | resultados=37 | duracion=6.53s
+2026-12-07 18:56:55 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_cancelados_fuera_de_venta0
+2026-12-07 18:56:55 | INFO | clientes: 2 filas leídas
+2026-12-07 18:56:55 | INFO | modelos: 2 filas leídas
+2026-12-07 18:56:55 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:56:55 | INFO | lineas: 3 filas leídas
+2026-12-07 18:56:55 | INFO | stock: 3 filas leídas
+2026-12-07 18:56:55 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:56:55 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_ticket_divide_entre_pedid0
+2026-12-07 18:56:55 | INFO | clientes: 2 filas leídas
+2026-12-07 18:56:55 | INFO | modelos: 2 filas leídas
+2026-12-07 18:56:55 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:56:55 | INFO | lineas: 3 filas leídas
+2026-12-07 18:56:55 | INFO | stock: 3 filas leídas
+2026-12-07 18:56:55 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:56:56 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_filtro_no_aplicado_no_res0
+2026-12-07 18:56:56 | INFO | clientes: 2 filas leídas
+2026-12-07 18:56:56 | INFO | modelos: 2 filas leídas
+2026-12-07 18:56:56 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:56:56 | INFO | lineas: 3 filas leídas
+2026-12-07 18:56:56 | INFO | stock: 3 filas leídas
+2026-12-07 18:56:56 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:56:56 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_filtro_por_talla_recalcul0
+2026-12-07 18:56:56 | INFO | clientes: 2 filas leídas
+2026-12-07 18:56:56 | INFO | modelos: 2 filas leídas
+2026-12-07 18:56:56 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:56:56 | INFO | lineas: 3 filas leídas
+2026-12-07 18:56:56 | INFO | stock: 3 filas leídas
+2026-12-07 18:56:56 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:56:57 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_kpis_y_ventas_mensuales_c0
+2026-12-07 18:56:57 | INFO | clientes: 2 filas leídas
+2026-12-07 18:56:57 | INFO | modelos: 2 filas leídas
+2026-12-07 18:56:57 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:56:57 | INFO | lineas: 3 filas leídas
+2026-12-07 18:56:57 | INFO | stock: 3 filas leídas
+2026-12-07 18:56:57 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:56:58 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_clasificacion_abc0
+2026-12-07 18:56:58 | INFO | clientes: 2 filas leídas
+2026-12-07 18:56:58 | INFO | modelos: 2 filas leídas
+2026-12-07 18:56:58 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:56:58 | INFO | lineas: 3 filas leídas
+2026-12-07 18:56:58 | INFO | stock: 3 filas leídas
+2026-12-07 18:56:58 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:56:58 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_rfm_una_fila_por_cliente_0
+2026-12-07 18:56:58 | INFO | clientes: 2 filas leídas
+2026-12-07 18:56:58 | INFO | modelos: 2 filas leídas
+2026-12-07 18:56:58 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:56:58 | INFO | lineas: 3 filas leídas
+2026-12-07 18:56:58 | INFO | stock: 3 filas leídas
+2026-12-07 18:56:58 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:56:59 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_cobertura_sin_demanda_es_0
+2026-12-07 18:56:59 | INFO | clientes: 2 filas leídas
+2026-12-07 18:56:59 | INFO | modelos: 2 filas leídas
+2026-12-07 18:56:59 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:56:59 | INFO | lineas: 3 filas leídas
+2026-12-07 18:56:59 | INFO | stock: 3 filas leídas
+2026-12-07 18:56:59 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:56:59 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_anomalias_no_eliminan_reg0
+2026-12-07 18:56:59 | INFO | clientes: 2 filas leídas
+2026-12-07 18:56:59 | INFO | modelos: 2 filas leídas
+2026-12-07 18:56:59 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:56:59 | INFO | lineas: 3 filas leídas
+2026-12-07 18:56:59 | INFO | stock: 3 filas leídas
+2026-12-07 18:56:59 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:56:59 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_margen_no_calculable_sin_0
+2026-12-07 18:56:59 | INFO | clientes: 2 filas leídas
+2026-12-07 18:56:59 | INFO | modelos: 2 filas leídas
+2026-12-07 18:56:59 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:56:59 | INFO | lineas: 3 filas leídas
+2026-12-07 18:56:59 | INFO | stock: 3 filas leídas
+2026-12-07 18:56:59 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:00 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_reconciliacion_detecta_di0
+2026-12-07 18:57:00 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:00 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:00 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:00 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:00 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:00 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:00 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_hipotesis_con_poca_muestr0
+2026-12-07 18:57:00 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:01 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:01 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:01 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:01 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:01 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:02 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_comparacion_periodo_anter0
+2026-12-07 18:57:02 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:02 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:02 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:02 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:02 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:02 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:02 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_periodo_anterior_de_igual0
+2026-12-07 18:57:02 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:02 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:02 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:02 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:02 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:02 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:03 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_datos_correctos_sin_incid0
+2026-12-07 18:57:03 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:03 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:03 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:03 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:03 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:03 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:03 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_ruta_inexistente0\no_existe
+2026-12-07 18:57:03 | ERROR | clientes: carga abortada
+2026-12-07 18:57:03 | ERROR | modelos: carga abortada
+2026-12-07 18:57:03 | ERROR | pedidos: carga abortada
+2026-12-07 18:57:03 | ERROR | lineas: carga abortada
+2026-12-07 18:57:03 | ERROR | stock: carga abortada
+2026-12-07 18:57:03 | INFO | Fin de carga | incidencias al leer los ficheros=5
+2026-12-07 18:57:03 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_csv_vacio0
+2026-12-07 18:57:03 | ERROR | clientes: carga abortada
+2026-12-07 18:57:03 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:03 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:03 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:03 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:03 | INFO | Fin de carga | incidencias al leer los ficheros=1
+2026-12-07 18:57:03 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_columna_ausente0
+2026-12-07 18:57:03 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:03 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:03 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:03 | ERROR | lineas: carga abortada
+2026-12-07 18:57:03 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:03 | INFO | Fin de carga | incidencias al leer los ficheros=1
+2026-12-07 18:57:03 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_fecha_corrupta0
+2026-12-07 18:57:03 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:03 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:03 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:04 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:04 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:04 | INFO | Fin de carga | incidencias al leer los ficheros=1
+2026-12-07 18:57:04 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_pocos_clientes_no_se_agru0
+2026-12-07 18:57:04 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:04 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:04 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:04 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:04 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:04 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:09 | INFO | Inicio de carga | origen=SINTETICO | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_clustering_con_historico_0
+2026-12-07 18:57:09 | INFO | clientes: 60 filas leídas
+2026-12-07 18:57:09 | INFO | modelos: 16 filas leídas
+2026-12-07 18:57:09 | INFO | pedidos: 1883 filas leídas
+2026-12-07 18:57:09 | INFO | lineas: 6260 filas leídas
+2026-12-07 18:57:09 | INFO | stock: 494 filas leídas
+2026-12-07 18:57:09 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:10 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_matriz_modelo_mes_cuenta_0
+2026-12-07 18:57:10 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:10 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:10 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:10 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:10 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:10 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:10 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_pocos_meses_no_se_calcula0
+2026-12-07 18:57:10 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:10 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:10 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:10 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:10 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:10 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:15 | INFO | Inicio de carga | origen=SINTETICO | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\sintetico0
+2026-12-07 18:57:15 | INFO | clientes: 60 filas leídas
+2026-12-07 18:57:15 | INFO | modelos: 16 filas leídas
+2026-12-07 18:57:15 | INFO | pedidos: 1883 filas leídas
+2026-12-07 18:57:15 | INFO | lineas: 6260 filas leídas
+2026-12-07 18:57:15 | INFO | stock: 494 filas leídas
+2026-12-07 18:57:15 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:16 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_incidencias_coinciden_en_0
+2026-12-07 18:57:16 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:16 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:16 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:16 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:16 | INFO | stock: 4 filas leídas
+2026-12-07 18:57:16 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:16 | WARNING | stock: incidencia recuperable | registro=1-40.0 | regla=11 | Fila repetida idéntica | Se conserva una sola copia
+2026-12-07 18:57:16 | WARNING | pedidos: incidencia advertencia | registro=1 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 18:57:16 | WARNING | lineas: incidencia recuperable | registro=2 | regla=05 | Cantidad nula, cero o negativa | Registro rechazado
+2026-12-07 18:57:16 | WARNING | pedidos: incidencia advertencia | registro=1 | regla=12 | El total no coincide con la suma de sus líneas | Se usa la suma de las líneas
+2026-12-07 18:57:16 | INFO | Incidencias | origen=PRUEBA | total=4 | bloqueantes=0 | recuperables=2 | advertencias=2
+2026-12-07 18:57:17 | INFO | Ejecución correcta | origen=PRUEBA | fase=completo | resultados=37 | duracion=1.46s
+2026-12-07 18:57:17 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_id_huerfano0
+2026-12-07 18:57:17 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:17 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:17 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:17 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:18 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:18 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:18 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_id_duplicado0
+2026-12-07 18:57:18 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:18 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:18 | INFO | pedidos: 3 filas leídas
+2026-12-07 18:57:18 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:18 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:18 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:18 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_cantidad_negativa0
+2026-12-07 18:57:18 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:18 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:18 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:19 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:19 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:19 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:19 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_cardinalidad_del_merge0
+2026-12-07 18:57:19 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:19 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:19 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:19 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:19 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:19 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:19 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_pedido_multilinea_cuenta_0
+2026-12-07 18:57:19 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:19 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:19 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:19 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:19 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:19 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:19 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_csv_original_no_se_modifi0
+2026-12-07 18:57:19 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:20 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:20 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:20 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:20 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:20 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:20 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_pedido_sin_lineas_se_cons0
+2026-12-07 18:57:20 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:20 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:20 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:20 | INFO | lineas: 2 filas leídas
+2026-12-07 18:57:20 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:20 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:20 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_ejecucion_completa_guarda0
+2026-12-07 18:57:20 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:20 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:20 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:20 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:20 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:20 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:21 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:57:25 | INFO | Ejecución correcta | origen=PRUEBA | fase=completo | resultados=37 | duracion=5.49s
+2026-12-07 18:57:26 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_bloqueante_no_publica_res0
+2026-12-07 18:57:26 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:26 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:26 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:26 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:26 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:26 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:26 | ERROR | pedidos: incidencia bloqueante | registro=1 | regla=03 | id_cliente no existe en clientes.csv | Registro rechazado
+2026-12-07 18:57:26 | WARNING | lineas: incidencia recuperable | registro=1 | regla=03 | id_pedido fue rechazado en pedidos.csv | Registro rechazado
+2026-12-07 18:57:26 | WARNING | lineas: incidencia recuperable | registro=2 | regla=03 | id_pedido fue rechazado en pedidos.csv | Registro rechazado
+2026-12-07 18:57:26 | INFO | Incidencias | origen=PRUEBA | total=3 | bloqueantes=1 | recuperables=2 | advertencias=0
+2026-12-07 18:57:26 | ERROR | Ejecución bloqueada | origen=PRUEBA | no se publican resultados
+2026-12-07 18:57:26 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_filtros_de_identificador_0
+2026-12-07 18:57:26 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:26 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:26 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:26 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:26 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:26 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:26 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:57:27 | INFO | Ejecución correcta | origen=PRUEBA | fase=completo | resultados=37 | duracion=0.98s
+2026-12-07 18:57:27 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_filtros_de_identificador_1
+2026-12-07 18:57:27 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:27 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:27 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:27 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:27 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:27 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:27 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:57:29 | INFO | Ejecución correcta | origen=PRUEBA | fase=completo | resultados=37 | duracion=1.65s
+2026-12-07 18:57:29 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_filtro_sin_pedidos_avisa_0
+2026-12-07 18:57:29 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:29 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:29 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:29 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:29 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:29 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:29 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:57:29 | WARNING | Ejecución sin resultados | origen=PRUEBA | ningún pedido cumple los filtros
+2026-12-07 18:57:29 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_fase_calidad_solo_genera_0
+2026-12-07 18:57:29 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:29 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:29 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:29 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:29 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:29 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:30 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:57:30 | INFO | Ejecución correcta | origen=PRUEBA | fase=calidad | resultados=6 | duracion=0.43s
+2026-12-07 18:57:30 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_fase_segmentacion_genera_0
+2026-12-07 18:57:30 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:30 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:30 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:30 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:30 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:30 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:30 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:57:30 | INFO | Ejecución correcta | origen=PRUEBA | fase=segmentacion | resultados=6 | duracion=0.46s
+2026-12-07 18:57:30 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_fase_prediccion_genera_pr0
+2026-12-07 18:57:30 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:30 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:30 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:30 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:30 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:30 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:31 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:57:31 | INFO | Ejecución correcta | origen=PRUEBA | fase=prediccion | resultados=6 | duracion=0.65s
+2026-12-07 18:57:31 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_sin_fase_se_genera_todo0
+2026-12-07 18:57:31 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:31 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:31 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:31 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:31 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:31 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:31 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:57:32 | INFO | Ejecución correcta | origen=PRUEBA | fase=completo | resultados=37 | duracion=1.29s
+2026-12-07 18:57:32 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_pocos_meses_no_se_predice0
+2026-12-07 18:57:32 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:32 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:32 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:32 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:32 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:32 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:39 | INFO | Inicio de carga | origen=SINTETICO | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\sintetico1
+2026-12-07 18:57:39 | INFO | clientes: 60 filas leídas
+2026-12-07 18:57:39 | INFO | modelos: 16 filas leídas
+2026-12-07 18:57:39 | INFO | pedidos: 1883 filas leídas
+2026-12-07 18:57:39 | INFO | lineas: 6260 filas leídas
+2026-12-07 18:57:39 | INFO | stock: 494 filas leídas
+2026-12-07 18:57:39 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:43 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_sin_cambios_da_los_mismos0
+2026-12-07 18:57:43 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:43 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:43 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:43 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:43 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:43 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:43 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:57:43 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_sin_cambios_da_los_mismos0
+2026-12-07 18:57:43 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:43 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:43 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:43 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:43 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:43 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:44 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_columna_clave_ausente_no_0
+2026-12-07 18:57:44 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:44 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:44 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:44 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:44 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:44 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:44 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:57:44 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_columna_clave_ausente_no_0
+2026-12-07 18:57:44 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:44 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:44 | ERROR | pedidos: carga abortada
+2026-12-07 18:57:44 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:44 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:44 | INFO | Fin de carga | incidencias al leer los ficheros=1
+2026-12-07 18:57:44 | ERROR | pedidos: incidencia bloqueante | registro=- | regla=01 | Faltan columnas: id_cliente | Carga abortada
+2026-12-07 18:57:44 | INFO | Incidencias | origen=PRUEBA | total=1 | bloqueantes=1 | recuperables=0 | advertencias=0
+2026-12-07 18:57:44 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_se_recupera_solo_cuando_e0
+2026-12-07 18:57:44 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:44 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:44 | ERROR | pedidos: carga abortada
+2026-12-07 18:57:44 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:44 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:44 | INFO | Fin de carga | incidencias al leer los ficheros=1
+2026-12-07 18:57:44 | ERROR | pedidos: incidencia bloqueante | registro=- | regla=01 | Faltan columnas: id_cliente | Carga abortada
+2026-12-07 18:57:44 | INFO | Incidencias | origen=PRUEBA | total=1 | bloqueantes=1 | recuperables=0 | advertencias=0
+2026-12-07 18:57:44 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_se_recupera_solo_cuando_e0
+2026-12-07 18:57:44 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:44 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:44 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:44 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:44 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:44 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:44 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:57:44 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_fichero_ausente_es_error_0
+2026-12-07 18:57:44 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:44 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:44 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:44 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:44 | ERROR | stock: carga abortada
+2026-12-07 18:57:44 | INFO | Fin de carga | incidencias al leer los ficheros=1
+2026-12-07 18:57:44 | ERROR | stock: incidencia bloqueante | registro=- | regla=01 | No existe el fichero stock.csv | Carga abortada
+2026-12-07 18:57:44 | INFO | Incidencias | origen=PRUEBA | total=1 | bloqueantes=1 | recuperables=0 | advertencias=0
+2026-12-07 18:57:44 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_pedido_nuevo_con_dos_line0
+2026-12-07 18:57:44 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:45 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:45 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:45 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:45 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:45 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:45 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:57:45 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_pedido_nuevo_con_dos_line0
+2026-12-07 18:57:45 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:45 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:45 | INFO | pedidos: 3 filas leídas
+2026-12-07 18:57:45 | INFO | lineas: 5 filas leídas
+2026-12-07 18:57:45 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:45 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:45 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:57:45 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_cada_ciclo_deja_una_linea0
+2026-12-07 18:57:45 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:45 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:45 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:45 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:45 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:45 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:45 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:57:45 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_resultados_llevan_linaje0
+2026-12-07 18:57:45 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:45 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:45 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:45 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:45 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:45 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:46 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:57:46 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_cohortes_con_poca_muestra0
+2026-12-07 18:57:46 | INFO | clientes: 2 filas leídas
+2026-12-07 18:57:46 | INFO | modelos: 2 filas leídas
+2026-12-07 18:57:46 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:57:46 | INFO | lineas: 3 filas leídas
+2026-12-07 18:57:46 | INFO | stock: 3 filas leídas
+2026-12-07 18:57:46 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:57:47 | INFO | Incidencias | origen=PRUEBA | total=0 | bloqueantes=0 | recuperables=0 | advertencias=0
+2026-12-07 18:58:04 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_ciudad_vacia_avisa_y_cons0
+2026-12-07 18:58:04 | INFO | clientes: 2 filas leídas
+2026-12-07 18:58:04 | INFO | modelos: 2 filas leídas
+2026-12-07 18:58:04 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:58:04 | INFO | lineas: 3 filas leídas
+2026-12-07 18:58:04 | INFO | stock: 3 filas leídas
+2026-12-07 18:58:04 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:58:04 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_stock_minimo_vacio_usa_el0
+2026-12-07 18:58:04 | INFO | clientes: 2 filas leídas
+2026-12-07 18:58:04 | INFO | modelos: 2 filas leídas
+2026-12-07 18:58:04 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:58:04 | INFO | lineas: 3 filas leídas
+2026-12-07 18:58:04 | INFO | stock: 3 filas leídas
+2026-12-07 18:58:04 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:58:04 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_linea_sin_variante_se_rec0
+2026-12-07 18:58:04 | INFO | clientes: 2 filas leídas
+2026-12-07 18:58:04 | INFO | modelos: 2 filas leídas
+2026-12-07 18:58:04 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:58:04 | INFO | lineas: 3 filas leídas
+2026-12-07 18:58:04 | INFO | stock: 3 filas leídas
+2026-12-07 18:58:04 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:58:04 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_pedido_sin_identificador_0
+2026-12-07 18:58:04 | INFO | clientes: 2 filas leídas
+2026-12-07 18:58:04 | INFO | modelos: 2 filas leídas
+2026-12-07 18:58:04 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:58:04 | INFO | lineas: 3 filas leídas
+2026-12-07 18:58:04 | INFO | stock: 3 filas leídas
+2026-12-07 18:58:04 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 18:58:04 | INFO | Inicio de carga | origen=PRUEBA | carpeta=C:\Users\carlos\AppData\Local\Temp\pytest-of-carlos\pytest-1\test_se_generan_las_ocho_figur0
+2026-12-07 18:58:04 | INFO | clientes: 2 filas leídas
+2026-12-07 18:58:04 | INFO | modelos: 2 filas leídas
+2026-12-07 18:58:04 | INFO | pedidos: 2 filas leídas
+2026-12-07 18:58:04 | INFO | lineas: 3 filas leídas
+2026-12-07 18:58:04 | INFO | stock: 3 filas leídas
+2026-12-07 18:58:04 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 19:00:01 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\carlos\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-12-07 19:00:01 | INFO | clientes: 17 filas leídas
+2026-12-07 19:00:01 | INFO | modelos: 40 filas leídas
+2026-12-07 19:00:01 | INFO | pedidos: 30 filas leídas
+2026-12-07 19:00:01 | INFO | lineas: 79 filas leídas
+2026-12-07 19:00:01 | INFO | stock: 358 filas leídas
+2026-12-07 19:00:01 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 19:00:01 | WARNING | clientes: incidencia advertencia | registro=7 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 19:00:01 | WARNING | clientes: incidencia advertencia | registro=8 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 19:00:01 | WARNING | clientes: incidencia advertencia | registro=12 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 19:00:01 | WARNING | clientes: incidencia advertencia | registro=16 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 19:00:01 | WARNING | clientes: incidencia advertencia | registro=20 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 19:00:01 | WARNING | clientes: incidencia advertencia | registro=22 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 19:00:01 | WARNING | clientes: incidencia advertencia | registro=23 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 19:00:01 | WARNING | clientes: incidencia advertencia | registro=24 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 19:00:01 | WARNING | clientes: incidencia advertencia | registro=25 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 19:00:01 | WARNING | clientes: incidencia advertencia | registro=26 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 19:00:01 | WARNING | clientes: incidencia advertencia | registro=27 | regla=NULO | ciudad vacío | Se conserva vacío
+2026-12-07 19:00:01 | WARNING | pedidos: incidencia advertencia | registro=11 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 19:00:01 | WARNING | pedidos: incidencia advertencia | registro=12 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 19:00:01 | WARNING | pedidos: incidencia advertencia | registro=16 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 19:00:01 | WARNING | pedidos: incidencia advertencia | registro=17 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 19:00:01 | WARNING | pedidos: incidencia advertencia | registro=19 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 19:00:01 | WARNING | pedidos: incidencia advertencia | registro=20 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 19:00:01 | WARNING | pedidos: incidencia advertencia | registro=21 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 19:00:01 | WARNING | pedidos: incidencia advertencia | registro=23 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 19:00:01 | WARNING | pedidos: incidencia advertencia | registro=24 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 19:00:01 | WARNING | pedidos: incidencia advertencia | registro=25 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 19:00:01 | WARNING | pedidos: incidencia advertencia | registro=26 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 19:00:01 | WARNING | pedidos: incidencia advertencia | registro=27 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 19:00:01 | WARNING | pedidos: incidencia advertencia | registro=29 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 19:00:01 | WARNING | pedidos: incidencia advertencia | registro=30 | regla=12 | Pedido confirmado sin fecha de entrega prevista | Se conserva
+2026-12-07 19:00:01 | INFO | Incidencias | origen=REAL | total=25 | bloqueantes=0 | recuperables=0 | advertencias=25
+2026-12-07 19:01:01 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\carlos\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-12-07 19:01:01 | INFO | clientes: 17 filas leídas
+2026-12-07 19:01:01 | INFO | modelos: 40 filas leídas
+2026-12-07 19:01:01 | INFO | pedidos: 30 filas leídas
+2026-12-07 19:01:01 | INFO | lineas: 79 filas leídas
+2026-12-07 19:01:01 | INFO | stock: 358 filas leídas
+2026-12-07 19:01:01 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 19:02:02 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\carlos\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-12-07 19:02:02 | INFO | clientes: 17 filas leídas
+2026-12-07 19:02:02 | INFO | modelos: 40 filas leídas
+2026-12-07 19:02:02 | INFO | pedidos: 30 filas leídas
+2026-12-07 19:02:02 | INFO | lineas: 79 filas leídas
+2026-12-07 19:02:02 | INFO | stock: 358 filas leídas
+2026-12-07 19:02:02 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 19:03:03 | INFO | Inicio de carga | origen=REAL | carpeta=C:\Users\carlos\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\entrada
+2026-12-07 19:03:03 | INFO | clientes: 17 filas leídas
+2026-12-07 19:03:03 | INFO | modelos: 40 filas leídas
+2026-12-07 19:03:03 | INFO | pedidos: 30 filas leídas
+2026-12-07 19:03:03 | INFO | lineas: 79 filas leídas
+2026-12-07 19:03:03 | INFO | stock: 358 filas leídas
+2026-12-07 19:03:03 | INFO | Fin de carga | incidencias al leer los ficheros=0
+2026-12-07 19:06:57 | INFO | Inicio de carga | origen=SINTETICO | carpeta=C:\Users\carlos\Desktop\Proyecto\1er-Proyecto-2-DAM\Python\datos_sinteticos\con_errores
+2026-12-07 19:06:57 | INFO | clientes: 60 filas leídas
+2026-12-07 19:06:57 | INFO | modelos: 16 filas leídas
+2026-12-07 19:06:57 | INFO | pedidos: 1883 filas leídas
+2026-12-07 19:06:57 | INFO | lineas: 6262 filas leídas
+2026-12-07 19:06:57 | INFO | stock: 495 filas leídas
+2026-12-07 19:06:57 | INFO | Fin de carga | incidencias al leer los ficheros=2
+2026-12-07 19:06:58 | WARNING | pedidos: incidencia advertencia | registro=2 | regla=CONV | fecha_pedido: no se pudo convertir '2026-13-45' | Valor tratado como nulo
+2026-12-07 19:06:58 | WARNING | lineas: incidencia advertencia | registro=701 | regla=CONV | precio_unitario: no se pudo convertir 'abc' | Valor tratado como nulo
+2026-12-07 19:06:58 | WARNING | stock: incidencia recuperable | registro=1-35.5 | regla=11 | Clave repetida con datos distintos | Se rechazan todas las copias
+2026-12-07 19:06:58 | WARNING | stock: incidencia recuperable | registro=1-35.5 | regla=11 | Clave repetida con datos distintos | Se rechazan todas las copias
+2026-12-07 19:06:58 | WARNING | stock: incidencia recuperable | registro=1-35.0 | regla=11 | Stock nulo o negativo | Registro rechazado
+2026-12-07 19:06:58 | WARNING | pedidos: incidencia recuperable | registro=2 | regla=04 | Fecha de pedido nula, imposible o futura | Registro rechazado
+2026-12-07 19:06:58 | WARNING | pedidos: incidencia recuperable | registro=3 | regla=07 | Estado fuera de ['BORRADOR', 'CONFIRMADO', 'CANCELADO'] | Registro rechazado
+2026-12-07 19:06:58 | WARNING | pedidos: incidencia recuperable | registro=4 | regla=07 | Tipo fuera de ['ESTANDAR', 'CUSTOM'] | Registro rechazado
+2026-12-07 19:06:58 | WARNING | pedidos: incidencia recuperable | registro=5 | regla=09 | Pedido sin cliente | Registro rechazado
+2026-12-07 19:06:58 | ERROR | pedidos: incidencia bloqueante | registro=1 | regla=03 | id_cliente no existe en clientes.csv | Registro rechazado
+2026-12-07 19:06:58 | WARNING | pedidos: incidencia advertencia | registro=13 | regla=12 | Fecha de cancelación en un pedido no cancelado | Se conserva
+2026-12-07 19:06:58 | WARNING | lineas: incidencia recuperable | registro=1001 | regla=02 | Clave repetida con datos distintos | Se rechazan todas las copias
+2026-12-07 19:06:58 | WARNING | lineas: incidencia recuperable | registro=1001 | regla=02 | Clave repetida con datos distintos | Se rechazan todas las copias
+2026-12-07 19:06:58 | WARNING | lineas: incidencia recuperable | registro=601 | regla=05 | Cantidad nula, cero o negativa | Registro rechazado
+2026-12-07 19:06:58 | WARNING | lineas: incidencia recuperable | registro=701 | regla=06 | Precio unitario nulo, no numérico o negativo | Registro rechazado
+2026-12-07 19:06:58 | WARNING | lineas: incidencia recuperable | registro=801 | regla=08 | Talla fuera de 30-48 | Registro rechazado
+2026-12-07 19:06:58 | WARNING | lineas: incidencia recuperable | registro=901 | regla=09 | Línea sin identificador, pedido, modelo o variante | Registro rechazado
+2026-12-07 19:06:58 | ERROR | lineas: incidencia bloqueante | registro=501 | regla=03 | id_pedido no existe en pedidos.csv | Registro rechazado
+2026-12-07 19:06:58 | WARNING | lineas: incidencia recuperable | registro=1 | regla=03 | id_pedido fue rechazado en pedidos.csv | Registro rechazado
+2026-12-07 19:06:58 | WARNING | lineas: incidencia recuperable | registro=2 | regla=03 | id_pedido fue rechazado en pedidos.csv | Registro rechazado
+2026-12-07 19:06:58 | WARNING | lineas: incidencia recuperable | registro=3 | regla=03 | id_pedido fue rechazado en pedidos.csv | Registro rechazado
+2026-12-07 19:06:58 | WARNING | lineas: incidencia recuperable | registro=4 | regla=03 | id_pedido fue rechazado en pedidos.csv | Registro rechazado
+2026-12-07 19:06:58 | WARNING | lineas: incidencia recuperable | registro=5 | regla=03 | id_pedido fue rechazado en pedidos.csv | Registro rechazado
+2026-12-07 19:06:58 | WARNING | lineas: incidencia recuperable | registro=6 | regla=03 | id_pedido fue rechazado en pedidos.csv | Registro rechazado
+2026-12-07 19:06:58 | WARNING | lineas: incidencia recuperable | registro=7 | regla=03 | id_pedido fue rechazado en pedidos.csv | Registro rechazado
+2026-12-07 19:06:58 | WARNING | lineas: incidencia recuperable | registro=8 | regla=03 | id_pedido fue rechazado en pedidos.csv | Registro rechazado
+2026-12-07 19:06:58 | WARNING | lineas: incidencia recuperable | registro=9 | regla=03 | id_pedido fue rechazado en pedidos.csv | Registro rechazado
+2026-12-07 19:06:58 | WARNING | lineas: incidencia recuperable | registro=10 | regla=03 | id_pedido fue rechazado en pedidos.csv | Registro rechazado
+2026-12-07 19:06:58 | WARNING | lineas: incidencia recuperable | registro=11 | regla=03 | id_pedido fue rechazado en pedidos.csv | Registro rechazado
+2026-12-07 19:06:58 | WARNING | lineas: incidencia recuperable | registro=12 | regla=03 | id_pedido fue rechazado en pedidos.csv | Registro rechazado
+2026-12-07 19:06:58 | WARNING | lineas: incidencia recuperable | registro=13 | regla=03 | id_pedido fue rechazado en pedidos.csv | Registro rechazado
+2026-12-07 19:06:58 | WARNING | lineas: incidencia recuperable | registro=14 | regla=03 | id_pedido fue rechazado en pedidos.csv | Registro rechazado
+2026-12-07 19:06:58 | WARNING | lineas: incidencia recuperable | registro=15 | regla=03 | id_pedido fue rechazado en pedidos.csv | Registro rechazado
+2026-12-07 19:06:58 | WARNING | lineas: incidencia recuperable | registro=16 | regla=03 | id_pedido fue rechazado en pedidos.csv | Registro rechazado
+2026-12-07 19:06:58 | WARNING | lineas: incidencia recuperable | registro=17 | regla=03 | id_pedido fue rechazado en pedidos.csv | Registro rechazado
+2026-12-07 19:06:58 | WARNING | lineas: incidencia recuperable | registro=3752 | regla=03 | id_variante y talla fue rechazado en stock.csv | Registro rechazado
+2026-12-07 19:06:58 | WARNING | lineas: incidencia advertencia | registro=1101 | regla=10 | Varias líneas con el mismo pedido, variante y talla | Se conservan
+2026-12-07 19:06:58 | WARNING | lineas: incidencia advertencia | registro=6261 | regla=10 | Varias líneas con el mismo pedido, variante y talla | Se conservan
+2026-12-07 19:06:58 | WARNING | pedidos: incidencia advertencia | registro=6 | regla=12 | El total no coincide con la suma de sus líneas | Se usa la suma de las líneas
+2026-12-07 19:06:58 | WARNING | pedidos: incidencia advertencia | registro=162 | regla=12 | El total no coincide con la suma de sus líneas | Se usa la suma de las líneas
+2026-12-07 19:06:58 | WARNING | pedidos: incidencia advertencia | registro=193 | regla=12 | El total no coincide con la suma de sus líneas | Se usa la suma de las líneas
+2026-12-07 19:06:58 | WARNING | pedidos: incidencia advertencia | registro=227 | regla=12 | El total no coincide con la suma de sus líneas | Se usa la suma de las líneas
+2026-12-07 19:06:58 | WARNING | pedidos: incidencia advertencia | registro=253 | regla=12 | El total no coincide con la suma de sus líneas | Se usa la suma de las líneas
+2026-12-07 19:06:58 | WARNING | pedidos: incidencia advertencia | registro=286 | regla=12 | El total no coincide con la suma de sus líneas | Se usa la suma de las líneas
+2026-12-07 19:06:58 | WARNING | pedidos: incidencia advertencia | registro=320 | regla=12 | El total no coincide con la suma de sus líneas | Se usa la suma de las líneas
+2026-12-07 19:06:58 | WARNING | pedidos: incidencia advertencia | registro=347 | regla=12 | El total no coincide con la suma de sus líneas | Se usa la suma de las líneas
+2026-12-07 19:06:58 | WARNING | pedidos: incidencia advertencia | registro=1160 | regla=12 | El total no coincide con la suma de sus líneas | Se usa la suma de las líneas
+2026-12-07 19:06:58 | INFO | Incidencias | origen=SINTETICO | total=47 | bloqueantes=2 | recuperables=31 | advertencias=14
+2026-12-07 19:06:58 | ERROR | Ejecución bloqueada | origen=SINTETICO | no se publican resultados

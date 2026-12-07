@@ -1,6 +1,6 @@
-tabla,filas_entrada,filas_validas,filas_rechazadas,porcentaje_calidad,incidencias,bloqueantes,linaje_origen,linaje_fecha_corte,linaje_ejecucion,linaje_filtros,linaje_filas_origen,linaje_funcion
-clientes,10,10,0,100.0,0,0,REAL,-,2026-11-18 13:14:32,sin filtros,480,validar_datos
-modelos,40,40,0,100.0,0,0,REAL,-,2026-11-18 13:14:32,sin filtros,480,validar_datos
-pedidos,19,19,0,100.0,0,0,REAL,-,2026-11-18 13:14:32,sin filtros,480,validar_datos
-lineas,53,53,0,100.0,0,0,REAL,-,2026-11-18 13:14:32,sin filtros,480,validar_datos
-stock,358,358,0,100.0,0,0,REAL,-,2026-11-18 13:14:32,sin filtros,480,validar_datos
+tabla,filas_entrada,filas_validas,filas_rechazadas,porcentaje_calidad,celdas_nulas,incidencias,bloqueantes,linaje_origen,linaje_fecha_corte,linaje_ejecucion,linaje_filtros,linaje_filas_origen,linaje_funcion
+clientes,17,17,0,100.0,11,11,0,REAL,-,2026-12-07 18:53:17,sin filtros,524,validar_datos
+modelos,40,40,0,100.0,0,0,0,REAL,-,2026-12-07 18:53:17,sin filtros,524,validar_datos
+pedidos,30,30,0,100.0,51,14,0,REAL,-,2026-12-07 18:53:17,sin filtros,524,validar_datos
+lineas,79,79,0,100.0,0,0,0,REAL,-,2026-12-07 18:53:17,sin filtros,524,validar_datos
+stock,358,358,0,100.0,0,0,0,REAL,-,2026-12-07 18:53:17,sin filtros,524,validar_datos

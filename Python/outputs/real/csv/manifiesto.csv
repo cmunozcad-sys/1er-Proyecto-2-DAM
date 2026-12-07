@@ -1,6 +1,6 @@
 tabla,fichero,fecha_analisis,filas,columnas,tamano_bytes,origen,linaje_origen,linaje_fecha_corte,linaje_ejecucion,linaje_filtros,linaje_filas_origen,linaje_funcion
-clientes,clientes.csv,2026-11-18 13:14:32,10,6,436,REAL,REAL,-,2026-11-18 13:14:32,sin filtros,480,cargar_datos
-modelos,modelos.csv,2026-11-18 13:14:32,40,7,1558,REAL,REAL,-,2026-11-18 13:14:32,sin filtros,480,cargar_datos
-pedidos,pedidos.csv,2026-11-18 13:14:32,19,10,1951,REAL,REAL,-,2026-11-18 13:14:32,sin filtros,480,cargar_datos
-lineas,lineas_pedido.csv,2026-11-18 13:14:32,53,10,2306,REAL,REAL,-,2026-11-18 13:14:32,sin filtros,480,cargar_datos
-stock,stock.csv,2026-11-18 13:14:32,358,7,20675,REAL,REAL,-,2026-11-18 13:14:32,sin filtros,480,cargar_datos
+clientes,clientes.csv,2026-12-07 18:53:17,17,6,967,REAL,REAL,-,2026-12-07 18:53:17,sin filtros,524,cargar_datos
+modelos,modelos.csv,2026-12-07 18:53:17,40,7,2093,REAL,REAL,-,2026-12-07 18:53:17,sin filtros,524,cargar_datos
+pedidos,pedidos.csv,2026-12-07 18:53:17,30,10,3683,REAL,REAL,-,2026-12-07 18:53:17,sin filtros,524,cargar_datos
+lineas,lineas_pedido.csv,2026-12-07 18:53:17,79,10,4224,REAL,REAL,-,2026-12-07 18:53:17,sin filtros,524,cargar_datos
+stock,stock.csv,2026-12-07 18:53:17,358,7,22409,REAL,REAL,-,2026-12-07 18:53:17,sin filtros,524,cargar_datos

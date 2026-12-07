@@ -1,1 +1,26 @@
 tabla,registro,regla,gravedad,descripcion,tratamiento,linaje_origen,linaje_fecha_corte,linaje_ejecucion,linaje_filtros,linaje_filas_origen,linaje_funcion
+clientes,7,NULO,ADVERTENCIA,ciudad vacío,Se conserva vacío,REAL,-,2026-12-07 18:53:17,sin filtros,524,validar_datos
+clientes,8,NULO,ADVERTENCIA,ciudad vacío,Se conserva vacío,REAL,-,2026-12-07 18:53:17,sin filtros,524,validar_datos
+clientes,12,NULO,ADVERTENCIA,ciudad vacío,Se conserva vacío,REAL,-,2026-12-07 18:53:17,sin filtros,524,validar_datos
+clientes,16,NULO,ADVERTENCIA,ciudad vacío,Se conserva vacío,REAL,-,2026-12-07 18:53:17,sin filtros,524,validar_datos
+clientes,20,NULO,ADVERTENCIA,ciudad vacío,Se conserva vacío,REAL,-,2026-12-07 18:53:17,sin filtros,524,validar_datos
+clientes,22,NULO,ADVERTENCIA,ciudad vacío,Se conserva vacío,REAL,-,2026-12-07 18:53:17,sin filtros,524,validar_datos
+clientes,23,NULO,ADVERTENCIA,ciudad vacío,Se conserva vacío,REAL,-,2026-12-07 18:53:17,sin filtros,524,validar_datos
+clientes,24,NULO,ADVERTENCIA,ciudad vacío,Se conserva vacío,REAL,-,2026-12-07 18:53:17,sin filtros,524,validar_datos
+clientes,25,NULO,ADVERTENCIA,ciudad vacío,Se conserva vacío,REAL,-,2026-12-07 18:53:17,sin filtros,524,validar_datos
+clientes,26,NULO,ADVERTENCIA,ciudad vacío,Se conserva vacío,REAL,-,2026-12-07 18:53:17,sin filtros,524,validar_datos
+clientes,27,NULO,ADVERTENCIA,ciudad vacío,Se conserva vacío,REAL,-,2026-12-07 18:53:17,sin filtros,524,validar_datos
+pedidos,11,12,ADVERTENCIA,Pedido confirmado sin fecha de entrega prevista,Se conserva,REAL,-,2026-12-07 18:53:17,sin filtros,524,validar_datos
+pedidos,12,12,ADVERTENCIA,Pedido confirmado sin fecha de entrega prevista,Se conserva,REAL,-,2026-12-07 18:53:17,sin filtros,524,validar_datos
+pedidos,16,12,ADVERTENCIA,Pedido confirmado sin fecha de entrega prevista,Se conserva,REAL,-,2026-12-07 18:53:17,sin filtros,524,validar_datos
+pedidos,17,12,ADVERTENCIA,Pedido confirmado sin fecha de entrega prevista,Se conserva,REAL,-,2026-12-07 18:53:17,sin filtros,524,validar_datos
+pedidos,19,12,ADVERTENCIA,Pedido confirmado sin fecha de entrega prevista,Se conserva,REAL,-,2026-12-07 18:53:17,sin filtros,524,validar_datos
+pedidos,20,12,ADVERTENCIA,Pedido confirmado sin fecha de entrega prevista,Se conserva,REAL,-,2026-12-07 18:53:17,sin filtros,524,validar_datos
+pedidos,21,12,ADVERTENCIA,Pedido confirmado sin fecha de entrega prevista,Se conserva,REAL,-,2026-12-07 18:53:17,sin filtros,524,validar_datos
+pedidos,23,12,ADVERTENCIA,Pedido confirmado sin fecha de entrega prevista,Se conserva,REAL,-,2026-12-07 18:53:17,sin filtros,524,validar_datos
+pedidos,24,12,ADVERTENCIA,Pedido confirmado sin fecha de entrega prevista,Se conserva,REAL,-,2026-12-07 18:53:17,sin filtros,524,validar_datos
+pedidos,25,12,ADVERTENCIA,Pedido confirmado sin fecha de entrega prevista,Se conserva,REAL,-,2026-12-07 18:53:17,sin filtros,524,validar_datos
+pedidos,26,12,ADVERTENCIA,Pedido confirmado sin fecha de entrega prevista,Se conserva,REAL,-,2026-12-07 18:53:17,sin filtros,524,validar_datos
+pedidos,27,12,ADVERTENCIA,Pedido confirmado sin fecha de entrega prevista,Se conserva,REAL,-,2026-12-07 18:53:17,sin filtros,524,validar_datos
+pedidos,29,12,ADVERTENCIA,Pedido confirmado sin fecha de entrega prevista,Se conserva,REAL,-,2026-12-07 18:53:17,sin filtros,524,validar_datos
+pedidos,30,12,ADVERTENCIA,Pedido confirmado sin fecha de entrega prevista,Se conserva,REAL,-,2026-12-07 18:53:17,sin filtros,524,validar_datos

@@ -1,0 +1,14 @@
+id_cliente,tipo_cliente,ingresos,pares,pedidos,ranking_euros,ranking_pares,peso_pct,acumulado_pct,linaje_origen,linaje_fecha_corte,linaje_ejecucion,linaje_filtros,linaje_filas_origen,linaje_funcion
+8,PARTICULAR,4129.42,58,8,1,1,26.13,26.13,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,ranking_clientes
+1,CLUB,4059.46,54,2,2,2,25.69,51.82,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,ranking_clientes
+5,EMPRESA,1579.77,23,2,3,3,10.0,61.82,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,ranking_clientes
+20,CLUB,1274.83,17,1,4,4,8.07,69.89,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,ranking_clientes
+4,CLUB,999.9,10,1,5,7,6.33,76.22,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,ranking_clientes
+22,CLUB,849.9,10,1,6,7,5.38,81.6,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,ranking_clientes
+16,CLUB,839.88,12,1,7,6,5.31,86.91,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,ranking_clientes
+23,CLUB,799.9,10,1,8,7,5.06,91.97,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,ranking_clientes
+24,CLUB,519.87,13,1,9,5,3.29,95.26,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,ranking_clientes
+2,CLUB,419.93,7,1,10,10,2.66,97.92,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,ranking_clientes
+6,PARTICULAR,119.99,1,1,11,12,0.76,98.68,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,ranking_clientes
+27,PARTICULAR,119.98,2,1,12,11,0.76,99.44,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,ranking_clientes
+26,PARTICULAR,89.99,1,1,13,12,0.57,100.01,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,ranking_clientes

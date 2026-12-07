@@ -2,6 +2,8 @@ fichero,filas,origen,fecha_corte,funcion
 01_pedidos_unicos.csv,1883,SINTETICO,2026-11-01,pedidos_unicos
 02_ventas_por_periodo.csv,24,SINTETICO,2026-11-01,ventas_por_periodo
 03_modelos_abc.csv,16,SINTETICO,2026-11-01,modelos_abc
+16_ranking_tallas.csv,23,SINTETICO,2026-11-01,ranking_tallas
+17_ranking_clientes.csv,59,SINTETICO,2026-11-01,ranking_clientes
 04_matriz_modelo_talla.csv,16,SINTETICO,2026-11-01,matriz_modelo_talla
 04_matriz_modelo_talla_pct.csv,16,SINTETICO,2026-11-01,matriz_modelo_talla
 05_custom_vs_estandar.csv,2,SINTETICO,2026-11-01,custom_vs_estandar

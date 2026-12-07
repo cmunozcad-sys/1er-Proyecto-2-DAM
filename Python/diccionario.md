@@ -4,20 +4,48 @@
 
 | Propiedad | Valor |
 |---|---|
-| Origen | Exportación de PostgreSQL (base `sneaker_factory`) |
+| Origen | Exportación a mano desde pgAdmin (base `sneaker_factory`) |
 | Codificación | UTF-8 |
 | Delimitador | `,` |
+| Texto | Entre comillas dobles |
 | Separador decimal | `.` |
 | Cabecera | Primera fila |
 | Fechas | `AAAA-MM-DD` |
 | Fecha y hora | `AAAA-MM-DD HH:MM:SS` (puede incluir microsegundos) |
 | Nulos | Texto `NULL` o celda vacía |
-| Booleanos | `t` / `f` (como los exporta PostgreSQL). También se aceptan `true`, `false`, `1`, `0`, `si` y `no` |
+| Booleanos | `True` / `False` (como los exporta pgAdmin). También se aceptan `t`, `f`, `1`, `0`, `si` y `no`, en mayúsculas o minúsculas |
 | Moneda | Euros (EUR), importes netos sin IVA (el IVA del 21 % se aplica después en la factura de Odoo) |
 
 Los identificadores (`id_*`) se leen como texto. No se usan en cálculos numéricos.
 
-La columna **Origen** indica de qué tabla y columna de PostgreSQL sale cada dato en `acceso_a_datos/exportar_csv.sql`.
+La columna **Origen** indica de qué tabla y columna de PostgreSQL sale cada dato.
+
+## Equivalencias con el contrato del enunciado
+
+El enunciado da unos nombres orientativos para los campos mínimos. Estos son los que usamos nosotros:
+
+| CSV | Campo del enunciado | Columna en nuestro CSV |
+|---|---|---|
+| clientes.csv | id_cliente | id_cliente |
+| clientes.csv | nombre o alias | ref_odoo (hace de alias, el nombre no se exporta) |
+| modelos.csv | id_modelo | id_modelo |
+| modelos.csv | modelo | nombre |
+| modelos.csv | categoría | categoria |
+| pedidos.csv | id_pedido | id_pedido |
+| pedidos.csv | fecha | fecha_pedido |
+| pedidos.csv | id_cliente | id_cliente |
+| pedidos.csv | estado | estado |
+| pedidos.csv | tipo | tipo |
+| lineas_pedido.csv | id_linea | id_linea |
+| lineas_pedido.csv | id_pedido | id_pedido |
+| lineas_pedido.csv | id_modelo | id_modelo |
+| lineas_pedido.csv | talla | talla |
+| lineas_pedido.csv | cantidad | cantidad |
+| lineas_pedido.csv | precio_unitario | precio_unitario |
+| stock.csv | id_modelo | id_modelo |
+| stock.csv | talla | talla |
+| stock.csv | stock_disponible | cantidad |
+| stock.csv | fecha_corte | ultima_actualizacion |
 
 ## clientes.csv
 
@@ -26,9 +54,14 @@ La columna **Origen** indica de qué tabla y columna de PostgreSQL sale cada dat
 | id_cliente | Identificador del cliente | cliente.id_cliente | texto | - | Único | Registro rechazado (regla 09) |
 | ref_odoo | Referencia del cliente en Odoo. Hace de alias del cliente: el nombre no se exporta porque es un dato personal | cliente.ref_odoo | texto | - | `CLI-NNN` (carga inicial) o `CLI-<número>` (clientes creados desde la web) | Se conserva; advertencia NULO |
 | tipo | Tipo de cliente | cliente.tipo | texto | - | CLUB, EQUIPO, EMPRESA, PARTICULAR | Fuera de catálogo o vacío: advertencia (regla 07), se conserva |
-| ciudad | Ciudad del cliente | cliente.ciudad | texto | - | Libre | Se conserva; advertencia NULO |
-| activo | Cliente activo | cliente.activo | booleano | - | t, f | Se conserva; advertencia NULO |
+| ciudad | Ciudad del cliente | cliente.ciudad | texto | - | Libre | Se conserva; advertencia NULO. Los clientes que se dan de alta desde la web no la tienen porque el formulario de registro no la pide |
+| activo | Cliente activo | cliente.activo | booleano | - | True, False | Se conserva; advertencia NULO |
 | fecha_alta | Fecha de alta | cliente.fecha_alta | fecha | - | No posterior a la fecha de corte | Advertencia (regla 04), se conserva |
+
+Sobre los clientes:
+- El nombre no se exporta porque es un dato personal y para el análisis no hace falta. Para identificar al cliente se usa `ref_odoo`.
+- Los clientes de la web (`CLI-WEB` y los `CLI-<número>`) vienen con la ciudad vacía. No se rellena con nada inventado: la fila se conserva y sale una advertencia NULO en `incidencias.csv`.
+- Puede haber clientes sin ningún pedido, como `CLI-WEB`. No se borran: en `06_clientes_rfm.csv` salen en el segmento "Sin compras válidas", con frequency y monetary a 0.
 
 ## modelos.csv
 
@@ -39,8 +72,8 @@ La columna **Origen** indica de qué tabla y columna de PostgreSQL sale cada dat
 | nombre | Nombre comercial | modelo.nombre | texto | - | Libre | Se conserva; advertencia NULO |
 | categoria | Categoría del modelo | modelo.categoria | texto | - | correr, botas, futbol, baloncesto | Fuera de catálogo o vacío: advertencia (regla 07), se conserva |
 | precio_base | Precio de venta base | modelo.precio_base | decimal | EUR | Mayor que 0 | Registro rechazado (regla 06) |
-| personalizable | Admite pedido Custom | modelo.personalizable | booleano | - | t, f | Se conserva; advertencia NULO |
-| activo | Modelo a la venta | modelo.activo | booleano | - | t, f | Se conserva; advertencia NULO |
+| personalizable | Admite pedido Custom | modelo.personalizable | booleano | - | True, False | Se conserva; advertencia NULO |
+| activo | Modelo a la venta | modelo.activo | booleano | - | True, False | Se conserva; advertencia NULO |
 
 ## pedidos.csv
 
@@ -69,8 +102,8 @@ La columna **Origen** indica de qué tabla y columna de PostgreSQL sale cada dat
 | talla | Talla | linea_pedido.talla | decimal | EU | Entre 30 y 48 | Registro rechazado (regla 08) |
 | cantidad | Pares de la línea | linea_pedido.cantidad | entero | pares | Mayor que 0 | Registro rechazado (regla 05) |
 | precio_unitario | Precio por par | linea_pedido.precio_unitario | decimal | EUR | Mayor o igual que 0 | Registro rechazado (regla 06) |
-| logo_club | Lleva logo de club | linea_pedido.logo_club | booleano | - | t, f | Se conserva; advertencia NULO |
-| personalizada | Línea personalizada | calculada: personalizacion o texto_bordado no vacíos | booleano | - | t, f | Se conserva; advertencia NULO |
+| logo_club | Lleva logo de club | linea_pedido.logo_club | booleano | - | True, False | Se conserva; advertencia NULO |
+| personalizada | Línea personalizada | calculada: personalizacion o texto_bordado no vacíos | booleano | - | True, False | Se conserva; advertencia NULO |
 
 ## stock.csv
 

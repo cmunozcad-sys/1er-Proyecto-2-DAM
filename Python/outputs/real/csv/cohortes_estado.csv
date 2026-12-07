@@ -1,2 +1,2 @@
 estado,linaje_origen,linaje_fecha_corte,linaje_ejecucion,linaje_filtros,linaje_filas_origen,linaje_funcion
-NO CALCULABLE: hay 7 clientes con compras en 3 meses y hacen falta al menos 10 clientes y 3 meses. Usar el histórico sintético para demostrar el método.,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,1,cohortes
+CALCULADO con 13 clientes en 4 meses.,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,1,cohortes

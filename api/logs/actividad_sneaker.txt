@@ -13,3 +13,73 @@
 18/11/2026, 12:37:12 | comercial | Comercial | CONSULTA PEDIDOS (sin filtros) | OK - 19 pedidos
 18/11/2026, 12:37:12 | comercial | Comercial | CONSULTA INDICADORES | OK - 19 pedidos, 199 pares, 10528.52 €
 19/11/2026, 17:50:02 | comercial | Comercial | LOGIN | OK
+7/12/2026, 17:40:22 | anónimo | sin rol | PERMISO DENEGADO GET /api/pedidos? | RECHAZADO - sin sesión
+7/12/2026, 17:40:22 | anónimo | sin rol | PERMISO DENEGADO GET /api/indicadores | RECHAZADO - sin sesión
+7/12/2026, 17:40:47 | comercial | sin rol | LOGIN | RECHAZADO - usuario o contraseña incorrectos
+7/12/2026, 17:40:54 | comercial | Comercial | LOGIN | OK
+7/12/2026, 17:40:56 | comercial | Comercial | CONSULTA PEDIDOS (sin filtros) | OK - 22 pedidos
+7/12/2026, 17:40:56 | comercial | Comercial | CONSULTA INDICADORES | OK - 22 pedidos, 203 pares, 10648.51 €
+7/12/2026, 17:41:08 | comercial | Comercial | CONSULTA PEDIDOS (cliente=Halcones, estado=CONFIRMADO) | OK - 1 pedidos
+7/12/2026, 17:41:15 | comercial | Comercial | CONSULTA PEDIDOS (cliente=Club Natacion Getafe) | OK - 0 pedidos
+7/12/2026, 17:41:19 | comercial | Comercial | LIMPIAR FILTROS | OK - 22 pedidos
+7/12/2026, 17:41:48 | comercial | Comercial | CANCELAR PEDIDO 22 | OK - WEB-1796324542070 pasa a CANCELADO
+7/12/2026, 17:41:48 | comercial | Comercial | CONSULTA PEDIDOS (sin filtros) | OK - 22 pedidos
+7/12/2026, 17:41:48 | comercial | Comercial | CONSULTA INDICADORES | OK - 22 pedidos, 202 pares, 10648.51 €
+7/12/2026, 17:41:58 | comercial | Comercial | APROBAR PEDIDO 15 | ERROR - Stock insuficiente para confirmar el pedido WEB-1794992293174
+7/12/2026, 17:42:15 | almacen | Almacen | LOGIN | OK
+7/12/2026, 17:42:33 | almacen | Almacen | PERMISO DENEGADO POST /api/usuarios/exportar | RECHAZADO - falta USUARIOS_EXPORTAR
+7/12/2026, 17:45:03 | admin | Administrador | LOGIN | OK
+7/12/2026, 17:45:05 | admin | Administrador | CONSULTA PEDIDOS (sin filtros) | OK - 22 pedidos
+7/12/2026, 17:45:05 | admin | Administrador | CONSULTA INDICADORES | OK - 22 pedidos, 202 pares, 10648.51 €
+7/12/2026, 17:45:05 | admin | Administrador | CONSULTA ROLES | OK - 3 roles
+7/12/2026, 17:45:05 | admin | Administrador | CONSULTA USUARIOS | OK - 4 usuarios
+7/12/2026, 17:45:26 | admin | Administrador | EXPORTAR USUARIOS | OK - 5 usuarios (alta de lucia.martin)
+7/12/2026, 17:45:26 | admin | Administrador | CONSULTA USUARIOS | OK - 5 usuarios
+7/12/2026, 17:45:44 | admin | Administrador | EXPORTAR USUARIOS | OK - 6 usuarios (alta de pablo.ruiz)
+7/12/2026, 17:45:44 | admin | Administrador | CONSULTA USUARIOS | OK - 6 usuarios
+7/12/2026, 17:45:58 | admin | Administrador | EXPORTAR USUARIOS | OK - 7 usuarios (alta de marta.santos)
+7/12/2026, 17:45:59 | admin | Administrador | CONSULTA USUARIOS | OK - 7 usuarios
+7/12/2026, 17:46:12 | admin | Administrador | EXPORTAR USUARIOS | OK - 8 usuarios (alta de david.leon)
+7/12/2026, 17:46:12 | admin | Administrador | CONSULTA USUARIOS | OK - 8 usuarios
+7/12/2026, 17:46:22 | admin | Administrador | EXPORTAR USUARIOS | OK - 8 usuarios (cambio de rol del usuario 6)
+7/12/2026, 17:46:33 | admin | Administrador | EXPORTAR USUARIOS | OK - 8 usuarios (desactivación del usuario 7)
+7/12/2026, 17:46:39 | admin | Administrador | EXPORTAR USUARIOS | OK - 8 usuarios (desactivación del usuario 8)
+7/12/2026, 17:46:47 | admin | Administrador | EXPORTAR USUARIOS | OK - 8 usuarios (exportación manual)
+7/12/2026, 18:34:32 | comercial | Comercial | LOGIN | OK
+7/12/2026, 18:35:36 | comercial | Comercial | CREAR PEDIDO CUSTOM | OK - CUS-1796664936507 por 1274.83 €
+7/12/2026, 18:36:00 | comercial | Comercial | CREAR PEDIDO CUSTOM | OK - CUS-1796664960502 por 1259.86 €
+7/12/2026, 18:36:21 | comercial | Comercial | CREAR PEDIDO CUSTOM | OK - CUS-1796664981587 por 849.9 €
+7/12/2026, 18:36:45 | comercial | Comercial | CREAR PEDIDO CUSTOM | OK - CUS-1796665005174 por 799.9 €
+7/12/2026, 18:37:06 | comercial | Comercial | CREAR PEDIDO CUSTOM | OK - CUS-1796665026126 por 519.87 €
+7/12/2026, 18:37:27 | comercial | Comercial | CREAR PEDIDO CUSTOM | OK - CUS-1796665046848 por 524.93 €
+7/12/2026, 18:38:08 | comercial | Comercial | CREAR PEDIDO | OK - WEB-1796665088253 por 89.99 €
+7/12/2026, 18:38:33 | comercial | Comercial | CREAR PEDIDO | OK - WEB-1796665113109 por 119.98 €
+7/12/2026, 18:38:41 | comercial | Comercial | CONSULTA PEDIDOS (sin filtros) | OK - 30 pedidos
+7/12/2026, 18:38:41 | comercial | Comercial | CONSULTA INDICADORES | OK - 30 pedidos, 276 pares, 10648.51 €
+7/12/2026, 18:38:47 | comercial | Comercial | APROBAR PEDIDO 30 | OK - WEB-1796665113109 pasa a CONFIRMADO
+7/12/2026, 18:38:47 | comercial | Comercial | CONSULTA PEDIDOS (sin filtros) | OK - 30 pedidos
+7/12/2026, 18:38:47 | comercial | Comercial | CONSULTA INDICADORES | OK - 30 pedidos, 276 pares, 10768.49 €
+7/12/2026, 18:38:52 | comercial | Comercial | APROBAR PEDIDO 29 | OK - WEB-1796665088253 pasa a CONFIRMADO
+7/12/2026, 18:38:52 | comercial | Comercial | CONSULTA PEDIDOS (sin filtros) | OK - 30 pedidos
+7/12/2026, 18:38:52 | comercial | Comercial | CONSULTA INDICADORES | OK - 30 pedidos, 276 pares, 10858.48 €
+7/12/2026, 18:38:59 | comercial | Comercial | CANCELAR PEDIDO 28 | OK - CUS-1796665046848 pasa a CANCELADO
+7/12/2026, 18:39:00 | comercial | Comercial | CONSULTA PEDIDOS (sin filtros) | OK - 30 pedidos
+7/12/2026, 18:39:00 | comercial | Comercial | CONSULTA INDICADORES | OK - 30 pedidos, 269 pares, 10858.48 €
+7/12/2026, 18:39:05 | comercial | Comercial | APROBAR PEDIDO 27 | OK - CUS-1796665026126 pasa a CONFIRMADO
+7/12/2026, 18:39:05 | comercial | Comercial | CONSULTA PEDIDOS (sin filtros) | OK - 30 pedidos
+7/12/2026, 18:39:05 | comercial | Comercial | CONSULTA INDICADORES | OK - 30 pedidos, 269 pares, 11378.35 €
+7/12/2026, 18:39:08 | comercial | Comercial | APROBAR PEDIDO 26 | OK - CUS-1796665005174 pasa a CONFIRMADO
+7/12/2026, 18:39:08 | comercial | Comercial | CONSULTA PEDIDOS (sin filtros) | OK - 30 pedidos
+7/12/2026, 18:39:08 | comercial | Comercial | CONSULTA INDICADORES | OK - 30 pedidos, 269 pares, 12178.25 €
+7/12/2026, 18:39:10 | comercial | Comercial | APROBAR PEDIDO 25 | OK - CUS-1796664981587 pasa a CONFIRMADO
+7/12/2026, 18:39:10 | comercial | Comercial | CONSULTA PEDIDOS (sin filtros) | OK - 30 pedidos
+7/12/2026, 18:39:11 | comercial | Comercial | CONSULTA INDICADORES | OK - 30 pedidos, 269 pares, 13028.15 €
+7/12/2026, 18:39:20 | comercial | Comercial | APROBAR PEDIDO 24 | OK - CUS-1796664960502 pasa a CONFIRMADO
+7/12/2026, 18:39:20 | comercial | Comercial | CONSULTA PEDIDOS (sin filtros) | OK - 30 pedidos
+7/12/2026, 18:39:20 | comercial | Comercial | CONSULTA INDICADORES | OK - 30 pedidos, 269 pares, 14288.01 €
+7/12/2026, 18:39:25 | comercial | Comercial | APROBAR PEDIDO 23 | OK - CUS-1796664936507 pasa a CONFIRMADO
+7/12/2026, 18:39:25 | comercial | Comercial | CONSULTA PEDIDOS (sin filtros) | OK - 30 pedidos
+7/12/2026, 18:39:25 | comercial | Comercial | CONSULTA INDICADORES | OK - 30 pedidos, 269 pares, 15562.84 €
+7/12/2026, 18:39:30 | comercial | Comercial | APROBAR PEDIDO 21 | OK - WEB-1796324528888 pasa a CONFIRMADO
+7/12/2026, 18:39:30 | comercial | Comercial | CONSULTA PEDIDOS (sin filtros) | OK - 30 pedidos
+7/12/2026, 18:39:30 | comercial | Comercial | CONSULTA INDICADORES | OK - 30 pedidos, 269 pares, 15802.82 €

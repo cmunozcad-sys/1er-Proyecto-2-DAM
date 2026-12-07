@@ -3,9 +3,9 @@
 from pathlib import Path
 
 # Carpeta Python/ y carpetas de entrada, salida y logs
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent #__file__ es este archivo; resolve da su ruta completa y parent su carpeta
 
-ENTRADA_REAL = BASE_DIR / "entrada"
+ENTRADA_REAL = BASE_DIR / "entrada" 
 ENTRADA_SINTETICA = BASE_DIR / "datos_sinteticos" / "normal"
 ENTRADA_SINTETICA_ERRORES = BASE_DIR / "datos_sinteticos" / "con_errores"
 SALIDA = BASE_DIR / "outputs"

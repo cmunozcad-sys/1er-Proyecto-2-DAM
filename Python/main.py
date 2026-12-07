@@ -27,14 +27,14 @@ FASES = ["calidad", "descriptivo", "segmentacion", "prediccion", "completo"]
 
 # Tabla de una fila con el estado de un análisis (calculado o no calculable)
 def tabla_estado(estado, nombre, datos, funcion):
-    tabla = pd.DataFrame({"estado": [estado]})
+    tabla = pd.DataFrame({"estado": [estado]}) #tabla de una sola fila con el estado
     return analiticas.con_metadatos(tabla, nombre, datos, datos.get("filtros", {}), 1, funcion)
 
 
 # Ejecución completa: devuelve True si se publican resultados y False si no
 def ejecutar(carpeta_entrada, origen, carpeta_salida, figuras=True, filtros=None, fase="completo"):
     logger = crear_logger("pipeline", config.LOGS / "pipeline.log")
-    inicio = time.perf_counter()
+    inicio = time.perf_counter() #perf_counter da un tiempo exacto para medir cuánto tarda
     carpeta_csv = carpeta_salida / "csv"
 
     # Carga, validación e integración
@@ -57,11 +57,11 @@ def ejecutar(carpeta_entrada, origen, carpeta_salida, figuras=True, filtros=None
         "09_incidencias_por_regla": (analiticas.incidencias_por_regla(incidencias), "incidencias_por_regla"),
         "09_nulos_por_columna": (pipeline.nulos_por_columna(tablas), "nulos_por_columna"),
     }
-    for nombre, (tabla, funcion) in calidad.items():
+    for nombre, (tabla, funcion) in calidad.items(): #items recorre el diccionario y los paréntesis separan la tabla y la función
         analiticas.con_metadatos(tabla, nombre, contexto, {}, filas_entrada, funcion)
-        guardar_csv(con_linaje(tabla), carpeta_csv / f"{nombre}.csv")
+        guardar_csv(con_linaje(tabla), carpeta_csv / f"{nombre}.csv") #con_linaje añade las columnas de linaje antes de guardar el CSV
 
-    print(resumen.to_string(index=False))
+    print(resumen.to_string(index=False)) #to_string pasa la tabla a texto sin el índice
     print(f"\nIncidencias: {len(incidencias)}")
 
     # Con incidencias bloqueantes no se publica nada más
@@ -92,7 +92,7 @@ def ejecutar(carpeta_entrada, origen, carpeta_salida, figuras=True, filtros=None
     if fase in ("descriptivo", "completo"):
         catalogo = analiticas.catalogo_variables()
         analiticas.con_metadatos(catalogo, "catalogo_variables", datos, {}, 0, "catalogo_variables")
-        resultados.update({
+        resultados.update({ #update añade todos estos resultados al diccionario
             "01_pedidos_unicos": analiticas.pedidos_unicos(datos),
             "02_ventas_por_periodo": analiticas.ventas_por_periodo(datos),
             "03_modelos_abc": analiticas.modelos_abc(datos),
@@ -119,7 +119,7 @@ def ejecutar(carpeta_entrada, origen, carpeta_salida, figuras=True, filtros=None
             "catalogo_variables": catalogo,
         })
         # Algunos análisis pueden no calcularse; su estado se guarda aparte
-        estado_cohortes = resultados["07_cohortes"].attrs["estado"]
+        estado_cohortes = resultados["07_cohortes"].attrs["estado"] #attrs["estado"] es el texto guardado dentro de la tabla
         estado_estacionales = resultados["14_productos_estacionales"].attrs["estado"]
         estado_tallas = resultados["15_cambios_mezcla_tallas"].attrs["estado"]
         resultados["cohortes_estado"] = tabla_estado(estado_cohortes, "cohortes_estado", datos, "cohortes")
@@ -155,7 +155,7 @@ def ejecutar(carpeta_entrada, origen, carpeta_salida, figuras=True, filtros=None
             "filas": len(tabla),
             "origen": origen,
             "fecha_corte": fecha_corte,
-            "funcion": tabla.attrs.get("funcion", nombre),
+            "funcion": tabla.attrs.get("funcion", nombre), #get coge la función guardada en attrs y, si no hay, usa el nombre
         })
     guardar_csv(pd.DataFrame(indice), carpeta_csv / "indice_resultados.csv")
 
@@ -164,9 +164,9 @@ def ejecutar(carpeta_entrada, origen, carpeta_salida, figuras=True, filtros=None
         visualizaciones.guardar_figuras(datos, carpeta_salida / "figuras")
     if figuras and predicho is not None and not predicho["serie"].empty:
         carpeta_figuras = carpeta_salida / "figuras"
-        carpeta_figuras.mkdir(parents=True, exist_ok=True)
+        carpeta_figuras.mkdir(parents=True, exist_ok=True) #mkdir crea la carpeta; exist_ok=True no falla si ya existe
         figura = prediccion.figura_real_vs_prediccion(predicho, datos)
-        figura.savefig(carpeta_figuras / "09_real_frente_prediccion.png", bbox_inches="tight")
+        figura.savefig(carpeta_figuras / "09_real_frente_prediccion.png", bbox_inches="tight") #savefig guarda la figura en PNG
 
     # Log y resumen por pantalla
     duracion = time.perf_counter() - inicio
@@ -189,30 +189,30 @@ def ejecutar(carpeta_entrada, origen, carpeta_salida, figuras=True, filtros=None
 # Comprueba que una fecha de --desde o --hasta tenga formato AAAA-MM-DD
 def fecha(texto):
     try:
-        date.fromisoformat(texto)
+        date.fromisoformat(texto) #fromisoformat da error si el texto no es una fecha AAAA-MM-DD
     except ValueError:
-        raise argparse.ArgumentTypeError(f"fecha no válida: '{texto}' (formato AAAA-MM-DD)")
+        raise argparse.ArgumentTypeError(f"fecha no válida: '{texto}' (formato AAAA-MM-DD)") #raise lanza el error y argparse lo enseña como error de la opción
     return texto
 
 
 # Opciones de la línea de comandos
 def leer_argumentos(argv=None):
-    argumentos = argparse.ArgumentParser(description="Análisis de datos de Sneaker Factory")
-    argumentos.add_argument("--modo", choices=MODOS, default="real",
+    argumentos = argparse.ArgumentParser(description="Análisis de datos de Sneaker Factory") #ArgumentParser lee las opciones que se escriben en la consola
+    argumentos.add_argument("--modo", choices=MODOS, default="real", #choices solo deja elegir esos valores y default es el que se usa si no se pone
                             help="real: CSV de Acceso a Datos · sintetico: histórico simulado · " "errores: copia sintética con errores introducidos")
     argumentos.add_argument("--fase", choices=FASES, default="completo",
                             help="calidad: solo carga y validación · descriptivo: KPIs, análisis y gráficos · " "segmentacion: RFM y clustering · prediccion: predicción de demanda · " "completo: todo (por defecto)")
-    argumentos.add_argument("--sin-figuras", action="store_true", help="no genera los PNG")
-    argumentos.add_argument("--entrada", type=Path, help="carpeta con los CSV; por defecto la del modo")
+    argumentos.add_argument("--sin-figuras", action="store_true", help="no genera los PNG") #store_true: si se escribe la opción vale True
+    argumentos.add_argument("--entrada", type=Path, help="carpeta con los CSV; por defecto la del modo") #type=Path convierte el texto en una ruta
     argumentos.add_argument("--salida", type=Path, help="carpeta de resultados; por defecto outputs/<modo>")
     argumentos.add_argument("--desde", type=fecha, help="fecha inicial AAAA-MM-DD")
     argumentos.add_argument("--hasta", type=fecha, help="fecha final AAAA-MM-DD")
-    argumentos.add_argument("--modelo", nargs="+", default=[], help="id_modelo")
+    argumentos.add_argument("--modelo", nargs="+", default=[], help="id_modelo") #nargs="+" deja escribir uno o varios valores
     argumentos.add_argument("--talla", type=float, nargs="+", default=[])
     argumentos.add_argument("--tipo", choices=config.TIPOS_PEDIDO, nargs="+", default=[])
     argumentos.add_argument("--estado", choices=config.ESTADOS_PEDIDO, nargs="+", default=[])
     argumentos.add_argument("--cliente", nargs="+", default=[], help="id_cliente")
-    return argumentos.parse_args(argv)
+    return argumentos.parse_args(argv) #parse_args lee lo que se ha escrito en la consola
 
 # Pasa las opciones de la consola al diccionario de filtros de analiticas.aplicar_filtros
 def filtros_de(opciones):
@@ -242,9 +242,9 @@ if __name__ == "__main__":
         texto_fase = ""
     else:
         texto_fase = " · fase " + opciones.fase
-    print(f"Modo {opciones.modo.upper()}{texto_fase} · datos {origen} · entrada {carpeta} · salida {salida}\n")
+    print(f"Modo {opciones.modo.upper()}{texto_fase} · datos {origen} · entrada {carpeta} · salida {salida}\n") #upper pasa el texto a mayúsculas
     correcto = ejecutar(carpeta, origen, salida, figuras=not opciones.sin_figuras, filtros=filtros,
                         fase=opciones.fase)
     if correcto:
-        sys.exit(0)
+        sys.exit(0) #sys.exit termina el programa con ese código (0 = bien, 1 = error)
     sys.exit(1)

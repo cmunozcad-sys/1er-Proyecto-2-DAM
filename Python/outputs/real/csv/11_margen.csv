@@ -1,11 +1,16 @@
 id_modelo,modelo,ingresos,pares,coste,margen,estado,linaje_origen,linaje_fecha_corte,linaje_ejecucion,linaje_filtros,linaje_filas_origen,linaje_funcion
-1,Cometa,6439.08,92,NO DISPONIBLE,,NO CALCULABLE: el contrato de datos no incluye coste unitario,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,41,margen
-11,Coloso,999.9,10,NO DISPONIBLE,,NO CALCULABLE: el contrato de datos no incluye coste unitario,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,41,margen
-18,Acero,849.9,10,NO DISPONIBLE,,NO CALCULABLE: el contrato de datos no incluye coste unitario,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,41,margen
-2,Relámpago,599.95,5,NO DISPONIBLE,,NO CALCULABLE: el contrato de datos no incluye coste unitario,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,41,margen
-23,Remolino IC,419.93,7,NO DISPONIBLE,,NO CALCULABLE: el contrato de datos no incluye coste unitario,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,41,margen
-3,Impulso,399.92,8,NO DISPONIBLE,,NO CALCULABLE: el contrato de datos no incluye coste unitario,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,41,margen
-10,Chispa,399.9,10,NO DISPONIBLE,,NO CALCULABLE: el contrato de datos no incluye coste unitario,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,41,margen
-7,Bólido,179.97,3,NO DISPONIBLE,,NO CALCULABLE: el contrato de datos no incluye coste unitario,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,41,margen
-12,Granito,149.98,2,NO DISPONIBLE,,NO CALCULABLE: el contrato de datos no incluye coste unitario,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,41,margen
-21,Furia FG,89.99,1,NO DISPONIBLE,,NO CALCULABLE: el contrato de datos no incluye coste unitario,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,41,margen
+1,Cometa,6439.08,92,NO DISPONIBLE,,NO CALCULABLE: el contrato de datos no incluye coste unitario,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,margen
+22,Huracán AG,1274.83,17,NO DISPONIBLE,,NO CALCULABLE: el contrato de datos no incluye coste unitario,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,margen
+6,Guepardo,1259.86,14,NO DISPONIBLE,,NO CALCULABLE: el contrato de datos no incluye coste unitario,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,margen
+11,Coloso,999.9,10,NO DISPONIBLE,,NO CALCULABLE: el contrato de datos no incluye coste unitario,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,margen
+2,Relámpago,959.92,8,NO DISPONIBLE,,NO CALCULABLE: el contrato de datos no incluye coste unitario,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,margen
+18,Acero,849.9,10,NO DISPONIBLE,,NO CALCULABLE: el contrato de datos no incluye coste unitario,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,margen
+32,Jaguar Low,849.9,10,NO DISPONIBLE,,NO CALCULABLE: el contrato de datos no incluye coste unitario,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,margen
+15,Coyote,799.9,10,NO DISPONIBLE,,NO CALCULABLE: el contrato de datos no incluye coste unitario,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,margen
+30,Cachorro Jr,519.87,13,NO DISPONIBLE,,NO CALCULABLE: el contrato de datos no incluye coste unitario,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,margen
+23,Remolino IC,419.93,7,NO DISPONIBLE,,NO CALCULABLE: el contrato de datos no incluye coste unitario,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,margen
+3,Impulso,399.92,8,NO DISPONIBLE,,NO CALCULABLE: el contrato de datos no incluye coste unitario,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,margen
+10,Chispa,399.9,10,NO DISPONIBLE,,NO CALCULABLE: el contrato de datos no incluye coste unitario,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,margen
+7,Bólido,299.95,5,NO DISPONIBLE,,NO CALCULABLE: el contrato de datos no incluye coste unitario,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,margen
+21,Furia FG,179.98,2,NO DISPONIBLE,,NO CALCULABLE: el contrato de datos no incluye coste unitario,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,margen
+12,Granito,149.98,2,NO DISPONIBLE,,NO CALCULABLE: el contrato de datos no incluye coste unitario,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,margen

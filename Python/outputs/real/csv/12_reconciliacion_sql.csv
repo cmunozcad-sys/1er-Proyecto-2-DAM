@@ -1,8 +1,8 @@
-indicador,valor_python,valor_sql,diferencia,estado,linaje_origen,linaje_fecha_corte,linaje_ejecucion,linaje_filtros,linaje_filas_origen,linaje_funcion
-pedidos_totales,19.0,19.0,0.0,OK,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,19,reconciliacion_sql
-lineas_totales,53.0,53.0,0.0,OK,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,19,reconciliacion_sql
-pedidos_confirmados,13.0,13.0,0.0,OK,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,19,reconciliacion_sql
-pares_vendidos,148.0,148.0,0.0,OK,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,19,reconciliacion_sql
-ingresos_validos,10528.52,10528.52,0.0,OK,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,19,reconciliacion_sql
-ingresos_2026-10,4069.43,4069.43,0.0,OK,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,19,reconciliacion_sql
-pares_talla_42,36.0,36.0,0.0,OK,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,19,reconciliacion_sql
+indicador,criterio,valor_python,valor_sql,diferencia,estado,linaje_origen,linaje_fecha_corte,linaje_ejecucion,linaje_filtros,linaje_filas_origen,linaje_funcion
+pedidos_totales,"todos los pedidos, en cualquier estado",30.0,30.0,0.0,OK,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,30,reconciliacion_sql
+lineas_totales,todas las líneas de pedido,79.0,79.0,0.0,OK,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,30,reconciliacion_sql
+pedidos_confirmados,pedidos en estado CONFIRMADO,22.0,22.0,0.0,OK,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,30,reconciliacion_sql
+pares_vendidos,Σ cantidad de las líneas de pedidos CONFIRMADO,218.0,218.0,0.0,OK,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,30,reconciliacion_sql
+ingresos_validos,Σ cantidad × precio_unitario de pedidos CONFIRMADO,15802.82,15802.82,0.0,OK,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,30,reconciliacion_sql
+ingresos_2026-10,ingresos de pedidos CONFIRMADO con fecha_pedido en ese mes,4069.43,4069.43,0.0,OK,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,30,reconciliacion_sql
+pares_talla_42,pares de pedidos CONFIRMADO en esa talla,50.0,50.0,0.0,OK,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,30,reconciliacion_sql

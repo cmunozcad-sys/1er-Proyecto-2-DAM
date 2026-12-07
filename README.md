@@ -77,7 +77,7 @@ Los triggers automatizan tres cosas:
 | Aplicación | Versión | Para qué |
 |---|---|---|
 | PostgreSQL | 18 (18.6) | Servidor de base de datos. Incluye `psql`. |
-| pgAdmin 4 | La que se instala con PostgreSQL 18 | Ejecutar los scripts con una interfaz gráfica (opcional). |
+| pgAdmin 4 | La que se instala con PostgreSQL 18 | Ejecutar los scripts con una interfaz gráfica y exportar a mano los CSV que usa la parte de Python. |
 | pgModeler | 0.9.4 | Solo para abrir el modelo `daca_model_er.dbm` (opcional). |
 
 ### Cómo montarlo
@@ -402,10 +402,10 @@ Análisis de los datos de ventas:
 | Archivo | Contenido |
 |---|---|
 | `main.py` | Análisis por consola: carga, valida, aplica los filtros, calcula todo o solo una fase (`--fase`) y guarda los resultados. |
-| `pipeline.py` | Carga, validación e integración de los CSV. |
-| `analiticas.py` | Cálculos: filtros, KPIs, ABC, matrices modelo × talla y modelo × mes, estacionalidad, mezcla de tallas, RFM, cohortes, stock, anomalías, hipótesis, clustering y conciliación con SQL. |
+| `pipeline/` | Carga, validación e integración de los CSV. Ver [Carpetas pipeline, analiticas y visualizaciones](#carpetas-pipeline-analiticas-y-visualizaciones). |
+| `analiticas/` | Cálculos: filtros, KPIs, ABC, matrices modelo × talla y modelo × mes, estacionalidad, mezcla de tallas, RFM, cohortes, stock, anomalías, hipótesis, clustering y conciliación con SQL. |
 | `prediccion.py` | Predicción de demanda por modelo y mes. |
-| `visualizaciones.py` | Gráficos PNG. |
+| `visualizaciones/` | Gráficos PNG. |
 | `generador_datos.py` | Genera el histórico sintético y la copia con errores. |
 | `app_dashboard.py` | Dashboard con Streamlit: origen de datos, filtros, vistas y refresco automático. |
 | `dashboard/` | Piezas del dashboard: `vistas.py` (las seis vistas), `interfaz.py` (componentes visuales), `dashboard.css` y `logo.png`. |
@@ -413,13 +413,53 @@ Análisis de los datos de ventas:
 | `.streamlit/config.toml` | Tema visual del dashboard. |
 | `config.py` | Rutas, reglas de negocio y parámetros, como `INTERVALO_REFRESCO`. |
 | `utils/trazas.py` | Registro de incidencias, logs y columnas de linaje. |
-| `entrada/` | CSV exportados de la base de datos y `referencia_sql.csv`. |
+| `entrada/` | CSV exportados a mano desde pgAdmin y `referencia_sql.csv`. |
 | `datos_sinteticos/` | Histórico sintético (`normal/`) y copia con errores (`con_errores/`). |
 | `outputs/` | Resultados en CSV y gráficos, por modo. |
 | `logs/` | `pipeline.log` (carga, validación y ejecuciones de `main.py`) y `refresco.log` (una línea por cada ciclo del dashboard). |
-| `tests/` | 63 tests con pytest, entre ellos `test_refresco.py` (ciclo de refresco) y `test_main.py` (consola). Ver [Tests](#tests). |
+| `tests/` | 68 tests con pytest, entre ellos `test_refresco.py` (ciclo de refresco) y `test_main.py` (consola). Ver [Tests](#tests). |
 | `diccionario.md` | Descripción de los CSV de entrada y de las reglas de negocio. |
 | `requirements.txt` | Librerías necesarias. |
+
+#### Carpetas pipeline, analiticas y visualizaciones
+
+Antes eran tres archivos muy largos (`pipeline.py`, `analiticas.py` y `visualizaciones.py`, el más grande de 1.272 líneas). Ahora cada uno es una carpeta con un archivo por tema. El `__init__.py` de cada carpeta lo importa todo, así que el resto del proyecto los sigue usando igual: `import analiticas` y `analiticas.calcular_kpis(datos)`.
+
+**`pipeline/`**, en el orden en que se ejecuta:
+
+| Archivo | Qué hace |
+|---|---|
+| `carga.py` | Paso 1: lee los CSV y convierte números, fechas y booleanos. |
+| `reglas.py` | Herramientas de las validaciones: marcar incidencias, claves repetidas, tallas válidas y claves ajenas. |
+| `validacion.py` | Paso 2: reglas de cada tabla (clientes, modelos, stock, pedidos y líneas) y comprobación de totales. |
+| `calidad.py` | Resumen de calidad por tabla, nulos por columna e incidencias en `logs/pipeline.log`. |
+| `integracion.py` | Paso 3: une las tablas en líneas enriquecidas y pedidos únicos. |
+| `__main__.py` | Prueba rápida con los datos reales: `python -m pipeline`. |
+
+**`analiticas/`**:
+
+| Archivo | Qué hace |
+|---|---|
+| `base.py` | Piezas comunes: filtros vacíos, división segura, metadatos de cada resultado y `ventas()`. |
+| `preparacion.py` | Prepara los datos (fecha de corte, calendario) y aplica los filtros (`aplicar_filtros`). |
+| `resumen_ventas.py` | Pedidos únicos, ventas por mes, Custom frente a estándar, KPIs y comparación con el periodo anterior. |
+| `productos.py` | Rankings, modelos ABC, matriz modelo × talla y margen. |
+| `demanda.py` | Pares por modelo y mes, productos estacionales y cambios en la mezcla de tallas. |
+| `clientes.py` | RFM de clientes y cohortes. |
+| `clustering.py` | Grupos de clientes con KMeans. |
+| `stock.py` | Stock, cobertura y alertas. |
+| `calidad.py` | Calidad de los datos, anomalías y conciliación con SQL. |
+| `estadistica.py` | Estadísticos, hipótesis con bootstrap y limitaciones. |
+
+**`visualizaciones/`**:
+
+| Archivo | Qué hace |
+|---|---|
+| `estilo.py` | Colores, estilo de matplotlib, formato de euros y figura base. Se importa el primero porque activa el modo sin ventana (`Agg`). |
+| `figuras_ventas.py` | Figuras 01, 04, 05 y 08: ingresos por mes, importe y pares por pedido, Custom frente a estándar. |
+| `figuras_productos.py` | Figuras 02, 03 y 06: ranking de modelos, Pareto de ingresos y mapa de calor de tallas. |
+| `figuras_clientes.py` | Figura 07: dispersión de clientes por segmento RFM. |
+| `guardado.py` | Lista de las ocho figuras y `guardar_figuras`, que las genera y guarda todas. |
 
 ### Datos reales y datos sintéticos
 
@@ -485,14 +525,23 @@ Desde la carpeta `Python/`:
 
 ### De dónde salen los CSV
 
-Los CSV de `entrada/` ya vienen en el repositorio. Se sacaron de la base de datos `sneaker_factory` con los datos de `carga_de_datos.sql`:
+Los CSV de `entrada/` ya vienen en el repositorio. Se exportaron **a mano desde pgAdmin**, de la base de datos `sneaker_factory` con los datos de `carga_de_datos.sql`:
 
 | Fichero | Contenido |
 |---|---|
-| `clientes.csv`, `modelos.csv`, `pedidos.csv`, `lineas_pedido.csv`, `stock.csv` | Las tablas de la base de datos tal cual. |
+| `clientes.csv`, `modelos.csv`, `pedidos.csv`, `lineas_pedido.csv`, `stock.csv` | Los datos de cada tabla con las columnas del [contrato de datos](#contrato-de-datos). `lineas_pedido.csv` y `stock.csv` traen además `id_modelo` y `color`, que salen de la tabla `variante`. |
 | `referencia_sql.csv` | Los indicadores calculados en SQL, para comprobar que Python saca las mismas cifras. |
 
-Todos se sacaron a la vez, así que reflejan el mismo momento de la base de datos. No hay ningún script que los vuelva a generar: si cambian los datos de PostgreSQL, estos CSV se quedan como están. Para que reflejen los datos nuevos hay que volver a exportarlos a mano, con las mismas columnas y los mismos nombres de fichero.
+Para volver a exportarlos:
+
+1. En pgAdmin, selecciona la base de datos `sneaker_factory` y abre el **Query Tool**.
+2. Escribe y ejecuta la consulta `SELECT` de un fichero, con las columnas del contrato de datos en el mismo orden.
+3. Guarda el resultado con el botón **Save results to file** (o `F8`) y ponle el nombre del fichero, por ejemplo `pedidos.csv`.
+4. Repite con los demás ficheros y cópialos en `Python/entrada/`, sustituyendo los anteriores.
+
+pgAdmin exporta con cabecera, separado por comas, con el texto entre comillas dobles, los vacíos como `NULL` y los booleanos como `True`/`False`. El pipeline lee ese formato tal cual (ver [`Python/diccionario.md`](Python/diccionario.md)).
+
+Todos se exportaron a la vez, así que reflejan el mismo momento de la base de datos. No hay ningún script que los vuelva a generar: si cambian los datos de PostgreSQL, estos CSV se quedan como están hasta que se vuelvan a exportar. Conviene exportar los seis seguidos; si no, la conciliación con SQL puede salir con `DIFERENCIA`.
 
 ### Cómo ejecutarlo
 
@@ -568,7 +617,7 @@ Si algo falla, `main.py` lo explica sin mostrar errores de Python:
 
 #### Filtros
 
-La consola y el dashboard usan los mismos filtros, con la misma función (`aplicar_filtros` de `analiticas.py`), y se pueden combinar:
+La consola y el dashboard usan los mismos filtros, con la misma función (`aplicar_filtros` de `analiticas/preparacion.py`), y se pueden combinar:
 
 | Filtro | Consola | Dashboard (barra lateral) |
 |---|---|---|
@@ -668,12 +717,14 @@ Las líneas con `origen=PRUEBA` las generan los tests.
 python -m pytest tests -v
 ```
 
-Hay 63 tests:
+Hay 68 tests:
 
 | Archivo | Tests | Qué comprueba |
 |---|---|---|
 | `test_carga.py` | 5 | Lectura de los CSV: datos correctos, ruta inexistente, CSV vacío, columna ausente y fecha corrupta. |
 | `test_integridad.py` | 7 | Claves huérfanas o duplicadas, cantidades negativas, cardinalidad de los cruces, pedidos con varias líneas o sin líneas, y que el CSV original no se modifica. |
+| `test_vacios.py` | 4 | Columnas vacías: ciudad vacía avisa y conserva el cliente, stock mínimo vacío usa el de `config.py`, y línea sin variante o pedido sin identificador se rechazan. |
+| `test_incidencias.py` | 1 | Las incidencias coinciden en `incidencias.csv`, en el resumen de calidad y en `logs/pipeline.log`. |
 | `test_calculos.py` | 16 | KPIs, filtros, ventas por mes, ABC, RFM, cobertura de stock, anomalías, margen, conciliación con SQL, bootstrap, hipótesis y comparación con el periodo anterior. |
 | `test_estacionalidad.py` | 5 | Matriz modelo × mes, productos estacionales y cambios en la mezcla de tallas: con pocos meses no se calculan; con el histórico sintético, los índices tienen media 1 y los % de tallas suman 100. |
 | `test_clustering.py` | 2 | Con pocos clientes no se agrupa; con el histórico sintético sí. |

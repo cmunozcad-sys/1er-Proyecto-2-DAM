@@ -68,3 +68,43 @@
 2026-11-26 11:59:57 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.17s | estado=sin cambios | incidencias=9 | bloqueantes=0 | anomalia=-
 2026-11-26 12:00:58 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.18s | estado=sin cambios | incidencias=9 | bloqueantes=0 | anomalia=-
 2026-11-26 12:01:59 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.17s | estado=sin cambios | incidencias=9 | bloqueantes=0 | anomalia=-
+2026-12-07 18:01:12 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.46s | estado=correcto | incidencias=9 | bloqueantes=0 | anomalia=-
+2026-12-07 18:02:02 | INFO | origen=REAL | filas clientes=10/10 modelos=39/40 pedidos=19/19 lineas=33/53 stock=349/358 | duracion=0.23s | estado=correcto | incidencias=43 | bloqueantes=0 | anomalia=-
+2026-12-07 18:03:02 | INFO | origen=REAL | filas clientes=10/10 modelos=39/40 pedidos=19/19 lineas=33/53 stock=349/358 | duracion=0.20s | estado=sin cambios | incidencias=43 | bloqueantes=0 | anomalia=-
+2026-12-07 18:04:04 | INFO | origen=REAL | filas clientes=10/10 modelos=39/40 pedidos=19/19 lineas=33/53 stock=349/358 | duracion=0.31s | estado=sin cambios | incidencias=43 | bloqueantes=0 | anomalia=-
+2026-12-07 18:04:15 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.22s | estado=correcto | incidencias=9 | bloqueantes=0 | anomalia=-
+2026-12-07 18:42:04 | INFO | origen=PRUEBA | filas clientes=2/2 modelos=2/2 pedidos=2/2 lineas=3/3 stock=3/3 | duracion=0.24s | estado=correcto | incidencias=0 | bloqueantes=0 | anomalia=-
+2026-12-07 18:42:04 | INFO | origen=PRUEBA | filas clientes=2/2 modelos=2/2 pedidos=2/2 lineas=3/3 stock=3/3 | duracion=0.17s | estado=sin cambios | incidencias=0 | bloqueantes=0 | anomalia=-
+2026-12-07 18:42:04 | INFO | origen=PRUEBA | filas clientes=2/2 modelos=2/2 pedidos=2/2 lineas=3/3 stock=3/3 | duracion=0.19s | estado=correcto | incidencias=0 | bloqueantes=0 | anomalia=-
+2026-12-07 18:42:04 | WARNING | origen=PRUEBA | filas clientes=0/2 modelos=0/2 pedidos=0/0 lineas=0/3 stock=0/3 | duracion=0.04s | estado=datos inválidos | incidencias=1 | bloqueantes=1 | anomalia=pedidos: Faltan columnas: id_cliente
+2026-12-07 18:42:04 | WARNING | origen=PRUEBA | filas clientes=0/2 modelos=0/2 pedidos=0/0 lineas=0/3 stock=0/3 | duracion=0.04s | estado=datos inválidos | incidencias=1 | bloqueantes=1 | anomalia=pedidos: Faltan columnas: id_cliente
+2026-12-07 18:42:04 | INFO | origen=PRUEBA | filas clientes=2/2 modelos=2/2 pedidos=2/2 lineas=3/3 stock=3/3 | duracion=0.15s | estado=correcto | incidencias=0 | bloqueantes=0 | anomalia=-
+2026-12-07 18:42:04 | WARNING | origen=PRUEBA | filas clientes=0/2 modelos=0/2 pedidos=0/2 lineas=0/3 stock=0/0 | duracion=0.05s | estado=error de carga | incidencias=1 | bloqueantes=1 | anomalia=No existe stock.csv
+2026-12-07 18:42:05 | INFO | origen=PRUEBA | filas clientes=2/2 modelos=2/2 pedidos=2/2 lineas=3/3 stock=3/3 | duracion=0.23s | estado=correcto | incidencias=0 | bloqueantes=0 | anomalia=-
+2026-12-07 18:42:05 | INFO | origen=PRUEBA | filas clientes=2/2 modelos=2/2 pedidos=3/3 lineas=5/5 stock=3/3 | duracion=0.17s | estado=correcto | incidencias=0 | bloqueantes=0 | anomalia=-
+2026-12-07 18:42:05 | INFO | origen=PRUEBA | filas clientes=2/2 modelos=2/2 pedidos=2/2 lineas=3/3 stock=3/3 | duracion=0.15s | estado=correcto | incidencias=0 | bloqueantes=0 | anomalia=-
+2026-12-07 18:42:05 | INFO | origen=PRUEBA | filas clientes=2/2 modelos=2/2 pedidos=2/2 lineas=3/3 stock=3/3 | duracion=0.20s | estado=correcto | incidencias=0 | bloqueantes=0 | anomalia=-
+2026-12-07 18:42:06 | INFO | origen=PRUEBA | filas clientes=2/2 modelos=2/2 pedidos=2/2 lineas=3/3 stock=3/3 | duracion=0.19s | estado=correcto | incidencias=0 | bloqueantes=0 | anomalia=-
+2026-12-07 18:45:54 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.25s | estado=correcto | incidencias=9 | bloqueantes=0 | anomalia=-
+2026-12-07 18:46:54 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.22s | estado=sin cambios | incidencias=9 | bloqueantes=0 | anomalia=-
+2026-12-07 18:47:56 | INFO | origen=REAL | filas clientes=10/10 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.27s | estado=sin cambios | incidencias=9 | bloqueantes=0 | anomalia=-
+2026-12-07 18:48:56 | INFO | origen=REAL | filas clientes=17/17 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.24s | estado=correcto | incidencias=16 | bloqueantes=0 | anomalia=-
+2026-12-07 18:49:58 | INFO | origen=REAL | filas clientes=17/17 modelos=40/40 pedidos=19/19 lineas=53/53 stock=358/358 | duracion=0.32s | estado=sin cambios | incidencias=16 | bloqueantes=0 | anomalia=-
+2026-12-07 18:50:58 | INFO | origen=REAL | filas clientes=17/17 modelos=40/40 pedidos=30/30 lineas=53/53 stock=358/358 | duracion=0.22s | estado=correcto | incidencias=36 | bloqueantes=0 | anomalia=-
+2026-12-07 18:51:59 | INFO | origen=REAL | filas clientes=17/17 modelos=40/40 pedidos=30/30 lineas=79/79 stock=358/358 | duracion=0.22s | estado=correcto | incidencias=25 | bloqueantes=0 | anomalia=-
+2026-12-07 18:57:43 | INFO | origen=PRUEBA | filas clientes=2/2 modelos=2/2 pedidos=2/2 lineas=3/3 stock=3/3 | duracion=0.34s | estado=correcto | incidencias=0 | bloqueantes=0 | anomalia=-
+2026-12-07 18:57:43 | INFO | origen=PRUEBA | filas clientes=2/2 modelos=2/2 pedidos=2/2 lineas=3/3 stock=3/3 | duracion=0.40s | estado=sin cambios | incidencias=0 | bloqueantes=0 | anomalia=-
+2026-12-07 18:57:44 | INFO | origen=PRUEBA | filas clientes=2/2 modelos=2/2 pedidos=2/2 lineas=3/3 stock=3/3 | duracion=0.31s | estado=correcto | incidencias=0 | bloqueantes=0 | anomalia=-
+2026-12-07 18:57:44 | WARNING | origen=PRUEBA | filas clientes=0/2 modelos=0/2 pedidos=0/0 lineas=0/3 stock=0/3 | duracion=0.05s | estado=datos inválidos | incidencias=1 | bloqueantes=1 | anomalia=pedidos: Faltan columnas: id_cliente
+2026-12-07 18:57:44 | WARNING | origen=PRUEBA | filas clientes=0/2 modelos=0/2 pedidos=0/0 lineas=0/3 stock=0/3 | duracion=0.07s | estado=datos inválidos | incidencias=1 | bloqueantes=1 | anomalia=pedidos: Faltan columnas: id_cliente
+2026-12-07 18:57:44 | INFO | origen=PRUEBA | filas clientes=2/2 modelos=2/2 pedidos=2/2 lineas=3/3 stock=3/3 | duracion=0.36s | estado=correcto | incidencias=0 | bloqueantes=0 | anomalia=-
+2026-12-07 18:57:44 | WARNING | origen=PRUEBA | filas clientes=0/2 modelos=0/2 pedidos=0/2 lineas=0/3 stock=0/0 | duracion=0.06s | estado=error de carga | incidencias=1 | bloqueantes=1 | anomalia=No existe stock.csv
+2026-12-07 18:57:45 | INFO | origen=PRUEBA | filas clientes=2/2 modelos=2/2 pedidos=2/2 lineas=3/3 stock=3/3 | duracion=0.36s | estado=correcto | incidencias=0 | bloqueantes=0 | anomalia=-
+2026-12-07 18:57:45 | INFO | origen=PRUEBA | filas clientes=2/2 modelos=2/2 pedidos=3/3 lineas=5/5 stock=3/3 | duracion=0.20s | estado=correcto | incidencias=0 | bloqueantes=0 | anomalia=-
+2026-12-07 18:57:45 | INFO | origen=PRUEBA | filas clientes=2/2 modelos=2/2 pedidos=2/2 lineas=3/3 stock=3/3 | duracion=0.34s | estado=correcto | incidencias=0 | bloqueantes=0 | anomalia=-
+2026-12-07 18:57:46 | INFO | origen=PRUEBA | filas clientes=2/2 modelos=2/2 pedidos=2/2 lineas=3/3 stock=3/3 | duracion=0.64s | estado=correcto | incidencias=0 | bloqueantes=0 | anomalia=-
+2026-12-07 18:57:47 | INFO | origen=PRUEBA | filas clientes=2/2 modelos=2/2 pedidos=2/2 lineas=3/3 stock=3/3 | duracion=0.71s | estado=correcto | incidencias=0 | bloqueantes=0 | anomalia=-
+2026-12-07 19:00:01 | INFO | origen=REAL | filas clientes=17/17 modelos=40/40 pedidos=30/30 lineas=79/79 stock=358/358 | duracion=0.33s | estado=correcto | incidencias=25 | bloqueantes=0 | anomalia=-
+2026-12-07 19:01:01 | INFO | origen=REAL | filas clientes=17/17 modelos=40/40 pedidos=30/30 lineas=79/79 stock=358/358 | duracion=0.31s | estado=sin cambios | incidencias=25 | bloqueantes=0 | anomalia=-
+2026-12-07 19:02:03 | INFO | origen=REAL | filas clientes=17/17 modelos=40/40 pedidos=30/30 lineas=79/79 stock=358/358 | duracion=0.26s | estado=sin cambios | incidencias=25 | bloqueantes=0 | anomalia=-
+2026-12-07 19:03:03 | INFO | origen=REAL | filas clientes=17/17 modelos=40/40 pedidos=30/30 lineas=79/79 stock=358/358 | duracion=0.25s | estado=sin cambios | incidencias=25 | bloqueantes=0 | anomalia=-

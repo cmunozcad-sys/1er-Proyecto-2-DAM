@@ -9,7 +9,7 @@ import plotly.io as pio
 import streamlit as st
 
 # Carpeta con el CSS y el logo
-RECURSOS = Path(__file__).resolve().parent
+RECURSOS = Path(__file__).resolve().parent #__file__ es este archivo; resolve da su ruta completa y parent su carpeta
 
 # Paleta del dashboard
 COLORES = {
@@ -29,7 +29,7 @@ SERIE = [COLORES["naranja"], COLORES["plata"], COLORES["azul"], COLORES["exito"]
         COLORES["error"], "rgb(120, 120, 130)"]
 
 # Plantilla de Plotly con el estilo oscuro del panel
-pio.templates["sneaker"] = go.layout.Template(layout=go.Layout(
+pio.templates["sneaker"] = go.layout.Template(layout=go.Layout( #guarda una plantilla de estilo con el nombre sneaker para usarla en todos los gráficos
     font={"family": "Inter, sans-serif", "color": COLORES["texto"], "size": 13},
     paper_bgcolor="rgba(0,0,0,0)",
     plot_bgcolor="rgba(0,0,0,0)",
@@ -62,7 +62,7 @@ def a_formato_espanol(texto):
 def numero(valor, decimales=0):
     if sin_dato(valor):
         return "—"
-    texto = f"{valor:,.{decimales}f}"
+    texto = f"{valor:,.{decimales}f}" #pone separador de miles y los decimales pedidos (en formato inglés)
     return a_formato_espanol(texto)
 
 
@@ -82,8 +82,8 @@ def porcentaje(valor, decimales=1):
 
 # Carga dashboard.css en la página
 def cargar_estilos():
-    estilos = (RECURSOS / "dashboard.css").read_text(encoding="utf-8")
-    st.html(f"<style>{estilos}</style>")
+    estilos = (RECURSOS / "dashboard.css").read_text(encoding="utf-8") #read_text lee el fichero entero como texto
+    st.html(f"<style>{estilos}</style>") #st.html mete ese HTML en la página
 
 
 # Cabecera con logo, insignia de datos reales o sintéticos, fecha de corte y última carga
@@ -95,8 +95,8 @@ def cabecera(origen, fecha_corte, ultima_carga):
         clase = "insignia--sintetico"
         texto = "Datos sintéticos"
     # El logo va dentro del HTML como texto en base64
-    imagen = (RECURSOS / "logo.png").read_bytes()
-    logo = base64.b64encode(imagen).decode()
+    imagen = (RECURSOS / "logo.png").read_bytes() #read_bytes lee la imagen en bytes
+    logo = base64.b64encode(imagen).decode() #b64encode pasa la imagen a texto base64 y decode la deja como str
     st.html(f"""
     <header class="cabecera">
         <img class="cabecera__logo" src="data:image/png;base64,{logo}" alt="Sneaker Factory">
@@ -116,7 +116,7 @@ def cabecera(origen, fecha_corte, ultima_carga):
 def seccion(titulo, subtitulo=""):
     detalle = ""
     if subtitulo:
-        detalle = f'<p class="seccion__subtitulo">{html.escape(subtitulo)}</p>'
+        detalle = f'<p class="seccion__subtitulo">{html.escape(subtitulo)}</p>' #escape cambia < > & por su código HTML para que no rompan la página
     st.html(f'<div class="seccion"><h2 class="seccion__titulo">{html.escape(titulo)}</h2>{detalle}</div>')
 
 
@@ -135,14 +135,14 @@ def tarjetas_kpi(tarjetas):
             <p class="kpi__valor">{html.escape(tarjeta['valor'])}</p>
             <p class="kpi__detalle">{html.escape(tarjeta.get('detalle', ''))}</p>
         </article>""")
-    st.html(f'<section class="rejilla-kpi">{"".join(bloques)}</section>')
+    st.html(f'<section class="rejilla-kpi">{"".join(bloques)}</section>') #join une todos los bloques en un solo texto
 
 
 # Tabla del periodo actual frente al anterior, con flecha y % de cambio en verde, rojo o neutro
 def comparativa(tabla, etiquetas, formatos):
     filas = []
     for _, fila in tabla.iterrows():
-        formato = formatos.get(fila["kpi"], numero)
+        formato = formatos.get(fila["kpi"], numero) #get da la función de formato del kpi y, si no tiene, usa numero
         cambio = fila["variacion_pct"]
         if sin_dato(cambio):
             variacion = '<span class="variacion variacion--neutra">sin dato</span>'
@@ -157,7 +157,7 @@ def comparativa(tabla, etiquetas, formatos):
             else:
                 clase = "variacion--neutra"
                 flecha = "="
-            texto = numero(abs(cambio), 1)
+            texto = numero(abs(cambio), 1) #abs quita el signo porque ya lo indica la flecha
             variacion = f'<span class="variacion {clase}">{flecha} {texto} %</span>'
         filas.append(f"""
         <div class="comparativa__fila">
@@ -181,7 +181,7 @@ def comparativa(tabla, etiquetas, formatos):
 
 # Caja de aviso de tipo info, error o atención
 def aviso(titulo, texto, tipo="info"):
-    clase = {"info": "aviso", "error": "aviso aviso--error", "atencion": "aviso aviso--atencion"}[tipo]
+    clase = {"info": "aviso", "error": "aviso aviso--error", "atencion": "aviso aviso--atencion"}[tipo] #elige la clase CSS según el tipo de aviso
     st.html(f"""
     <div class="{clase}">
         <div>
@@ -206,13 +206,12 @@ periodo_actual = ""
 
 # Guarda el periodo de los pedidos filtrados, por ejemplo "Pedidos del 05/09/2026 al 18/11/2026 · REAL"
 def fijar_periodo(datos):
-    global periodo_actual
+    global periodo_actual #global permite cambiar la variable de fuera de la función
     fechas = datos["pedidos"]["fecha_pedido"]
     if fechas.empty:
         periodo_actual = "Sin pedidos · " + datos["origen"]
     else:
-        periodo_actual = (f"Pedidos del {fechas.min():%d/%m/%Y} al {fechas.max():%d/%m/%Y} · "
-                            f"datos {datos['origen']}")
+        periodo_actual = (f"Pedidos del {fechas.min():%d/%m/%Y} al {fechas.max():%d/%m/%Y} · " f"datos {datos['origen']}")
 
 
 # Título con el periodo debajo, en pequeño
@@ -221,13 +220,13 @@ def titulo_con_periodo(titulo, periodo=None):
         periodo = periodo_actual
     if not periodo:
         return titulo
-    return f"{titulo}<br><sup>{html.escape(periodo)}</sup>"
+    return f"{titulo}<br><sup>{html.escape(periodo)}</sup>" #<sup> pone el periodo en pequeño debajo del título
 
 
 # Aplica la plantilla y pinta un gráfico de Plotly
 def grafico(figura, titulo, periodo=None):
-    figura.update_layout(template="sneaker", title=titulo_con_periodo(titulo, periodo), separators=",.")
-    st.plotly_chart(figura, width="stretch", config={"displaylogo": False})
+    figura.update_layout(template="sneaker", title=titulo_con_periodo(titulo, periodo), separators=",.") #template="sneaker" aplica la plantilla del panel; separators pone coma decimal y punto de miles
+    st.plotly_chart(figura, width="stretch", config={"displaylogo": False}) #plotly_chart enseña el gráfico; displaylogo=False quita el logo de Plotly
 
 
 # Aviso de Laboratorio sintético
@@ -244,7 +243,7 @@ def laboratorio(texto):
 def lista_limitaciones(frases):
     elementos = ""
     for frase in frases:
-        elementos += f'<li class="lista-limitaciones__elemento">{html.escape(frase)}</li>'
+        elementos += f'<li class="lista-limitaciones__elemento">{html.escape(frase)}</li>' #+= va añadiendo cada frase al texto
     st.html(f'<ul class="lista-limitaciones">{elementos}</ul>')
 
 
@@ -252,8 +251,8 @@ def lista_limitaciones(frases):
 def mapa_calor(tabla, titulo, etiqueta_x, etiqueta_color, formato="%{z:.1f} %"):
     escala = [[0, COLORES["superficie"]], [0.5, "rgb(150, 95, 0)"], [1, COLORES["naranja"]]]
     texto_al_pasar = "%{y} · %{x}<br>" + formato + "<extra></extra>"
-    figura = go.Figure(go.Heatmap(
-        z=tabla.to_numpy(),
+    figura = go.Figure(go.Heatmap( #Heatmap es un mapa de calor
+        z=tabla.to_numpy(), #to_numpy pasa la tabla a un array de numpy
         x=list(tabla.columns),
         y=list(tabla.index),
         colorscale=escala,
@@ -263,7 +262,7 @@ def mapa_calor(tabla, titulo, etiqueta_x, etiqueta_color, formato="%{z:.1f} %"):
         ygap=2,
     ))
     figura.update_xaxes(title=etiqueta_x, type="category", showgrid=False)
-    figura.update_yaxes(type="category", showgrid=False, autorange="reversed")
+    figura.update_yaxes(type="category", showgrid=False, autorange="reversed") #autorange="reversed" pone la primera fila arriba
     # Cuantas más filas, más alto el gráfico
     alto = max(320, 32 * len(tabla) + 120)
     figura.update_layout(template="sneaker", title=titulo_con_periodo(titulo), separators=",.", height=alto)

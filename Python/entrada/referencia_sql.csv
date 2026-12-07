@@ -1,8 +1,8 @@
-indicador,valor_sql
-pedidos_totales,19
-lineas_totales,53
-pedidos_confirmados,13
-pares_vendidos,148
-ingresos_validos,10528.52
-ingresos_2026-10,4069.43
-pares_talla_42,36
+"indicador","valor_sql"
+"pedidos_totales",30
+"lineas_totales",79
+"pedidos_confirmados",22
+"pares_vendidos",218
+"ingresos_validos",15802.82
+"ingresos_2026-10",4069.43
+"pares_talla_42",50

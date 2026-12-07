@@ -1,7 +1,7 @@
 {
-    "generado": "17/11/2026, 14:08:55",
+    "generado": "7/12/2026, 17:46:47",
     "motivo": "exportación manual",
-    "total": 3,
+    "total": 8,
     "usuarios": [
         {
             "id_usuario": 1,
@@ -10,7 +10,7 @@
             "rol": "Administrador",
             "activo": true,
             "fecha_creacion": "2026-11-03 19:53:25",
-            "ultimo_acceso": "2026-11-17 14:06:40"
+            "ultimo_acceso": "2026-12-07 17:45:03"
         },
         {
             "id_usuario": 2,
@@ -19,7 +19,7 @@
             "rol": "Comercial",
             "activo": true,
             "fecha_creacion": "2026-11-03 19:53:25",
-            "ultimo_acceso": "2026-11-17 13:29:10"
+            "ultimo_acceso": "2026-12-07 17:40:54"
         },
         {
             "id_usuario": 3,
@@ -28,6 +28,51 @@
             "rol": "Almacen",
             "activo": true,
             "fecha_creacion": "2026-11-03 19:53:25",
+            "ultimo_acceso": "2026-12-07 17:42:15"
+        },
+        {
+            "id_usuario": 4,
+            "username": "jose",
+            "nombre_completo": "Jose",
+            "rol": "Comercial",
+            "activo": true,
+            "fecha_creacion": "2026-11-18 09:55:00",
+            "ultimo_acceso": "2026-11-18 09:55:12"
+        },
+        {
+            "id_usuario": 5,
+            "username": "lucia.martin",
+            "nombre_completo": "Lucía Martín Pérez",
+            "rol": "Comercial",
+            "activo": true,
+            "fecha_creacion": "2026-12-07 17:45:26",
+            "ultimo_acceso": null
+        },
+        {
+            "id_usuario": 6,
+            "username": "pablo.ruiz",
+            "nombre_completo": "Pablo Ruiz Gómez",
+            "rol": "Comercial",
+            "activo": true,
+            "fecha_creacion": "2026-12-07 17:45:44",
+            "ultimo_acceso": null
+        },
+        {
+            "id_usuario": 7,
+            "username": "marta.santos",
+            "nombre_completo": "Marta Santos Díaz",
+            "rol": "Comercial",
+            "activo": false,
+            "fecha_creacion": "2026-12-07 17:45:58",
+            "ultimo_acceso": null
+        },
+        {
+            "id_usuario": 8,
+            "username": "david.leon",
+            "nombre_completo": "David León Navarro",
+            "rol": "Almacen",
+            "activo": false,
+            "fecha_creacion": "2026-12-07 17:46:12",
             "ultimo_acceso": null
         }
     ]

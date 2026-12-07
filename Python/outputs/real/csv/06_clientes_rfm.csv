@@ -1,11 +1,18 @@
 id_cliente,tipo_cliente,ultima_compra,frequency,monetary,recency_dias,r,f,m,puntuacion_rfm,segmento,frecuencia_cliente,porcentaje_custom,intervalo_medio_dias,linaje_origen,linaje_fecha_corte,linaje_ejecucion,linaje_filtros,linaje_filas_origen,linaje_funcion
-8,PARTICULAR,2026-11-18 10:16:17.415472,6,3769.45,0.0,4.0,5.0,5.0,455,Campeones,6.0,33.33,2.4,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,13,clientes_rfm
-1,CLUB,2026-10-01 10:00:00.000000,1,2799.6,48.0,2.0,3.0,5.0,235,En riesgo,1.0,100.0,,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,13,clientes_rfm
-5,EMPRESA,2026-10-22 13:00:00.000000,2,1579.77,27.0,3.0,5.0,4.0,354,Leales,2.0,0.0,34.0,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,13,clientes_rfm
-4,CLUB,2026-09-25 09:15:00.000000,1,999.9,54.0,1.0,3.0,3.0,133,En riesgo,1.0,100.0,,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,13,clientes_rfm
-16,CLUB,2026-11-18 12:32:23.750300,1,839.88,0.0,4.0,3.0,3.0,433,Potenciales,1.0,100.0,,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,13,clientes_rfm
-2,CLUB,2026-10-08 10:30:00.000000,1,419.93,41.0,3.0,3.0,2.0,332,Potenciales,1.0,0.0,,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,13,clientes_rfm
-6,PARTICULAR,2026-09-05 18:20:00.000000,1,119.99,74.0,1.0,3.0,1.0,131,En riesgo,1.0,0.0,,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,13,clientes_rfm
-3,CLUB,,0,0.0,,,,,,Sin compras válidas,,,,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,13,clientes_rfm
-7,PARTICULAR,,0,0.0,,,,,,Sin compras válidas,,,,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,13,clientes_rfm
-12,PARTICULAR,,0,0.0,,,,,,Sin compras válidas,,,,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,13,clientes_rfm
+8,PARTICULAR,2026-12-03 20:02:08.891166,8,4129.42,4.0,2.0,5.0,5.0,255,Leales,8.0,25.0,3.7,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,22,clientes_rfm
+1,CLUB,2026-12-07 18:36:00.501872,2,4059.46,0.0,4.0,5.0,5.0,455,Campeones,2.0,100.0,67.0,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,22,clientes_rfm
+5,EMPRESA,2026-10-22 13:00:00.000000,2,1579.77,46.0,2.0,5.0,5.0,255,Leales,2.0,0.0,34.0,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,22,clientes_rfm
+20,CLUB,2026-12-07 18:35:36.508604,1,1274.83,0.0,4.0,3.0,4.0,434,Potenciales,1.0,100.0,,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,22,clientes_rfm
+4,CLUB,2026-09-25 09:15:00.000000,1,999.9,73.0,1.0,3.0,4.0,134,En riesgo,1.0,100.0,,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,22,clientes_rfm
+22,CLUB,2026-12-07 18:36:21.588794,1,849.9,0.0,4.0,3.0,4.0,434,Potenciales,1.0,100.0,,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,22,clientes_rfm
+16,CLUB,2026-11-18 12:32:23.750300,1,839.88,19.0,2.0,3.0,3.0,233,En riesgo,1.0,100.0,,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,22,clientes_rfm
+23,CLUB,2026-12-07 18:36:45.172824,1,799.9,0.0,4.0,3.0,3.0,433,Potenciales,1.0,100.0,,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,22,clientes_rfm
+24,CLUB,2026-12-07 18:37:06.125917,1,519.87,0.0,4.0,3.0,2.0,432,Potenciales,1.0,100.0,,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,22,clientes_rfm
+2,CLUB,2026-10-08 10:30:00.000000,1,419.93,60.0,1.0,3.0,2.0,132,En riesgo,1.0,0.0,,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,22,clientes_rfm
+6,PARTICULAR,2026-09-05 18:20:00.000000,1,119.99,93.0,1.0,3.0,2.0,132,En riesgo,1.0,0.0,,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,22,clientes_rfm
+27,PARTICULAR,2026-12-07 18:38:33.110581,1,119.98,0.0,4.0,3.0,1.0,431,Potenciales,1.0,0.0,,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,22,clientes_rfm
+26,PARTICULAR,2026-12-07 18:38:08.252465,1,89.99,0.0,4.0,3.0,1.0,431,Potenciales,1.0,0.0,,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,22,clientes_rfm
+3,CLUB,,0,0.0,,,,,,Sin compras válidas,,,,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,22,clientes_rfm
+7,PARTICULAR,,0,0.0,,,,,,Sin compras válidas,,,,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,22,clientes_rfm
+12,PARTICULAR,,0,0.0,,,,,,Sin compras válidas,,,,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,22,clientes_rfm
+25,CLUB,,0,0.0,,,,,,Sin compras válidas,,,,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,22,clientes_rfm

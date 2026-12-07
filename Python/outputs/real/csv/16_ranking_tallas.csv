@@ -1,0 +1,15 @@
+talla,ingresos,pares,pedidos,ranking_euros,ranking_pares,peso_pct,acumulado_pct,linaje_origen,linaje_fecha_corte,linaje_ejecucion,linaje_filtros,linaje_filas_origen,linaje_funcion
+42.0,3799.5,50,13,1,1,24.04,24.04,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,ranking_tallas
+41.0,3019.61,39,10,2,2,19.11,43.15,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,ranking_tallas
+40.0,2524.66,34,9,3,3,15.98,59.13,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,ranking_tallas
+43.0,2269.72,28,9,4,4,14.36,73.49,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,ranking_tallas
+44.0,1244.84,16,5,5,5,7.88,81.37,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,ranking_tallas
+39.0,1094.85,15,5,6,6,6.93,88.3,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,ranking_tallas
+38.0,579.92,8,3,7,7,3.67,91.97,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,ranking_tallas
+45.0,279.96,4,2,8,11,1.77,93.74,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,ranking_tallas
+35.0,239.94,6,2,9,8,1.52,95.26,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,ranking_tallas
+33.0,199.95,5,1,10,9,1.27,96.53,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,ranking_tallas
+37.0,199.95,5,1,11,9,1.27,97.8,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,ranking_tallas
+32.0,159.96,4,1,12,11,1.01,98.81,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,ranking_tallas
+30.0,119.97,3,1,13,13,0.76,99.57,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,ranking_tallas
+46.0,69.99,1,1,14,14,0.44,100.01,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,63,ranking_tallas

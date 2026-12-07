@@ -1,11 +1,16 @@
-modelo,2026-09,2026-10,2026-11,linaje_origen,linaje_fecha_corte,linaje_ejecucion,linaje_filtros,linaje_filas_origen,linaje_funcion
-Acero,0,10,0,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,120,matriz_modelo_mes
-Bólido,3,0,0,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,120,matriz_modelo_mes
-Chispa,0,0,10,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,120,matriz_modelo_mes
-Coloso,10,0,0,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,120,matriz_modelo_mes
-Cometa,0,40,52,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,120,matriz_modelo_mes
-Furia FG,0,0,1,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,120,matriz_modelo_mes
-Granito,2,0,0,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,120,matriz_modelo_mes
-Impulso,8,0,0,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,120,matriz_modelo_mes
-Relámpago,1,0,4,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,120,matriz_modelo_mes
-Remolino IC,0,7,0,REAL,2026-11-19,2026-11-18 13:14:32,sin filtros,120,matriz_modelo_mes
+modelo,2026-09,2026-10,2026-11,2026-12,linaje_origen,linaje_fecha_corte,linaje_ejecucion,linaje_filtros,linaje_filas_origen,linaje_funcion
+Acero,0,10,0,0,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,160,matriz_modelo_mes
+Bólido,3,0,0,2,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,160,matriz_modelo_mes
+Cachorro Jr,0,0,0,13,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,160,matriz_modelo_mes
+Chispa,0,0,10,0,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,160,matriz_modelo_mes
+Coloso,10,0,0,0,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,160,matriz_modelo_mes
+Cometa,0,40,52,0,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,160,matriz_modelo_mes
+Coyote,0,0,0,10,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,160,matriz_modelo_mes
+Furia FG,0,0,1,1,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,160,matriz_modelo_mes
+Granito,2,0,0,0,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,160,matriz_modelo_mes
+Guepardo,0,0,0,14,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,160,matriz_modelo_mes
+Huracán AG,0,0,0,17,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,160,matriz_modelo_mes
+Impulso,8,0,0,0,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,160,matriz_modelo_mes
+Jaguar Low,0,0,0,10,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,160,matriz_modelo_mes
+Relámpago,1,0,5,2,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,160,matriz_modelo_mes
+Remolino IC,0,7,0,0,REAL,2026-12-08,2026-12-07 18:53:17,sin filtros,160,matriz_modelo_mes
